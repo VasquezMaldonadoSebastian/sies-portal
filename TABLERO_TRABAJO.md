@@ -1,0 +1,25 @@
+# Tablero de trabajo — sies-portal
+
+Quién hace qué y en qué estado está. Lo actualiza **quien trabaja la fila**, en el momento en que cambia el estado.
+Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
+
+**Estados:** `por asignar` · `por iniciar` · `en curso` · `bloqueado` · `en revisión` · `hecho`
+**Responsables:** Claude (Claude Code) · Hermes · Sebastián
+
+| ID | Tarea | Responsable | Estado | Última actualización | Entregable / evidencia |
+|---|---|---|---|---|---|
+| T0 | Andamiaje, catálogo de fuentes, CLI `fuentes` | Claude | hecho | 2026-12-20 | commit `4599dfa`, 3 tests |
+| H0 | Catastro de bases descargables de mifuturo.cl | Hermes | hecho | 2026-12-20 | `docs/catastro_bases_de_datos_sies.md` y `.csv` (101 archivos) |
+| T1 | Descarga con sha256 y lectura de matrícula 2007–2026 | Claude | en curso | 2026-12-20 | — |
+| H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | por iniciar | 2026-12-20 | — |
+| T2 | Tabla maestra de instituciones (clave IES) | por asignar | por asignar | 2026-12-20 | — |
+| T3 | Oferta, personal académico y titulados | por asignar | por asignar | 2026-12-20 | fuente de titulados ya está en el catastro H0 |
+| T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
+| T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
+| T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
+| T7 | Pronóstico con backtesting | por asignar | por asignar | 2026-12-20 | — |
+| S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | por iniciar | 2026-12-20 | después Claude la saca de `sies_engine.py:82` |
+
+## Bitácora de cambios
+
+- 2026-12-20 — Se crea el tablero. T1 queda para Claude y H1 para Hermes, según el reparto propuesto.

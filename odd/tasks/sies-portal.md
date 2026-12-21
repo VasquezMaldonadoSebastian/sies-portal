@@ -1,5 +1,5 @@
 Proyecto de ciencia de datos SIES por fases hasta un modelo de pronóstico. Rama `main`; entrega ask-on-risk;
-pruebas con `uv run pytest`.
+pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero compartido con Hermes: `TABLERO_TRABAJO.md`.
 
 ## Specs
 
@@ -44,3 +44,7 @@ pruebas con `uv run pytest`.
   confirmar que fue revocada y sacarla.
 - **L5** (2026-12-20) T0 hecho: el RED se observó (no se podía importar el módulo) y luego GREEN. Fuentes verificadas
   en mifuturo.cl el mismo día. Próximo paso: T1.
+- **L6** (2026-12-20) «trabajaras junto a hermes, hermes ha hecho un catastro puedes pedrile tareas tambien».
+  Catastro de Hermes en `docs/catastro_bases_de_datos_sies.{md,csv}` (sin commitear): 101 archivos, ~236,5 MB, 5
+  secciones. Resuelve la fuente de titulados para T3 (Titulación 2007–2025). Retención no aparece como sección
+  propia. Las URLs de `config/fuentes.toml` ya usan `www` y coinciden con el catastro.
