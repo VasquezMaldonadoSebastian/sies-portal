@@ -22,7 +22,9 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T4b | Auditoría de calidad: faltantes, sumas que no cuadran, quiebres de serie | Claude (ayudante) | hecho | 2026-12-21 | `outputs/exploracion/calidad.csv` (76a00f7) |
 | H4 | Cifras oficiales publicadas por SIES (matrícula, titulados, personal, retención) para contrastar | Hermes | hecho | 2026-12-21 | `docs/contraste_cifras_oficiales.md` |
 | T4c | Informe de hallazgos que fija los indicadores de las fases 3–5 | Claude | hecho | 2026-12-21 | `docs/informe_exploracion.md` |
-| T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
+| T5a | Tablas por institución en outputs/ para el tablero | Claude | hecho | 2026-12-21 | `procesar tablero` (8f3f27e) |
+| T5b | Tablero: Ficha, Comparador, Explorador | Claude | esperando decisión |  | referencia visual de «el dashboard de anid» |
+| T5c | Página Grafo rescatada de sies-dashboard | Claude | pendiente |  |  |
 | T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
 | T7 | Pronóstico con backtesting | por asignar | por asignar | 2026-12-20 | — |
 | S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | hecho | 2026-12-21 | revocada según Sebastián; línea quitada en `sies-dashboard` rama `fix/remove-hardcoded-api-key` (commit 36b48c3, sin push) |

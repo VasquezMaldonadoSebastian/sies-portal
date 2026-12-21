@@ -32,7 +32,9 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T4b | S3 | delegado (escritor paralelo a T4a) | hecho (76a00f7) | `analisis/calidad.py`: faltantes, sumas, quiebres de serie |
 | H4 | S3 | Hermes | hecho | cifras oficiales publicadas por SIES para contrastar totales |
 | T4c | S3, S7 | inline | hecho | informe de hallazgos que fija indicadores para T5–T7 |
-| T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
+| T5a | S4, S7 | inline | hecho (8f3f27e) | `procesar tablero`: tablas curadas en outputs/ (matrícula, titulados, personal, retención por IES) |
+| T5b | S3, S4, S7 | por decidir tras el mapeo | pendiente | app: Ficha, Comparador, Explorador con el molde anid-portal |
+| T5c | S5 | por decidir tras el mapeo | pendiente | página Grafo rescatada de sies-dashboard; sin chat ni diagnóstico |
 | T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
@@ -129,3 +131,14 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   (109.768 por institución vs 94.650 personas únicas) y retención universitaria (83,2 % promedio simple vs 84,7 %
   ponderado) por definición. Informe en `docs/informe_exploracion.md` con decisiones para T5–T7; el objetivo de T7
   queda para Sebastián.
+- **L21** (2026-12-21) «arranca» (respuesta a «¿Arranco T5?»). T5 se parte en T5a (publicar tablas curadas en
+  `outputs/`, porque el tablero solo lee ahí y `data/interim` no se versiona), T5b (Ficha, Comparador, Explorador) y
+  T5c (Grafo). Explorador read-only mapea el molde `anid-portal` (no está en las rutas conocidas) y el grafo de
+  `sies-dashboard`. Dato nuevo: la matrícula no trae modalidad en 2007–2010 (todas las filas); el filtro presencial
+  de la vista regional parte en 2011 y esos años se publican como «Sin información».
+- **L22** (2026-12-21) T5a hecho (8f3f27e): `procesar tablero` publica matricula_ies (52.178 filas), titulados_ies
+  (22.378), personal_ies (2.820) y retencion_ies (4.085) en ~3 s; controles: matrícula 2007 776.838 y 2026
+  1.497.548, titulaciones 2025 329.011. Suite 79 tests. Mapeo: `anid-portal` no existe en el equipo (sin repo,
+  sin `fichas.json`); el grafo de sies-dashboard es `grafo/grafo_sies.json` (89 entidades, 5 relaciones, aristas de
+  co-mención) dibujado con pyvis a un HTML; tema terracota en su `.streamlit/config.toml`. Pregunta abierta a
+  Sebastián: qué tablero es la referencia visual de S4.
