@@ -13,6 +13,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 - **S5** Chat deshabilitado; grafo sí; sin diagnóstico: «dejaremos el chat desabilitado mientras tanto pero el grafo
   no (no debe ir el diagnostico ahi)».
 - **S6** Creación: «crea un proyecto en la carpeta de proyectos, con todo lo que conlleva».
+- **S7** Comparar por grupos, matrícula, brecha de género y regiones: «podriamos comparar por grupo al que
+  pertenecen, universidad, cft, etc. privados, publicos, g9, cruch, etc. catolicas de chile. compararemos
+  matricula, brecha de genero, podriamos comparar entre regiones». Supuesto: la región es la de la sede, no la de
+  la casa central (42 IES tienen sedes en varias regiones).
 
 ## Tasks
 
@@ -22,6 +26,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T1 | S2, S4 | inline | hecho | RED (módulos inexistentes) → GREEN 14 tests; control 2026 = 1.497.548 |
 | T1b | S2 | inline | hecho | RED 5 fallas → GREEN 21 tests; reproceso real doble OK |
 | T2 | S4 | inline | hecho | RED (módulo inexistente) → GREEN 28 tests; 217 IES, 116 vigentes |
+| T2c | S7 | inline | pendiente | tabla de grupos: tipo, CRUCH, estatal/privada (SIES) + G9 y católicas (lista curada) |
 | T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
 | T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
@@ -82,3 +87,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   H2 de Hermes aceptado (`docs/estructura_fuentes_t3.md`): 8 códigos cambian de nombre entre años en oferta y
   titulados; la matrícula histórica muestra solo el nombre vigente. S1: key revocada (Sebastián); línea quitada en
   sies-dashboard rama `fix/remove-hardcoded-api-key` commit 36b48c3, sin push. Próximo: T3.
+- **L14** (2026-12-21) «podriamos comparar por grupo al que pertenecen, universidad, cft, etc. privados, publicos,
+  g9, cruch, etc. catolicas de chile. compararemos matricula, brecha de genero, podriamos comparar entre regiones».
+  Medido en matrícula 2026: SIES trae tipo (U/IP/CFT), CRUCH (30) vs. privadas (23) y estatal/privada (U y CFT);
+  G9 y católicas no vienen y se curan con fuente (H3, Hermes); 16 regiones, 42 IES multirregión; mujeres+hombres+nb
+  = total exacto, nb solo desde 2023. Nuevo S7 y T2c.

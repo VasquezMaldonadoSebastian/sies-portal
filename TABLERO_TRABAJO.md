@@ -15,6 +15,8 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | hecho | 2026-12-20 | `docs/fuente_retencion.md`; XLSX 2026 cohortes 2007–2025 por IES, cruce 105/105 por código (revisado por Claude) |
 | T2 | Tabla maestra de instituciones (clave IES) | Claude | hecho | 2026-12-20 | `outputs/instituciones.parquet`: 217 IES, 116 vigentes; suma vigentes = matrícula 2026 (1.497.548); 28 tests |
 | H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | hecho | 2026-12-20 | `docs/estructura_fuentes_t3.md` (hojas, encabezados, 69/65/61/42 columnas, filas por año, cruce de códigos con matrícula) (revisado por Claude: códigos con cambio de nombre confirmados; la matrícula muestra solo el nombre vigente) |
+| T2c | Tabla de grupos para comparar (tipo, CRUCH, estatal/privada, G9, católicas) | Claude | por iniciar | 2026-12-21 | espera H3 para G9 y católicas |
+| H3 | Listas curadas de G9 y de universidades católicas, con fuente y código SIES | Hermes | por iniciar | 2026-12-21 | — |
 | T3 | Oferta, personal académico, titulados y retención | por asignar | por asignar | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
@@ -33,3 +35,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-20 — T2 hecho (Claude): tabla maestra de instituciones en `outputs/instituciones.parquet`.
 - 2026-12-20 — H2 en revisión: `docs/estructura_fuentes_t3.md` (descarga de las 3 bases a carpeta temporal; hojas, encabezados, columnas literales, filas por año, formatos numéricos, rarezas y cruce de códigos de institución con `data/interim/matricula.parquet` verificado).
 - 2026-12-21 — H2 aceptado. Revisión de gzip+T2 aprobada tras corregir `--salidas` ignorado en `procesar matricula`. S1 cerrado: clave fuera del código de sies-dashboard.
+- 2026-12-21 — Nuevo requisito S7 (comparar por grupos, brecha de género y regiones): se abren T2c (Claude) y H3 (Hermes).
