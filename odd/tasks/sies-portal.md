@@ -157,3 +157,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   excepciones (AppTest); servidor real respondió `ok`/200. Ajustes del padre: `st.iframe` en vez de
   `components.html` (obsoleto), `width="stretch"`, y `server.address = "localhost"` porque Streamlit escuchaba en
   todas las interfaces (mostraba URL externa).
+- **L26** (2026-12-21) «buen trabajo guardemos mientras continuamos luego». Pausa con T1–T5 hechos y commiteados en
+  `feat/fase1-datos` (sin push). Al retomar: T6 indicadores (retención, titulados/matrícula, estudiantes por JCE desde
+  2013, conglomerados de pares); después T7, cuyo objetivo elige Sebastián (candidato: matrícula de 1er año por grupo
+  y modalidad). Revisión RDD pendiente desde 9734534 (tramo medium, under_budget).
