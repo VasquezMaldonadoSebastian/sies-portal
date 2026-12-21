@@ -62,3 +62,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   CSV de una corrida anterior, rechaza 0 o >1 CSV), la descarga rechaza cuerpo vacío o truncado (Content-Length),
   el manifiesto se escribe atómico y uno ilegible provoca nueva descarga. Pendiente menor sin tocar: R4-003
   (validar firma ZIP). Próximo: T2.
+- **L10** (2026-12-20) Revisión nativa de T1b: aprobada, receipt quemado. Observación compartida por 3 lentes
+  (R1-001/R3-001/R4-001): el control de Content-Length compara bytes ya descomprimidos con el tamaño comprimido si
+  el servidor responde con gzip, y un header malformado da ValueError en vez de DescargaInvalida. R3-002 es falso
+  positivo (`destino.mkdir` en matricula.py:40). Sin corregir: R3-003 (rglob vs. metadatos de macOS), R3-004 (más
+  casos de manifiesto).

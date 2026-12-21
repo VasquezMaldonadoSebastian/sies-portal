@@ -28,3 +28,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-20 — H1 en revisión: informe en `docs/fuente_retencion.md` (retención 1er año en Informes Anuales, XLSX 2026 cohortes 2007–2025 por institución; cruce por código con matrícula verificado).
 - 2026-12-20 — H1 revisado por Claude (URL principal responde 206, XLSX): hecho. Retención entra a T3.
 - 2026-12-20 — T1 revisado (gentle-ai: aprobado) y T1b hecho (Claude): se corrigieron el CSV viejo, la descarga vacía o truncada y el manifiesto corrupto.
+- 2026-12-20 — T1b revisado (gentle-ai: aprobado). Queda una observación: el control de Content-Length puede rechazar una descarga comprimida (gzip) que llegó completa.
