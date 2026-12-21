@@ -26,4 +26,18 @@ formato = "xlsx"
 anios = [2008, 2026]
 publicada = "2026-11"
 
-# Pendientes de ubicar (la página usa otra ruta): titulados, retención de primer año.
+[titulados]
+nombre = "Titulados de educación superior"
+pagina = "https://www.mifuturo.cl/bases-de-datos-de-titulados/"
+url = "https://www.mifuturo.cl/wp-content/uploads/2026/05/TITULADO_2007-2025_web_27_05_2026_E-1.xlsx"
+formato = "xlsx"
+anios = [2007, 2025]
+publicada = "2026-05-27"
+
+[retencion]
+nombre = "Retención de primer año por institución (informe anual)"
+pagina = "https://www.mifuturo.cl/informes-retencion-de-primer-ano/"
+url = "https://www.mifuturo.cl/wp-content/uploads/2026/09/Informe_Retencion_SIES_2026_270702026.xlsx"
+formato = "xlsx"
+anios = [2007, 2025]
+publicada = "2026-08"

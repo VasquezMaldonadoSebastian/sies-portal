@@ -3,27 +3,19 @@
 from __future__ import annotations
 
 import os
-import re
 import shutil
 import subprocess
 import tempfile
-import unicodedata
 import zipfile
 from pathlib import Path
 
 import pandas as pd
 
+from sies_portal.pipeline.comun import anio_con_prefijo, normalizar_columna, numero
+
 # Prefijos de columnas (ya normalizadas) y su tipo. El resto queda como texto.
 PREFIJOS_ENTEROS = ("total_", "rango_de_edad_", "tes_", "duracion_", "codigo_de_institucion")
 PREFIJOS_DECIMALES = ("promedio_", "pct_")
-PATRON_ANIO = re.compile(r"^MAT_(\d{4})$")
-
-
-def normalizar_columna(nombre: str) -> str:
-    """`' % COBERTURA TES'` -> `pct_cobertura_tes`; `AÑO` -> `anio`."""
-    texto = unicodedata.normalize("NFKD", nombre.strip()).encode("ascii", "ignore").decode()
-    texto = re.sub(r"[^a-z0-9]+", "_", texto.lower().replace("%", "pct ")).strip("_")
-    return "anio" if texto == "ano" else texto
 
 
 def _bsdtar() -> str:
@@ -63,31 +55,17 @@ def extraer_csv(archivo: Path, destino: Path) -> Path:
             shutil.rmtree(temporal, ignore_errors=True)
 
 
-def _anio(valores: pd.Series) -> pd.Series:
-    extraido = valores.str.strip().str.extract(PATRON_ANIO, expand=False)
-    malos = valores[extraido.isna()].unique()
-    if len(malos):
-        raise ValueError(f"año con formato desconocido (se espera MAT_<año>): {list(malos[:5])}")
-    return extraido.astype("int64")
-
-
-def _numero(valores: pd.Series, entero: bool) -> pd.Series:
-    limpio = valores.str.strip().str.rstrip("%").str.replace(",", ".", regex=False).replace("", pd.NA)
-    numeros = pd.to_numeric(limpio, errors="raise")
-    return numeros.astype("Int64") if entero else numeros.astype("float64")
-
-
 def leer_matricula(ruta: Path) -> pd.DataFrame:
     """Lee el CSV oficial (latin-1, `;`) con columnas en snake_case y tipos numéricos."""
     df = pd.read_csv(ruta, sep=";", encoding="latin-1", dtype=str, keep_default_na=False)
     df.columns = [normalizar_columna(c) for c in df.columns]
     for col in df.columns:
         if col == "anio":
-            df[col] = _anio(df[col])
+            df[col] = anio_con_prefijo(df[col], "MAT")
         elif col.startswith(PREFIJOS_ENTEROS):
-            df[col] = _numero(df[col], entero=True)
+            df[col] = numero(df[col], entero=True)
         elif col.startswith(PREFIJOS_DECIMALES):
-            df[col] = _numero(df[col], entero=False)
+            df[col] = numero(df[col], entero=False)
         else:
             df[col] = df[col].str.strip().replace("", pd.NA)
     return df
