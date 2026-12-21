@@ -40,10 +40,14 @@ def _vigente(ruta: Path, manifiesto: Path, url: str) -> Descarga | None:
     """Devuelve la descarga previa si el archivo sigue intacto y viene de la misma URL."""
     if not (ruta.exists() and manifiesto.exists()):
         return None
-    datos = json.loads(manifiesto.read_text(encoding="utf-8"))
-    if datos.get("url") != url or datos.get("sha256") != _sha256(ruta):
+    try:
+        datos = json.loads(manifiesto.read_text(encoding="utf-8"))
+        if datos.get("url") != url or datos.get("sha256") != _sha256(ruta):
+            return None
+        return Descarga(ruta=ruta, sha256=datos["sha256"], bytes=int(datos["bytes"]), descargado=False)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        # Manifiesto ilegible o incompleto: se trata como caché inválida y se vuelve a bajar.
         return None
-    return Descarga(ruta=ruta, sha256=datos["sha256"], bytes=datos["bytes"], descargado=False)
 
 
 def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None) -> Descarga:
@@ -72,6 +76,13 @@ def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None
                     h.update(bloque)
                     f.write(bloque)
                     total += len(bloque)
+            esperado = r.headers.get("content-length")
+            if total == 0:
+                raise DescargaInvalida(f"{fuente.clave}: la respuesta llegó vacía")
+            if esperado is not None and int(esperado) != total:
+                raise DescargaInvalida(
+                    f"{fuente.clave}: llegaron {total} de {esperado} bytes (descarga truncada)"
+                )
         parcial.replace(ruta)
     finally:
         parcial.unlink(missing_ok=True)
@@ -79,7 +90,8 @@ def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None
             cliente.close()
 
     sha = h.hexdigest()
-    manifiesto.write_text(
+    temporal = manifiesto.with_name(manifiesto.name + ".part")
+    temporal.write_text(
         json.dumps(
             {
                 "clave": fuente.clave,
@@ -93,4 +105,5 @@ def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None
         ),
         encoding="utf-8",
     )
+    temporal.replace(manifiesto)
     return Descarga(ruta=ruta, sha256=sha, bytes=total, descargado=True)

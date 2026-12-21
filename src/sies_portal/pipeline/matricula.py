@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
 import zipfile
 from pathlib import Path
@@ -45,12 +46,21 @@ def extraer_csv(archivo: Path, destino: Path) -> Path:
             return Path(z.extract(csvs[0], destino))
         if not rars:
             raise ValueError(f"{archivo.name}: no trae CSV ni RAR (contiene {miembros})")
-        rar = Path(z.extract(rars[0], destino))
-    subprocess.run([_bsdtar(), "-xf", str(rar), "-C", str(destino)], check=True)
-    extraidos = sorted(destino.glob("*.csv"))
-    if not extraidos:
-        raise ValueError(f"{rar.name}: el RAR no trae un CSV")
-    return extraidos[0]
+        temporal = Path(tempfile.mkdtemp(prefix="_rar_", dir=destino))
+        try:
+            rar = Path(z.extract(rars[0], temporal))
+            # Carpeta propia y vacía: solo cuenta lo que trae este RAR, nunca un CSV de una corrida anterior.
+            salida = temporal / "contenido"
+            salida.mkdir()
+            subprocess.run([_bsdtar(), "-xf", str(rar), "-C", str(salida)], check=True)
+            extraidos = sorted(salida.rglob("*.csv"))
+            if not extraidos:
+                raise ValueError(f"{rar.name}: el RAR no trae un CSV")
+            if len(extraidos) > 1:
+                raise ValueError(f"{rar.name}: el RAR trae {len(extraidos)} CSV, se esperaba uno")
+            return extraidos[0].replace(destino / extraidos[0].name)
+        finally:
+            shutil.rmtree(temporal, ignore_errors=True)
 
 
 def _anio(valores: pd.Series) -> pd.Series:

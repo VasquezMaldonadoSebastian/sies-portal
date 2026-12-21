@@ -94,3 +94,39 @@ def test_respuesta_de_error_se_rechaza(tmp_path):
         descargar(FUENTE, tmp_path, cliente=cliente)
 
     assert not (tmp_path / "matricula.zip").exists()
+
+
+def test_respuesta_vacia_se_rechaza(tmp_path):
+    cliente = _cliente(httpx.Response(200, content=b"", headers={"content-type": "application/zip"}), [])
+
+    with pytest.raises(DescargaInvalida, match="vac"):
+        descargar(FUENTE, tmp_path, cliente=cliente)
+
+    assert not (tmp_path / "matricula.zip").exists()
+    assert not (tmp_path / "matricula.manifest.json").exists()
+
+
+def test_descarga_truncada_se_rechaza(tmp_path):
+    respuesta = httpx.Response(
+        200, content=CONTENIDO, headers={"content-type": "application/zip", "content-length": "999"}
+    )
+
+    with pytest.raises(DescargaInvalida, match="999"):
+        descargar(FUENTE, tmp_path, cliente=_cliente(respuesta, []))
+
+    assert not (tmp_path / "matricula.zip").exists()
+
+
+def test_manifiesto_corrupto_provoca_nueva_descarga(tmp_path):
+    llamadas = []
+    cliente = _cliente(_zip_ok(), llamadas)
+    descargar(FUENTE, tmp_path, cliente=cliente)
+    (tmp_path / "matricula.manifest.json").write_text('{"url": "https://', encoding="utf-8")
+
+    resultado = descargar(FUENTE, tmp_path, cliente=cliente)
+
+    assert resultado.descargado is True
+    assert json.loads((tmp_path / "matricula.manifest.json").read_text(encoding="utf-8"))["bytes"] == len(
+        CONTENIDO
+    )
+    assert len(llamadas) == 2

@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from sies_portal.pipeline import matricula as modulo_matricula
 from sies_portal.pipeline.cli import main
 from sies_portal.pipeline.matricula import extraer_csv, leer_matricula
 
@@ -71,6 +72,91 @@ def test_extrae_csv_desde_zip(tmp_path):
 
     assert extraido.suffix == ".csv"
     assert extraido.read_bytes() == csv.read_bytes()
+
+
+def _zip_con_rar(ruta: Path) -> Path:
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr("Matricula.rar", b"Rar!\x1a\x07\x01\x00")
+    return ruta
+
+
+def _bsdtar_falso(contenido: dict[str, bytes], llamadas: list):
+    """Sustituye a bsdtar: escribe `contenido` en la carpeta `-C` como si viniera del RAR."""
+
+    def correr(argumentos, check):
+        llamadas.append(argumentos)
+        carpeta = Path(argumentos[argumentos.index("-C") + 1])
+        for nombre, datos in contenido.items():
+            (carpeta / nombre).parent.mkdir(parents=True, exist_ok=True)
+            (carpeta / nombre).write_bytes(datos)
+
+    return correr
+
+
+def test_extrae_csv_desde_rar_y_no_toma_un_csv_viejo(tmp_path, monkeypatch):
+    destino = tmp_path / "interim"
+    destino.mkdir()
+    (destino / "Matricula_2007_2025_WEB_01_01_2025.csv").write_bytes(b"corte viejo")
+    llamadas = []
+    monkeypatch.setattr(modulo_matricula, "_bsdtar", lambda: "bsdtar")
+    monkeypatch.setattr(
+        modulo_matricula.subprocess,
+        "run",
+        _bsdtar_falso({"Matricula_2007_2026_WEB_10_07_2026.csv": b"nuevo"}, llamadas),
+    )
+
+    extraido = extraer_csv(_zip_con_rar(tmp_path / "m.zip"), destino)
+
+    assert extraido.read_bytes() == b"nuevo"
+    assert extraido.parent == destino
+    assert llamadas[0][:2] == ["bsdtar", "-xf"]
+    assert sorted(p.name for p in destino.iterdir()) == [
+        "Matricula_2007_2025_WEB_01_01_2025.csv",
+        "Matricula_2007_2026_WEB_10_07_2026.csv",
+    ]
+
+
+def test_rar_sin_csv_se_rechaza(tmp_path, monkeypatch):
+    monkeypatch.setattr(modulo_matricula, "_bsdtar", lambda: "bsdtar")
+    monkeypatch.setattr(modulo_matricula.subprocess, "run", _bsdtar_falso({"leeme.txt": b"x"}, []))
+
+    with pytest.raises(ValueError, match="no trae un CSV"):
+        extraer_csv(_zip_con_rar(tmp_path / "m.zip"), tmp_path / "interim")
+
+
+def test_rar_con_varios_csv_se_rechaza(tmp_path, monkeypatch):
+    monkeypatch.setattr(modulo_matricula, "_bsdtar", lambda: "bsdtar")
+    monkeypatch.setattr(
+        modulo_matricula.subprocess, "run", _bsdtar_falso({"a.csv": b"1", "sub/b.csv": b"2"}, [])
+    )
+
+    with pytest.raises(ValueError, match="2 CSV"):
+        extraer_csv(_zip_con_rar(tmp_path / "m.zip"), tmp_path / "interim")
+
+
+def test_cli_descargar_no_repite_un_archivo_intacto(tmp_path, capsys):
+    import hashlib
+    import json
+
+    from sies_portal.pipeline.cli import CATALOGO
+    from sies_portal.pipeline.fuentes import cargar_fuentes
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "matricula.zip").write_bytes(b"PK-base")
+    (raw / "matricula.manifest.json").write_text(
+        json.dumps(
+            {
+                "url": cargar_fuentes(CATALOGO)["matricula"].url,
+                "sha256": hashlib.sha256(b"PK-base").hexdigest(),
+                "bytes": 7,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert main(["descargar", "matricula", "--datos", str(tmp_path)]) == 0
+    assert "ya estaba intacto" in capsys.readouterr().out
 
 
 def test_cli_procesa_matricula_a_parquet(tmp_path, capsys):

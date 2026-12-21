@@ -20,6 +20,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 |---|---|---|---|---|
 | T0 | S1, S6 | inline | hecho | andamiaje, catálogo de fuentes, CLI `fuentes`, 3 tests |
 | T1 | S2, S4 | inline | hecho | RED (módulos inexistentes) → GREEN 14 tests; control 2026 = 1.497.548 |
+| T1b | S2 | inline | hecho | RED 5 fallas → GREEN 21 tests; reproceso real doble OK |
 | T2 | S4 | — | pendiente | tabla maestra de instituciones (clave IES) |
 | T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
@@ -56,3 +57,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 - **L8** (2026-12-20) H1 de Hermes hecho y revisado: la retención de 1er año está en Informes Anuales
   (`docs/fuente_retencion.md`), XLSX 2026 con cohortes 2007–2025 por institución en formato ancho; el cruce con la
   matrícula por código de institución da 105/105. Se suma a T3.
+- **L9** (2026-12-20) Revisión nativa de T1 (riesgo, resiliencia, confiabilidad): aprobada, receipt quemado, 8
+  observaciones no bloqueantes. Con «dale» se abrió T1b: el RAR se extrae en carpeta temporal propia (no toma un
+  CSV de una corrida anterior, rechaza 0 o >1 CSV), la descarga rechaza cuerpo vacío o truncado (Content-Length),
+  el manifiesto se escribe atómico y uno ilegible provoca nueva descarga. Pendiente menor sin tocar: R4-003
+  (validar firma ZIP). Próximo: T2.
