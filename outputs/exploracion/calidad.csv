@@ -1,0 +1,357 @@
+base,chequeo,anio,filas_afectadas,detalle
+matricula,faltantes,2007,729,total_matricula_mujeres: 8.3% faltante (729 de 8796)
+matricula,faltantes,2007,528,total_matricula_hombres: 6.0% faltante (528 de 8796)
+matricula,faltantes,2008,797,total_matricula_mujeres: 8.0% faltante (797 de 9943)
+matricula,faltantes,2008,602,total_matricula_hombres: 6.1% faltante (602 de 9943)
+matricula,faltantes,2009,893,total_matricula_mujeres: 7.8% faltante (893 de 11414)
+matricula,faltantes,2009,799,total_matricula_hombres: 7.0% faltante (799 de 11414)
+matricula,faltantes,2010,942,total_matricula_mujeres: 7.8% faltante (942 de 12147)
+matricula,faltantes,2010,832,total_matricula_hombres: 6.8% faltante (832 de 12147)
+matricula,faltantes,2011,908,total_matricula_mujeres: 7.3% faltante (908 de 12514)
+matricula,faltantes,2011,914,total_matricula_hombres: 7.3% faltante (914 de 12514)
+matricula,faltantes,2012,1011,total_matricula_mujeres: 7.6% faltante (1011 de 13270)
+matricula,faltantes,2012,1049,total_matricula_hombres: 7.9% faltante (1049 de 13270)
+matricula,faltantes,2013,1128,total_matricula_mujeres: 7.9% faltante (1128 de 14285)
+matricula,faltantes,2013,1161,total_matricula_hombres: 8.1% faltante (1161 de 14285)
+matricula,faltantes,2014,1016,total_matricula_mujeres: 6.9% faltante (1016 de 14645)
+matricula,faltantes,2014,1192,total_matricula_hombres: 8.1% faltante (1192 de 14645)
+matricula,faltantes,2015,1093,total_matricula_mujeres: 7.4% faltante (1093 de 14788)
+matricula,faltantes,2015,1267,total_matricula_hombres: 8.6% faltante (1267 de 14788)
+matricula,faltantes,2016,1050,total_matricula_mujeres: 7.1% faltante (1050 de 14750)
+matricula,faltantes,2016,1231,total_matricula_hombres: 8.3% faltante (1231 de 14750)
+matricula,faltantes,2017,1071,total_matricula_mujeres: 7.3% faltante (1071 de 14730)
+matricula,faltantes,2017,1282,total_matricula_hombres: 8.7% faltante (1282 de 14730)
+matricula,faltantes,2018,1065,total_matricula_mujeres: 7.1% faltante (1065 de 14911)
+matricula,faltantes,2018,1316,total_matricula_hombres: 8.8% faltante (1316 de 14911)
+matricula,faltantes,2019,1045,total_matricula_mujeres: 7.2% faltante (1045 de 14543)
+matricula,faltantes,2019,1238,total_matricula_hombres: 8.5% faltante (1238 de 14543)
+matricula,faltantes,2020,990,total_matricula_mujeres: 6.9% faltante (990 de 14383)
+matricula,faltantes,2020,1201,total_matricula_hombres: 8.4% faltante (1201 de 14383)
+matricula,faltantes,2021,1224,total_matricula_mujeres: 7.9% faltante (1224 de 15399)
+matricula,faltantes,2021,1185,total_matricula_hombres: 7.7% faltante (1185 de 15399)
+matricula,faltantes,2022,1289,total_matricula_mujeres: 8.2% faltante (1289 de 15712)
+matricula,faltantes,2022,1270,total_matricula_hombres: 8.1% faltante (1270 de 15712)
+matricula,faltantes,2023,1405,total_matricula_mujeres: 8.8% faltante (1405 de 16050)
+matricula,faltantes,2023,1266,total_matricula_hombres: 7.9% faltante (1266 de 16050)
+matricula,faltantes,2023,16048,total_matricula_no_binarios_o_indefinidos: 100.0% faltante (16048 de 16050)
+matricula,faltantes,2024,1276,total_matricula_mujeres: 8.0% faltante (1276 de 15889)
+matricula,faltantes,2024,1206,total_matricula_hombres: 7.6% faltante (1206 de 15889)
+matricula,faltantes,2024,15875,total_matricula_no_binarios_o_indefinidos: 99.9% faltante (15875 de 15889)
+matricula,faltantes,2025,1192,total_matricula_mujeres: 7.4% faltante (1192 de 16090)
+matricula,faltantes,2025,1173,total_matricula_hombres: 7.3% faltante (1173 de 16090)
+matricula,faltantes,2025,16063,total_matricula_no_binarios_o_indefinidos: 99.8% faltante (16063 de 16090)
+matricula,faltantes,2026,1104,total_matricula_mujeres: 6.9% faltante (1104 de 15901)
+matricula,faltantes,2026,1141,total_matricula_hombres: 7.2% faltante (1141 de 15901)
+matricula,faltantes,2026,15862,total_matricula_no_binarios_o_indefinidos: 99.8% faltante (15862 de 15901)
+matricula,quiebre_instituciones,2008,9,"9 instituciones aparecen vs. año anterior: 108, 113, 165, 171, 308, 488, 676, 693, 709"
+matricula,quiebre_instituciones,2008,9,"9 instituciones desaparecen vs. año anterior: 112, 146, 208, 303, 349, 401, 409, 531, 600"
+matricula,quiebre_instituciones,2009,2,"2 instituciones aparecen vs. año anterior: 146, 714"
+matricula,quiebre_instituciones,2009,6,"6 instituciones desaparecen vs. año anterior: 1, 212, 325, 448, 470, 634"
+matricula,quiebre_instituciones,2010,2,"2 instituciones aparecen vs. año anterior: 1, 730"
+matricula,quiebre_instituciones,2010,7,"7 instituciones desaparecen vs. año anterior: 311, 315, 392, 483, 556, 590, 602"
+matricula,quiebre_instituciones,2011,2,"2 instituciones aparecen vs. año anterior: 315, 767"
+matricula,quiebre_instituciones,2011,4,"4 instituciones desaparecen vs. año anterior: 146, 308, 431, 432"
+matricula,quiebre_instituciones,2012,1,1 instituciones aparecen vs. año anterior: 759
+matricula,quiebre_instituciones,2012,9,"9 instituciones desaparecen vs. año anterior: 168, 266, 276, 313, 315, 488, 490, 551, 586"
+matricula,quiebre_instituciones,2013,3,"3 instituciones aparecen vs. año anterior: 315, 488, 743"
+matricula,quiebre_instituciones,2013,4,"4 instituciones desaparecen vs. año anterior: 107, 462, 504, 649"
+matricula,quiebre_instituciones,2014,2,"2 instituciones aparecen vs. año anterior: 754, 782"
+matricula,quiebre_instituciones,2014,4,"4 instituciones desaparecen vs. año anterior: 133, 339, 488, 637"
+matricula,quiebre_instituciones,2015,4,"4 instituciones desaparecen vs. año anterior: 206, 293, 381, 598"
+matricula,quiebre_instituciones,2016,6,"6 instituciones desaparecen vs. año anterior: 230, 314, 326, 399, 445, 759"
+matricula,quiebre_instituciones,2017,2,"2 instituciones aparecen vs. año anterior: 895, 896"
+matricula,quiebre_instituciones,2017,4,"4 instituciones desaparecen vs. año anterior: 131, 254, 258, 554"
+matricula,quiebre_instituciones,2018,3,"3 instituciones aparecen vs. año anterior: 258, 914, 916"
+matricula,quiebre_instituciones,2018,5,"5 instituciones desaparecen vs. año anterior: 40, 119, 224, 228, 679"
+matricula,quiebre_instituciones,2019,3,"3 instituciones aparecen vs. año anterior: 906, 910, 918"
+matricula,quiebre_instituciones,2019,8,"8 instituciones desaparecen vs. año anterior: 25, 27, 47, 148, 221, 484, 709, 782"
+matricula,quiebre_instituciones,2020,5,"5 instituciones aparecen vs. año anterior: 908, 911, 912, 917, 920"
+matricula,quiebre_instituciones,2020,6,"6 instituciones desaparecen vs. año anterior: 29, 109, 126, 258, 285, 492"
+matricula,quiebre_instituciones,2021,4,"4 instituciones aparecen vs. año anterior: 258, 492, 902, 909"
+matricula,quiebre_instituciones,2021,9,"9 instituciones desaparecen vs. año anterior: 138, 140, 183, 261, 307, 315, 390, 498, 550"
+matricula,quiebre_instituciones,2022,3,"3 instituciones aparecen vs. año anterior: 913, 915, 919"
+matricula,quiebre_instituciones,2022,5,"5 instituciones desaparecen vs. año anterior: 258, 492, 651, 743, 767"
+matricula,quiebre_instituciones,2023,1,1 instituciones aparecen vs. año anterior: 951
+matricula,quiebre_instituciones,2023,6,"6 instituciones desaparecen vs. año anterior: 229, 305, 374, 398, 536, 591"
+matricula,quiebre_instituciones,2024,1,1 instituciones aparecen vs. año anterior: 959
+matricula,quiebre_instituciones,2024,3,"3 instituciones desaparecen vs. año anterior: 165, 273, 280"
+matricula,quiebre_instituciones,2025,5,"5 instituciones desaparecen vs. año anterior: 48, 132, 170, 236, 714"
+matricula,quiebre_instituciones,2026,5,"5 instituciones desaparecen vs. año anterior: 16, 103, 328, 430, 633"
+matricula,salto_ies,2008,8,"8 instituciones con cambio > 50%: 9: 2,191 -> 3,746; 16: 5,648 -> 1,145; 17: 1,054 -> 1,614; 46: 1,470 -> 4,679; 48: 707 -> 54; 602: 706 -> 292; 629: 816 -> 1,249; 701: 664 -> 999"
+matricula,salto_ies,2009,5,"5 instituciones con cambio > 50%: 17: 1,614 -> 3,228; 84: 5,829 -> 13,468; 132: 794 -> 1,761; 374: 1,369 -> 2,872; 701: 999 -> 1,597"
+matricula,salto_ies,2010,6,"6 instituciones con cambio > 50%: 16: 1,331 -> 2,067; 113: 1,043 -> 2,391; 117: 553 -> 913; 328: 735 -> 1,119; 374: 2,872 -> 6,576; 390: 921 -> 1,895"
+matricula,salto_ies,2011,3,"3 instituciones con cambio > 50%: 152: 3,380 -> 11,794; 214: 550 -> 1,436; 390: 1,895 -> 3,039"
+matricula,salto_ies,2012,6,"6 instituciones con cambio > 50%: 48: 605 -> 1,881; 68: 944 -> 2,724; 113: 2,631 -> 5,014; 117: 1,064 -> 2,123; 224: 6,595 -> 3,130; 498: 933 -> 1,491"
+matricula,salto_ies,2013,4,"4 instituciones con cambio > 50%: 27: 16,907 -> 8,392; 117: 2,123 -> 3,190; 293: 921 -> 390; 676: 504 -> 844"
+matricula,salto_ies,2014,3,"3 instituciones con cambio > 50%: 27: 8,392 -> 1,469; 117: 3,190 -> 5,205; 214: 1,464 -> 563"
+matricula,salto_ies,2015,5,"5 instituciones con cambio > 50%: 27: 1,469 -> 400; 40: 3,357 -> 1,120; 228: 766 -> 350; 629: 1,224 -> 1,977; 679: 867 -> 367"
+matricula,salto_ies,2016,4,"4 instituciones con cambio > 50%: 171: 625 -> 962; 224: 1,377 -> 425; 312: 586 -> 1,414; 484: 920 -> 453"
+matricula,salto_ies,2017,4,"4 instituciones con cambio > 50%: 1: 1,017 -> 2,048; 29: 2,855 -> 704; 68: 2,005 -> 3,342; 221: 4,733 -> 2,194"
+matricula,salto_ies,2018,8,"8 instituciones con cambio > 50%: 25: 2,626 -> 1,103; 29: 704 -> 148; 48: 1,995 -> 3,915; 126: 12,335 -> 3,292; 221: 2,194 -> 212; 261: 1,236 -> 533; 374: 3,391 -> 1,399; 390: 1,830 -> 903"
+matricula,salto_ies,2019,6,"6 instituciones con cambio > 50%: 126: 3,292 -> 312; 183: 1,181 -> 433; 214: 1,005 -> 1,569; 374: 1,399 -> 440; 390: 903 -> 180; 895: 1,328 -> 2,280"
+matricula,salto_ies,2020,6,"6 instituciones con cambio > 50%: 48: 3,297 -> 1,243; 132: 2,609 -> 4,001; 312: 689 -> 1,571; 435: 1,396 -> 581; 498: 2,319 -> 703; 550: 826 -> 282"
+matricula,salto_ies,2021,2,"2 instituciones con cambio > 50%: 312: 1,571 -> 2,672; 536: 2,989 -> 370"
+matricula,salto_ies,2022,1,1 instituciones con cambio > 50%: 48: 827 -> 226
+matricula,salto_ies,2023,4,"4 instituciones con cambio > 50%: 54: 9,117 -> 4,217; 132: 2,983 -> 1,125; 312: 2,374 -> 4,095; 914: 562 -> 1,095"
+matricula,salto_ies,2024,6,"6 instituciones con cambio > 50%: 7: 850 -> 416; 54: 4,217 -> 1,395; 132: 1,125 -> 237; 171: 1,546 -> 3,549; 426: 1,503 -> 745; 916: 916 -> 1,480"
+matricula,salto_ies,2025,10,"10 instituciones con cambio > 50%: 16: 1,086 -> 528; 54: 1,395 -> 338; 103: 1,376 -> 502; 144: 4,258 -> 1,963; 162: 1,468 -> 2,522; 171: 3,549 -> 7,102; 176: 3,137 -> 1,565; 426: 745 -> 89; 633: 1,016 -> 312; 913: 972 -> 1,599"
+matricula,salto_ies,2026,4,"4 instituciones con cambio > 50%: 100: 61,410 -> 114,680; 113: 6,035 -> 10,062; 214: 1,036 -> 431; 912: 959 -> 1,506"
+titulados,faltantes,2007,2293,titulaciones_mujeres_por_programa: 26.7% faltante (2293 de 8591)
+titulados,faltantes,2007,1768,titulaciones_hombres_por_programa: 20.6% faltante (1768 de 8591)
+titulados,faltantes,2008,2291,titulaciones_mujeres_por_programa: 24.3% faltante (2291 de 9419)
+titulados,faltantes,2008,1899,titulaciones_hombres_por_programa: 20.2% faltante (1899 de 9419)
+titulados,faltantes,2009,2235,titulaciones_mujeres_por_programa: 23.1% faltante (2235 de 9681)
+titulados,faltantes,2009,1773,titulaciones_hombres_por_programa: 18.3% faltante (1773 de 9681)
+titulados,faltantes,2010,2128,titulaciones_mujeres_por_programa: 23.2% faltante (2128 de 9190)
+titulados,faltantes,2010,1608,titulaciones_hombres_por_programa: 17.5% faltante (1608 de 9190)
+titulados,faltantes,2011,1979,titulaciones_mujeres_por_programa: 20.5% faltante (1979 de 9669)
+titulados,faltantes,2011,1720,titulaciones_hombres_por_programa: 17.8% faltante (1720 de 9669)
+titulados,faltantes,2012,2248,titulaciones_mujeres_por_programa: 20.7% faltante (2248 de 10868)
+titulados,faltantes,2012,1899,titulaciones_hombres_por_programa: 17.5% faltante (1899 de 10868)
+titulados,faltantes,2013,2232,titulaciones_mujeres_por_programa: 19.4% faltante (2232 de 11522)
+titulados,faltantes,2013,1896,titulaciones_hombres_por_programa: 16.5% faltante (1896 de 11522)
+titulados,faltantes,2014,2391,titulaciones_mujeres_por_programa: 19.1% faltante (2391 de 12496)
+titulados,faltantes,2014,2094,titulaciones_hombres_por_programa: 16.8% faltante (2094 de 12496)
+titulados,faltantes,2015,2600,titulaciones_mujeres_por_programa: 19.0% faltante (2600 de 13713)
+titulados,faltantes,2015,2354,titulaciones_hombres_por_programa: 17.2% faltante (2354 de 13713)
+titulados,faltantes,2016,2177,titulaciones_mujeres_por_programa: 17.0% faltante (2177 de 12810)
+titulados,faltantes,2016,1950,titulaciones_hombres_por_programa: 15.2% faltante (1950 de 12810)
+titulados,faltantes,2017,2352,titulaciones_mujeres_por_programa: 17.1% faltante (2352 de 13715)
+titulados,faltantes,2017,2270,titulaciones_hombres_por_programa: 16.6% faltante (2270 de 13715)
+titulados,faltantes,2018,2238,titulaciones_mujeres_por_programa: 16.2% faltante (2238 de 13847)
+titulados,faltantes,2018,2148,titulaciones_hombres_por_programa: 15.5% faltante (2148 de 13847)
+titulados,faltantes,2019,2113,titulaciones_mujeres_por_programa: 16.3% faltante (2113 de 12943)
+titulados,faltantes,2019,1862,titulaciones_hombres_por_programa: 14.4% faltante (1862 de 12943)
+titulados,faltantes,2020,2132,titulaciones_mujeres_por_programa: 17.1% faltante (2132 de 12437)
+titulados,faltantes,2020,2017,titulaciones_hombres_por_programa: 16.2% faltante (2017 de 12437)
+titulados,faltantes,2021,2179,titulaciones_mujeres_por_programa: 16.1% faltante (2179 de 13571)
+titulados,faltantes,2021,2034,titulaciones_hombres_por_programa: 15.0% faltante (2034 de 13571)
+titulados,faltantes,2022,2363,titulaciones_mujeres_por_programa: 16.2% faltante (2363 de 14554)
+titulados,faltantes,2022,2207,titulaciones_hombres_por_programa: 15.2% faltante (2207 de 14554)
+titulados,faltantes,2023,2370,titulaciones_mujeres_por_programa: 16.1% faltante (2370 de 14681)
+titulados,faltantes,2023,2071,titulaciones_hombres_por_programa: 14.1% faltante (2071 de 14681)
+titulados,faltantes,2023,14678,titulaciones_nb_e_indefinido_por_programa: 100.0% faltante (14678 de 14681)
+titulados,faltantes,2024,2333,titulaciones_mujeres_por_programa: 15.7% faltante (2333 de 14898)
+titulados,faltantes,2024,2021,titulaciones_hombres_por_programa: 13.6% faltante (2021 de 14898)
+titulados,faltantes,2024,14896,titulaciones_nb_e_indefinido_por_programa: 100.0% faltante (14896 de 14898)
+titulados,faltantes,2025,2501,titulaciones_mujeres_por_programa: 16.2% faltante (2501 de 15469)
+titulados,faltantes,2025,2078,titulaciones_hombres_por_programa: 13.4% faltante (2078 de 15469)
+titulados,faltantes,2025,15456,titulaciones_nb_e_indefinido_por_programa: 99.9% faltante (15456 de 15469)
+titulados,quiebre_serie,2011,1,"total nacional 119,105 -> 137,073 (+15.1%)"
+titulados,quiebre_serie,2013,1,"total nacional 156,000 -> 182,179 (+16.8%)"
+titulados,quiebre_serie,2020,1,"total nacional 246,619 -> 203,598 (-17.4%)"
+titulados,quiebre_serie,2021,1,"total nacional 203,598 -> 281,491 (+38.3%)"
+titulados,quiebre_instituciones,2008,8,"8 instituciones aparecen vs. año anterior: 165, 308, 315, 445, 504, 590, 679, 691"
+titulados,quiebre_instituciones,2008,5,"5 instituciones desaparecen vs. año anterior: 112, 146, 193, 470, 600"
+titulados,quiebre_instituciones,2009,4,"4 instituciones aparecen vs. año anterior: 193, 649, 651, 701"
+titulados,quiebre_instituciones,2009,8,"8 instituciones desaparecen vs. año anterior: 212, 311, 315, 392, 483, 556, 590, 602"
+titulados,quiebre_instituciones,2010,3,"3 instituciones aparecen vs. año anterior: 117, 315, 709"
+titulados,quiebre_instituciones,2010,1,1 instituciones desaparecen vs. año anterior: 171
+titulados,quiebre_instituciones,2011,4,"4 instituciones aparecen vs. año anterior: 171, 676, 693, 730"
+titulados,quiebre_instituciones,2011,10,"10 instituciones desaparecen vs. año anterior: 48, 266, 276, 308, 313, 431, 432, 488, 490, 551"
+titulados,quiebre_instituciones,2012,2,"2 instituciones aparecen vs. año anterior: 48, 488"
+titulados,quiebre_instituciones,2012,10,"10 instituciones desaparecen vs. año anterior: 107, 168, 254, 315, 339, 462, 586, 591, 649, 730"
+titulados,quiebre_instituciones,2013,5,"5 instituciones aparecen vs. año anterior: 254, 339, 591, 714, 730"
+titulados,quiebre_instituciones,2014,2,"2 instituciones aparecen vs. año anterior: 315, 767"
+titulados,quiebre_instituciones,2014,5,"5 instituciones desaparecen vs. año anterior: 254, 339, 488, 504, 637"
+titulados,quiebre_instituciones,2015,10,"10 instituciones desaparecen vs. año anterior: 133, 206, 258, 293, 315, 326, 381, 399, 445, 598"
+titulados,quiebre_instituciones,2016,2,"2 instituciones aparecen vs. año anterior: 258, 782"
+titulados,quiebre_instituciones,2016,3,"3 instituciones desaparecen vs. año anterior: 230, 285, 314"
+titulados,quiebre_instituciones,2017,2,"2 instituciones aparecen vs. año anterior: 285, 743"
+titulados,quiebre_instituciones,2017,6,"6 instituciones desaparecen vs. año anterior: 40, 109, 131, 224, 228, 679"
+titulados,quiebre_instituciones,2018,2,"2 instituciones aparecen vs. año anterior: 109, 315"
+titulados,quiebre_instituciones,2018,6,"6 instituciones desaparecen vs. año anterior: 27, 119, 484, 554, 709, 782"
+titulados,quiebre_instituciones,2019,3,"3 instituciones aparecen vs. año anterior: 40, 754, 918"
+titulados,quiebre_instituciones,2019,7,"7 instituciones desaparecen vs. año anterior: 16, 29, 109, 126, 148, 258, 374"
+titulados,quiebre_instituciones,2020,4,"4 instituciones aparecen vs. año anterior: 258, 374, 914, 916"
+titulados,quiebre_instituciones,2020,7,"7 instituciones desaparecen vs. año anterior: 138, 140, 261, 285, 307, 315, 730"
+titulados,quiebre_instituciones,2021,8,"8 instituciones aparecen vs. año anterior: 16, 730, 895, 896, 902, 906, 910, 911"
+titulados,quiebre_instituciones,2021,8,"8 instituciones desaparecen vs. año anterior: 183, 221, 258, 498, 550, 651, 767, 918"
+titulados,quiebre_instituciones,2022,5,"5 instituciones aparecen vs. año anterior: 908, 912, 917, 918, 920"
+titulados,quiebre_instituciones,2022,4,"4 instituciones desaparecen vs. año anterior: 229, 390, 536, 743"
+titulados,quiebre_instituciones,2023,1,1 instituciones aparecen vs. año anterior: 909
+titulados,quiebre_instituciones,2023,7,"7 instituciones desaparecen vs. año anterior: 165, 273, 280, 305, 374, 492, 591"
+titulados,quiebre_instituciones,2024,3,"3 instituciones aparecen vs. año anterior: 913, 915, 919"
+titulados,quiebre_instituciones,2024,3,"3 instituciones desaparecen vs. año anterior: 47, 170, 398"
+titulados,quiebre_instituciones,2025,5,"5 instituciones aparecen vs. año anterior: 47, 165, 280, 951, 959"
+titulados,quiebre_instituciones,2025,7,"7 instituciones desaparecen vs. año anterior: 16, 40, 48, 132, 236, 633, 714"
+oferta,faltantes,2022,408,matricula_anual: 1.6% faltante (408 de 25568)
+oferta,faltantes,2024,16,matricula_anual: 0.1% faltante (16 de 28204)
+oferta,quiebre_instituciones,2011,1,1 instituciones aparecen vs. año anterior: 730
+oferta,quiebre_instituciones,2012,1,1 instituciones aparecen vs. año anterior: 767
+oferta,quiebre_instituciones,2012,5,"5 instituciones desaparecen vs. año anterior: 311, 392, 556, 602, 634"
+oferta,quiebre_instituciones,2013,1,1 instituciones aparecen vs. año anterior: 759
+oferta,quiebre_instituciones,2013,6,"6 instituciones desaparecen vs. año anterior: 308, 431, 432, 483, 551, 590"
+oferta,quiebre_instituciones,2014,2,"2 instituciones aparecen vs. año anterior: 743, 754"
+oferta,quiebre_instituciones,2014,11,"11 instituciones desaparecen vs. año anterior: 107, 146, 168, 266, 276, 313, 462, 490, 504, 586 y 1 más"
+oferta,quiebre_instituciones,2015,1,1 instituciones aparecen vs. año anterior: 782
+oferta,quiebre_instituciones,2015,5,"5 instituciones desaparecen vs. año anterior: 112, 133, 339, 488, 637"
+oferta,quiebre_instituciones,2016,9,"9 instituciones desaparecen vs. año anterior: 206, 230, 293, 326, 381, 399, 445, 598, 759"
+oferta,quiebre_instituciones,2017,2,"2 instituciones aparecen vs. año anterior: 895, 896"
+oferta,quiebre_instituciones,2017,2,"2 instituciones desaparecen vs. año anterior: 254, 314"
+oferta,quiebre_instituciones,2018,2,"2 instituciones aparecen vs. año anterior: 914, 916"
+oferta,quiebre_instituciones,2018,3,"3 instituciones desaparecen vs. año anterior: 224, 228, 679"
+oferta,quiebre_instituciones,2019,5,"5 instituciones aparecen vs. año anterior: 740, 741, 906, 910, 918"
+oferta,quiebre_instituciones,2019,3,"3 instituciones desaparecen vs. año anterior: 119, 484, 782"
+oferta,quiebre_instituciones,2020,5,"5 instituciones aparecen vs. año anterior: 908, 911, 912, 917, 920"
+oferta,quiebre_instituciones,2020,8,"8 instituciones desaparecen vs. año anterior: 27, 29, 126, 148, 221, 258, 554, 709"
+oferta,quiebre_instituciones,2021,3,"3 instituciones aparecen vs. año anterior: 258, 902, 909"
+oferta,quiebre_instituciones,2021,11,"11 instituciones desaparecen vs. año anterior: 25, 40, 47, 109, 131, 140, 183, 261, 285, 307 y 1 más"
+oferta,quiebre_instituciones,2022,3,"3 instituciones aparecen vs. año anterior: 913, 915, 919"
+oferta,quiebre_instituciones,2022,3,"3 instituciones desaparecen vs. año anterior: 258, 315, 651"
+oferta,quiebre_instituciones,2023,1,1 instituciones aparecen vs. año anterior: 951
+oferta,quiebre_instituciones,2023,10,"10 instituciones desaparecen vs. año anterior: 229, 305, 390, 492, 498, 536, 591, 658, 743, 767"
+oferta,quiebre_instituciones,2024,1,1 instituciones aparecen vs. año anterior: 959
+oferta,quiebre_instituciones,2024,1,1 instituciones desaparecen vs. año anterior: 138
+oferta,quiebre_instituciones,2025,5,"5 instituciones aparecen vs. año anterior: 627, 961, 966, 969, 970"
+oferta,quiebre_instituciones,2025,7,"7 instituciones desaparecen vs. año anterior: 48, 165, 170, 273, 280, 374, 398"
+oferta,quiebre_instituciones,2026,6,"6 instituciones desaparecen vs. año anterior: 16, 132, 236, 430, 633, 714"
+personal_academico_numero,suma_edad,2025,1,1 filas con suma != total (tol. 0.0; dif. máx. 1)
+personal_academico_numero,suma_edad,2026,4,4 filas con suma != total (tol. 0.0; dif. máx. 1)
+personal_academico_numero,quiebre_instituciones,2009,2,"2 instituciones aparecen vs. año anterior: 146, 714"
+personal_academico_numero,quiebre_instituciones,2009,6,"6 instituciones desaparecen vs. año anterior: 1, 103, 212, 325, 470, 634"
+personal_academico_numero,quiebre_instituciones,2010,2,"2 instituciones aparecen vs. año anterior: 103, 730"
+personal_academico_numero,quiebre_instituciones,2010,8,"8 instituciones desaparecen vs. año anterior: 236, 311, 315, 392, 483, 556, 590, 602"
+personal_academico_numero,quiebre_instituciones,2011,2,"2 instituciones aparecen vs. año anterior: 315, 767"
+personal_academico_numero,quiebre_instituciones,2011,3,"3 instituciones desaparecen vs. año anterior: 308, 431, 432"
+personal_academico_numero,quiebre_instituciones,2012,1,1 instituciones aparecen vs. año anterior: 759
+personal_academico_numero,quiebre_instituciones,2012,9,"9 instituciones desaparecen vs. año anterior: 146, 168, 276, 313, 315, 462, 490, 551, 586"
+personal_academico_numero,quiebre_instituciones,2013,5,"5 instituciones aparecen vs. año anterior: 1, 10, 236, 315, 743"
+personal_academico_numero,quiebre_instituciones,2013,5,"5 instituciones desaparecen vs. año anterior: 107, 266, 339, 504, 649"
+personal_academico_numero,quiebre_instituciones,2014,2,"2 instituciones aparecen vs. año anterior: 754, 782"
+personal_academico_numero,quiebre_instituciones,2014,3,"3 instituciones desaparecen vs. año anterior: 133, 488, 637"
+personal_academico_numero,quiebre_instituciones,2015,6,"6 instituciones desaparecen vs. año anterior: 206, 293, 381, 399, 445, 598"
+personal_academico_numero,quiebre_instituciones,2016,3,"3 instituciones desaparecen vs. año anterior: 228, 326, 759"
+personal_academico_numero,quiebre_instituciones,2017,2,"2 instituciones aparecen vs. año anterior: 895, 896"
+personal_academico_numero,quiebre_instituciones,2017,5,"5 instituciones desaparecen vs. año anterior: 230, 254, 258, 314, 554"
+personal_academico_numero,quiebre_instituciones,2018,4,"4 instituciones aparecen vs. año anterior: 258, 554, 914, 916"
+personal_academico_numero,quiebre_instituciones,2018,5,"5 instituciones desaparecen vs. año anterior: 40, 131, 221, 224, 679"
+personal_academico_numero,quiebre_instituciones,2019,3,"3 instituciones aparecen vs. año anterior: 906, 910, 918"
+personal_academico_numero,quiebre_instituciones,2019,8,"8 instituciones desaparecen vs. año anterior: 25, 27, 47, 119, 484, 554, 709, 782"
+personal_academico_numero,quiebre_instituciones,2020,5,"5 instituciones aparecen vs. año anterior: 908, 911, 912, 917, 920"
+personal_academico_numero,quiebre_instituciones,2020,7,"7 instituciones desaparecen vs. año anterior: 29, 109, 126, 258, 285, 305, 315"
+personal_academico_numero,quiebre_instituciones,2021,4,"4 instituciones aparecen vs. año anterior: 258, 305, 902, 909"
+personal_academico_numero,quiebre_instituciones,2021,10,"10 instituciones desaparecen vs. año anterior: 16, 138, 140, 148, 183, 261, 307, 390, 550, 767"
+personal_academico_numero,quiebre_instituciones,2022,4,"4 instituciones aparecen vs. año anterior: 16, 913, 915, 919"
+personal_academico_numero,quiebre_instituciones,2022,4,"4 instituciones desaparecen vs. año anterior: 258, 498, 651, 743"
+personal_academico_numero,quiebre_instituciones,2023,1,1 instituciones aparecen vs. año anterior: 951
+personal_academico_numero,quiebre_instituciones,2023,8,"8 instituciones desaparecen vs. año anterior: 229, 273, 305, 374, 398, 492, 536, 591"
+personal_academico_numero,quiebre_instituciones,2024,1,1 instituciones aparecen vs. año anterior: 959
+personal_academico_numero,quiebre_instituciones,2024,2,"2 instituciones desaparecen vs. año anterior: 165, 280"
+personal_academico_numero,quiebre_instituciones,2025,3,"3 instituciones desaparecen vs. año anterior: 132, 170, 714"
+personal_academico_numero,quiebre_instituciones,2026,6,"6 instituciones desaparecen vs. año anterior: 16, 103, 236, 328, 430, 633"
+personal_academico_jce,suma_edad,2008,30,30 filas con suma != total (tol. 0.01; dif. máx. 81.0179)
+personal_academico_jce,suma_edad,2009,33,33 filas con suma != total (tol. 0.01; dif. máx. 6.85714)
+personal_academico_jce,suma_edad,2010,22,22 filas con suma != total (tol. 0.01; dif. máx. 9.97619)
+personal_academico_jce,suma_edad,2011,27,27 filas con suma != total (tol. 0.01; dif. máx. 15.2857)
+personal_academico_jce,suma_edad,2012,23,23 filas con suma != total (tol. 0.01; dif. máx. 16.5238)
+personal_academico_jce,suma_edad,2013,12,12 filas con suma != total (tol. 0.01; dif. máx. 22.8571)
+personal_academico_jce,suma_edad,2014,10,10 filas con suma != total (tol. 0.01; dif. máx. 1)
+personal_academico_jce,suma_edad,2015,8,8 filas con suma != total (tol. 0.01; dif. máx. 1)
+personal_academico_jce,suma_edad,2016,5,5 filas con suma != total (tol. 0.01; dif. máx. 1.07143)
+personal_academico_jce,suma_edad,2017,6,6 filas con suma != total (tol. 0.01; dif. máx. 2)
+personal_academico_jce,suma_edad,2025,1,1 filas con suma != total (tol. 0.01; dif. máx. 0.0452381)
+personal_academico_jce,suma_edad,2026,4,4 filas con suma != total (tol. 0.01; dif. máx. 0.960476)
+personal_academico_jce,suma_region,2011,5,5 filas con suma != total (tol. 0.01; dif. máx. 83.6667)
+personal_academico_jce,quiebre_serie,2013,1,"total nacional 30,373 -> 38,921 (+28.1%)"
+personal_academico_jce,quiebre_instituciones,2009,2,"2 instituciones aparecen vs. año anterior: 146, 714"
+personal_academico_jce,quiebre_instituciones,2009,6,"6 instituciones desaparecen vs. año anterior: 1, 103, 212, 325, 470, 634"
+personal_academico_jce,quiebre_instituciones,2010,2,"2 instituciones aparecen vs. año anterior: 103, 730"
+personal_academico_jce,quiebre_instituciones,2010,8,"8 instituciones desaparecen vs. año anterior: 236, 311, 315, 392, 483, 556, 590, 602"
+personal_academico_jce,quiebre_instituciones,2011,2,"2 instituciones aparecen vs. año anterior: 315, 767"
+personal_academico_jce,quiebre_instituciones,2011,3,"3 instituciones desaparecen vs. año anterior: 308, 431, 432"
+personal_academico_jce,quiebre_instituciones,2012,1,1 instituciones aparecen vs. año anterior: 759
+personal_academico_jce,quiebre_instituciones,2012,9,"9 instituciones desaparecen vs. año anterior: 146, 168, 276, 313, 315, 462, 490, 551, 586"
+personal_academico_jce,quiebre_instituciones,2013,5,"5 instituciones aparecen vs. año anterior: 1, 10, 236, 315, 743"
+personal_academico_jce,quiebre_instituciones,2013,5,"5 instituciones desaparecen vs. año anterior: 107, 266, 339, 504, 649"
+personal_academico_jce,quiebre_instituciones,2014,2,"2 instituciones aparecen vs. año anterior: 754, 782"
+personal_academico_jce,quiebre_instituciones,2014,3,"3 instituciones desaparecen vs. año anterior: 133, 488, 637"
+personal_academico_jce,quiebre_instituciones,2015,6,"6 instituciones desaparecen vs. año anterior: 206, 293, 381, 399, 445, 598"
+personal_academico_jce,quiebre_instituciones,2016,3,"3 instituciones desaparecen vs. año anterior: 228, 326, 759"
+personal_academico_jce,quiebre_instituciones,2017,2,"2 instituciones aparecen vs. año anterior: 895, 896"
+personal_academico_jce,quiebre_instituciones,2017,5,"5 instituciones desaparecen vs. año anterior: 230, 254, 258, 314, 554"
+personal_academico_jce,quiebre_instituciones,2018,4,"4 instituciones aparecen vs. año anterior: 258, 554, 914, 916"
+personal_academico_jce,quiebre_instituciones,2018,5,"5 instituciones desaparecen vs. año anterior: 40, 131, 221, 224, 679"
+personal_academico_jce,quiebre_instituciones,2019,3,"3 instituciones aparecen vs. año anterior: 906, 910, 918"
+personal_academico_jce,quiebre_instituciones,2019,8,"8 instituciones desaparecen vs. año anterior: 25, 27, 47, 119, 484, 554, 709, 782"
+personal_academico_jce,quiebre_instituciones,2020,5,"5 instituciones aparecen vs. año anterior: 908, 911, 912, 917, 920"
+personal_academico_jce,quiebre_instituciones,2020,7,"7 instituciones desaparecen vs. año anterior: 29, 109, 126, 258, 285, 305, 315"
+personal_academico_jce,quiebre_instituciones,2021,4,"4 instituciones aparecen vs. año anterior: 258, 305, 902, 909"
+personal_academico_jce,quiebre_instituciones,2021,10,"10 instituciones desaparecen vs. año anterior: 16, 138, 140, 148, 183, 261, 307, 390, 550, 767"
+personal_academico_jce,quiebre_instituciones,2022,4,"4 instituciones aparecen vs. año anterior: 16, 913, 915, 919"
+personal_academico_jce,quiebre_instituciones,2022,4,"4 instituciones desaparecen vs. año anterior: 258, 498, 651, 743"
+personal_academico_jce,quiebre_instituciones,2023,1,1 instituciones aparecen vs. año anterior: 951
+personal_academico_jce,quiebre_instituciones,2023,8,"8 instituciones desaparecen vs. año anterior: 229, 273, 305, 374, 398, 492, 536, 591"
+personal_academico_jce,quiebre_instituciones,2024,1,1 instituciones aparecen vs. año anterior: 959
+personal_academico_jce,quiebre_instituciones,2024,2,"2 instituciones desaparecen vs. año anterior: 165, 280"
+personal_academico_jce,quiebre_instituciones,2025,3,"3 instituciones desaparecen vs. año anterior: 132, 170, 714"
+personal_academico_jce,quiebre_instituciones,2026,6,"6 instituciones desaparecen vs. año anterior: 16, 103, 236, 328, 430, 633"
+retencion,retencion_cobertura,2007,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2007,11,11 instituciones sin tasa en IP
+retencion,retencion_cobertura,2007,10,10 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2008,18,18 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2008,10,10 instituciones sin tasa en IP
+retencion,retencion_cobertura,2008,9,9 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2009,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2009,7,7 instituciones sin tasa en IP
+retencion,retencion_cobertura,2009,7,7 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2010,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2010,6,6 instituciones sin tasa en IP
+retencion,retencion_cobertura,2010,7,7 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2011,16,16 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2011,7,7 instituciones sin tasa en IP
+retencion,retencion_cobertura,2011,7,7 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2012,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2012,5,5 instituciones sin tasa en IP
+retencion,retencion_cobertura,2012,6,6 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2013,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2013,6,6 instituciones sin tasa en IP
+retencion,retencion_cobertura,2013,5,5 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2014,17,17 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2014,6,6 instituciones sin tasa en IP
+retencion,retencion_cobertura,2014,4,4 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2015,16,16 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2015,8,8 instituciones sin tasa en IP
+retencion,retencion_cobertura,2015,4,4 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2016,16,16 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2016,7,7 instituciones sin tasa en IP
+retencion,retencion_cobertura,2016,4,4 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2017,16,16 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2017,7,7 instituciones sin tasa en IP
+retencion,retencion_cobertura,2017,2,2 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2018,14,14 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2018,5,5 instituciones sin tasa en IP
+retencion,retencion_cobertura,2018,2,2 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2019,13,13 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2019,6,6 instituciones sin tasa en IP
+retencion,retencion_cobertura,2019,2,2 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2020,7,7 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2020,6,6 instituciones sin tasa en IP
+retencion,retencion_cobertura,2020,2,2 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2021,4,4 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2021,5,5 instituciones sin tasa en IP
+retencion,retencion_cobertura,2021,2,2 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2022,2,2 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2022,5,5 instituciones sin tasa en IP
+retencion,retencion_cobertura,2023,3,3 instituciones sin tasa en CFT
+retencion,retencion_cobertura,2023,3,3 instituciones sin tasa en IP
+retencion,retencion_cobertura,2023,1,1 instituciones sin tasa en Universidad
+retencion,retencion_cobertura,2024,1,1 instituciones sin tasa en IP
+retencion,faltantes,2007,52,tasa_retencion: 24.2% faltante (52 de 215)
+retencion,faltantes,2008,42,tasa_retencion: 19.5% faltante (42 de 215)
+retencion,faltantes,2009,36,tasa_retencion: 16.7% faltante (36 de 215)
+retencion,faltantes,2010,35,tasa_retencion: 16.3% faltante (35 de 215)
+retencion,faltantes,2011,35,tasa_retencion: 16.3% faltante (35 de 215)
+retencion,faltantes,2012,33,tasa_retencion: 15.3% faltante (33 de 215)
+retencion,faltantes,2013,32,tasa_retencion: 14.9% faltante (32 de 215)
+retencion,faltantes,2014,31,tasa_retencion: 14.4% faltante (31 de 215)
+retencion,faltantes,2015,32,tasa_retencion: 14.9% faltante (32 de 215)
+retencion,faltantes,2016,30,tasa_retencion: 14.0% faltante (30 de 215)
+retencion,faltantes,2017,26,tasa_retencion: 12.1% faltante (26 de 215)
+retencion,faltantes,2018,22,tasa_retencion: 10.2% faltante (22 de 215)
+retencion,faltantes,2019,22,tasa_retencion: 10.2% faltante (22 de 215)
+retencion,faltantes,2020,16,tasa_retencion: 7.4% faltante (16 de 215)
+retencion,faltantes,2021,12,tasa_retencion: 5.6% faltante (12 de 215)
+retencion,faltantes,2022,8,tasa_retencion: 3.7% faltante (8 de 215)
+retencion,faltantes,2023,7,tasa_retencion: 3.3% faltante (7 de 215)
+retencion,faltantes,2024,1,tasa_retencion: 0.5% faltante (1 de 215)
