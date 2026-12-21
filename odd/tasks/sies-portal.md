@@ -27,7 +27,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T1b | S2 | inline | hecho | RED 5 fallas → GREEN 21 tests; reproceso real doble OK |
 | T2 | S4 | inline | hecho | RED (módulo inexistente) → GREEN 28 tests; 217 IES, 116 vigentes |
 | T2c | S7 | inline | hecho | tabla de grupos: tipo, CRUCH, estatal/privada (SIES) + G9 y católicas (lista curada) |
-| T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
+| T3 | S4 | delegado (3 escritores) + inline | hecho | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
 | T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
 | T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
@@ -97,3 +97,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   formato largo codigo_ies × dimensión (tipo, cruch, propiedad, red) × grupo; los grupos curados se validan contra
   la tabla de instituciones y deben ser universidades. Retención: `leer_retencion` (formato largo, n/a y celda
   vacía → nulo; control 31 CFT, 23 IP, 51 U). T3: oferta, personal y titulados en paralelo con 3 escritores.
+- **L16** (2026-12-21) T3: 3 escritores en paralelo (oferta, personal, titulados; disparador de paralelismo) + retención
+  inline; reglas comunes en `comun.py`. Controles reales: oferta 396.003 filas 2010–2026, 131 IES en 2026 (~7 min de
+  lectura); personal 2.820 filas por hoja 2008–2026, 117 IES en 2026; titulados 234.074 filas 2007–2025, 329.011
+  titulaciones y 123 IES en 2025 (~2,5 min); retención 4.085 filas, cohortes 2007–2025. Avisos para T4: en titulados
+  el desglose por sexo viene vacío (no cero) en muchos programas; en personal-JCE la suma por región y por edad no
+  cuadra con el total en 5 y 181 filas. `procesar <fuente>` escribe en data/interim; tests de bases grandes marcados
+  `lento` (`uv run pytest -m lento`); suite rápida 60 tests en ~38 s. Assess 9734534..4723d9f: medium, under_budget.

@@ -17,7 +17,7 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | hecho | 2026-12-20 | `docs/estructura_fuentes_t3.md` (hojas, encabezados, 69/65/61/42 columnas, filas por año, cruce de códigos con matrícula) (revisado por Claude: códigos con cambio de nombre confirmados; la matrícula muestra solo el nombre vigente) |
 | T2c | Tabla de grupos para comparar (tipo, CRUCH, estatal/privada, G9, católicas) | Claude | hecho | 2026-12-21 | `config/grupos.toml` + `outputs/grupos.parquet` (tipo, cruch, propiedad, red); `procesar grupos` |
 | H3 | Listas curadas de G9 y de universidades católicas, con fuente y código SIES | Hermes | hecho | 2026-12-21 | `docs/grupos_g9_catolicas.md`; revisado por Claude (14 códigos y redg9.cl OK); Sebastián eligió católicas = solo las 6 de la Iglesia |
-| T3 | Oferta, personal académico, titulados y retención | Claude (3 lectores en paralelo) | en curso | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
+| T3 | Oferta, personal académico, titulados y retención | Claude (3 lectores en paralelo + retención) | hecho | 2026-12-21 | `procesar oferta|personal_academico|titulados|retencion` → data/interim; oferta 396.003, titulados 234.074, personal 2×2.820, retención 4.085 filas |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
 | T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
@@ -38,3 +38,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-21 — Nuevo requisito S7 (comparar por grupos, brecha de género y regiones): se abren T2c (Claude) y H3 (Hermes).
 - 2026-12-21 — H3 en revisión: `docs/grupos_g9_catolicas.md` (G9 según redg9.cl, 9; católicas según Conferencia Episcopal + estatutos/sitios, 11 separadas en criterio (a) pontificias/canónicamente erigidas y (b) inspiración católica o congregación; USS marcada como dudosa; 6 de las 9 del G9 son católicas).
 - 2026-12-21 — H3 aceptado y T2c hecho: grupos G9 (9) y Católicas (6, criterio Iglesia) en `config/grupos.toml`. Retención (parte de T3) lista.
+- 2026-12-21 — T3 hecho (Claude): las 5 bases SIES se leen y quedan en `data/interim`. Fase 1 (datos) lista para explorar (T4).
