@@ -67,3 +67,6 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   el servidor responde con gzip, y un header malformado da ValueError en vez de DescargaInvalida. R3-002 es falso
   positivo (`destino.mkdir` en matricula.py:40). Sin corregir: R3-003 (rglob vs. metadatos de macOS), R3-004 (más
   casos de manifiesto).
+- **L11** (2026-12-20) «continua». Corregido R1-001/R3-001/R4-001: el largo se compara con los bytes del cable
+  (`num_bytes_downloaded`), no con los descomprimidos; Content-Length inválido → DescargaInvalida. Los tests usan
+  respuestas en streaming como un servidor real. 23 tests; redescarga real OK. H2 encargado a Hermes; sigue T2.

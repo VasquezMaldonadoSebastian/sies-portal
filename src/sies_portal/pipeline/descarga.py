@@ -50,6 +50,21 @@ def _vigente(ruta: Path, manifiesto: Path, url: str) -> Descarga | None:
         return None
 
 
+def _verificar_largo(clave: str, r: httpx.Response) -> None:
+    """Compara Content-Length con los bytes recibidos en el cable (antes de descomprimir gzip/deflate)."""
+    esperado = r.headers.get("content-length")
+    if esperado is None:
+        return
+    try:
+        esperado_int = int(esperado)
+    except ValueError:
+        raise DescargaInvalida(f"{clave}: Content-Length inválido ({esperado!r})") from None
+    if esperado_int != r.num_bytes_downloaded:
+        raise DescargaInvalida(
+            f"{clave}: llegaron {r.num_bytes_downloaded} de {esperado_int} bytes (descarga truncada)"
+        )
+
+
 def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None) -> Descarga:
     """Baja `fuente` a `destino/<clave>.<formato>`; si ya está intacta, no vuelve a bajarla."""
     destino.mkdir(parents=True, exist_ok=True)
@@ -76,13 +91,9 @@ def descargar(fuente: Fuente, destino: Path, cliente: httpx.Client | None = None
                     h.update(bloque)
                     f.write(bloque)
                     total += len(bloque)
-            esperado = r.headers.get("content-length")
             if total == 0:
                 raise DescargaInvalida(f"{fuente.clave}: la respuesta llegó vacía")
-            if esperado is not None and int(esperado) != total:
-                raise DescargaInvalida(
-                    f"{fuente.clave}: llegaron {total} de {esperado} bytes (descarga truncada)"
-                )
+            _verificar_largo(fuente.clave, r)
         parcial.replace(ruta)
     finally:
         parcial.unlink(missing_ok=True)

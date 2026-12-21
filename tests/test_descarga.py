@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 
@@ -25,7 +26,12 @@ def _zip_ok():
 def _cliente(respuesta, llamadas):
     def manejar(request):
         llamadas.append(request.url)
-        return respuesta
+        if callable(respuesta):
+            return respuesta()
+        # Respuesta nueva y en streaming en cada llamada, como un servidor real (cuenta bytes del cable).
+        return httpx.Response(
+            respuesta.status_code, headers=respuesta.headers, stream=httpx.ByteStream(respuesta.content)
+        )
 
     return httpx.Client(transport=httpx.MockTransport(manejar))
 
@@ -130,3 +136,33 @@ def test_manifiesto_corrupto_provoca_nueva_descarga(tmp_path):
         CONTENIDO
     )
     assert len(llamadas) == 2
+
+
+def test_respuesta_comprimida_completa_se_acepta(tmp_path):
+    # Content-Length cuenta bytes comprimidos; lo guardado son los bytes ya descomprimidos.
+    comprimido = gzip.compress(CONTENIDO)
+    respuesta = lambda: httpx.Response(  # noqa: E731
+        200,
+        stream=httpx.ByteStream(comprimido),
+        headers={
+            "content-type": "application/zip",
+            "content-encoding": "gzip",
+            "content-length": str(len(comprimido)),
+        },
+    )
+
+    resultado = descargar(FUENTE, tmp_path, cliente=_cliente(respuesta, []))
+
+    assert resultado.ruta.read_bytes() == CONTENIDO
+    assert resultado.sha256 == hashlib.sha256(CONTENIDO).hexdigest()
+
+
+def test_content_length_malformado_se_rechaza_con_error_claro(tmp_path):
+    respuesta = httpx.Response(
+        200, content=CONTENIDO, headers={"content-type": "application/zip", "content-length": "abc"}
+    )
+
+    with pytest.raises(DescargaInvalida, match="Content-Length"):
+        descargar(FUENTE, tmp_path, cliente=_cliente(respuesta, []))
+
+    assert not (tmp_path / "matricula.zip").exists()

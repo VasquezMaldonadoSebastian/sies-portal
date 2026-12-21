@@ -14,7 +14,7 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T1b | Endurecer T1 según la revisión: CSV viejo, descarga vacía, manifiesto corrupto, test del RAR | Claude | hecho | 2026-12-20 | revisión gentle-ai aprobada; 8 tests nuevos (21 en total) |
 | H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | hecho | 2026-12-20 | `docs/fuente_retencion.md`; XLSX 2026 cohortes 2007–2025 por IES, cruce 105/105 por código (revisado por Claude) |
 | T2 | Tabla maestra de instituciones (clave IES) | Claude | por iniciar | 2026-12-20 | — |
-| H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | por iniciar | 2026-12-20 | — |
+| H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | en curso | 2026-12-20 | — |
 | T3 | Oferta, personal académico, titulados y retención | por asignar | por asignar | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
