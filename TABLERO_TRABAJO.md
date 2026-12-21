@@ -11,9 +11,9 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T0 | Andamiaje, catálogo de fuentes, CLI `fuentes` | Claude | hecho | 2026-12-20 | commit `4599dfa`, 3 tests |
 | H0 | Catastro de bases descargables de mifuturo.cl | Hermes | hecho | 2026-12-20 | `docs/catastro_bases_de_datos_sies.md` y `.csv` (101 archivos) |
 | T1 | Descarga con sha256 y lectura de matrícula 2007–2026 | Claude | hecho | 2026-12-20 | `sies-pipeline descargar/procesar matricula`; 280.160 filas 2007–2026; control 2026 = 1.497.548; 14 tests |
-| H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | en curso | 2026-12-20 | — |
+| H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | hecho | 2026-12-20 | `docs/fuente_retencion.md`; XLSX 2026 cohortes 2007–2025 por IES, cruce 105/105 por código (revisado por Claude) |
 | T2 | Tabla maestra de instituciones (clave IES) | por asignar | por asignar | 2026-12-20 | — |
-| T3 | Oferta, personal académico y titulados | por asignar | por asignar | 2026-12-20 | fuente de titulados ya está en el catastro H0 |
+| T3 | Oferta, personal académico, titulados y retención | por asignar | por asignar | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
 | T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
@@ -24,3 +24,5 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 
 - 2026-12-20 — Se crea el tablero. T1 queda para Claude y H1 para Hermes, según el reparto propuesto.
 - 2026-12-20 — T1 hecho (Claude): matrícula 2007–2026 descargada con sha256 y leída a `data/interim/matricula.parquet`.
+- 2026-12-20 — H1 en revisión: informe en `docs/fuente_retencion.md` (retención 1er año en Informes Anuales, XLSX 2026 cohortes 2007–2025 por institución; cruce por código con matrícula verificado).
+- 2026-12-20 — H1 revisado por Claude (URL principal responde 206, XLSX): hecho. Retención entra a T3.

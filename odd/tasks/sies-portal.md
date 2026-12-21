@@ -53,3 +53,6 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   decimales con coma). Se abre con bsdtar (`tar.exe` de Windows). Comandos nuevos `descargar` (manifiesto sha256,
   no repite si está intacto, rechaza HTML) y `procesar matricula` → `data/interim/matricula.parquet`.
   Cifra de control: matrícula total 2026 = 1.497.548 (sha256 4ac169c2…e236). Próximo: T2 tabla maestra de IES.
+- **L8** (2026-12-20) H1 de Hermes hecho y revisado: la retención de 1er año está en Informes Anuales
+  (`docs/fuente_retencion.md`), XLSX 2026 con cohortes 2007–2025 por institución en formato ancho; el cruce con la
+  matrícula por código de institución da 105/105. Se suma a T3.
