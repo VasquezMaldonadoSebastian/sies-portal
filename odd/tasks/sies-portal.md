@@ -33,8 +33,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | H4 | S3 | Hermes | hecho | cifras oficiales publicadas por SIES para contrastar totales |
 | T4c | S3, S7 | inline | hecho | informe de hallazgos que fija indicadores para T5–T7 |
 | T5a | S4, S7 | inline | hecho (8f3f27e) | `procesar tablero`: tablas curadas en outputs/ (matrícula, titulados, personal, retención por IES) |
-| T5b | S3, S4, S7 | por decidir tras el mapeo | pendiente | app: Ficha, Comparador, Explorador con el molde anid-portal |
-| T5c | S5 | por decidir tras el mapeo | pendiente | página Grafo rescatada de sies-dashboard; sin chat ni diagnóstico |
+| T5b | S3, S4, S7 | inline (base + Explorador) y 2 escritores paralelos (Ficha, Comparador) | hecho (2ff1570, fb16d88, 8ad1aae) | app con tema de sies-dashboard |
+| T5c | S5 | escritor paralelo | hecho (b546195) | página Grafo rescatada de sies-dashboard; sin chat ni diagnóstico |
 | T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
@@ -142,3 +142,18 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   sin `fichas.json`); el grafo de sies-dashboard es `grafo/grafo_sies.json` (89 entidades, 5 relaciones, aristas de
   co-mención) dibujado con pyvis a un HTML; tema terracota en su `.streamlit/config.toml`. Pregunta abierta a
   Sebastián: qué tablero es la referencia visual de S4.
+- **L23** (2026-12-21) Decisión de Sebastián (molde visual): «Tema de sies-dashboard (Recommended)». Base del
+  tablero hecha inline: tema terracota, `datos.py` (lee solo `outputs/`), `consultas.py` (filtros puros, 3 tests;
+  escritos junto al código, sin RED previo), `ui.py`, navegación con Inicio y Explorador (3 pruebas AppTest).
+  Ficha, Comparador y Grafo van a 3 escritores en paralelo con superficies disjuntas; el padre maneja git y app.py.
+- **L24** (2026-12-21) T5c hecho (b546195): página Grafo con vis-network (versión fijada 9.1.9 por el padre; el
+  escritor la dejó sin versión), 7 tests (RED observado: ImportError). Copia byte a byte del JSON (sha256 397e95cb…).
+  89 nodos, 1.803 aristas de co-mención (238 con peso ≥ 2), 3 de 5 relaciones directas válidas (las otras 2 apuntan
+  a entidades inexistentes o a sí mismas). Sin chat, sin diagnóstico, sin llamadas a modelos.
+- **L25** (2026-12-21) T5b hecho. Ficha (fb16d88; RED ImportError; 12 tests): % mujeres real vs esperado por mezcla
+  de áreas, p. ej. UCT 2026 pregrado 56,5 % vs 57,0 %. Comparador (8ad1aae; RED ImportError; 10 tests): modos
+  instituciones, grupos y regiones (presencial por defecto); G9 vs católicas 2026 presencial pregrado: 172.598 vs
+  107.915, 50,8 % vs 53,7 % mujeres. Costura: suite 114 tests en 43 s; app completa navega las 5 páginas sin
+  excepciones (AppTest); servidor real respondió `ok`/200. Ajustes del padre: `st.iframe` en vez de
+  `components.html` (obsoleto), `width="stretch"`, y `server.address = "localhost"` porque Streamlit escuchaba en
+  todas las interfaces (mostraba URL externa).

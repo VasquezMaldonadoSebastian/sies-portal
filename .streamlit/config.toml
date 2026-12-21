@@ -1,5 +1,6 @@
 [server]
 headless = true
+address = "localhost"  # do not expose the dashboard on the network by default
 
 [browser]
 gatherUsageStats = false

@@ -4,7 +4,6 @@ import json
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 from sies_portal.tablero import grafo_datos as gd
 from sies_portal.tablero.datos import OUTPUTS
@@ -72,7 +71,7 @@ new vis.Network(document.getElementById('red'),
 </script>"""
 # json.dumps may emit "</script>" inside labels; escape the slash to keep the HTML intact
 _cargar = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
-components.html(_HTML % (_cargar(_nodos_js), _cargar(_aristas_js)), height=620)
+st.iframe(_HTML % (_cargar(_nodos_js), _cargar(_aristas_js)), height=620)
 
 leyenda = " · ".join(f'<span style="color:{colores[t]}">●</span> {t}' for t in tipos_todos)
 st.markdown(

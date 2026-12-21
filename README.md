@@ -10,7 +10,7 @@ siguiente:
 |---|---|---|
 | 1. Datos | Pipeline reproducible: descarga, limpieza y unión por institución × año → `outputs/` | en curso |
 | 2. Exploración | Notebooks de análisis exploratorio y calidad de datos | pendiente |
-| 3. Tablero | Streamlit: Ficha por universidad, Comparador, Explorador y Grafo | pendiente |
+| 3. Tablero | Streamlit: Inicio, Ficha por institución, Comparador (instituciones, grupos, regiones), Explorador y Grafo | hecho |
 | 4. Indicadores | Retención, titulación oportuna, docentes por estudiante, conglomerados de pares | pendiente |
 | 5. Pronóstico | Modelo de machine learning con validación temporal e intervalos | pendiente |
 
@@ -44,7 +44,7 @@ uv run sies-pipeline procesar oferta          # también personal_academico, tit
 uv run sies-pipeline procesar tablero         # tablas por institución que lee el tablero -> outputs/*_ies.parquet
 uv run pytest -m lento                        # pruebas sobre las bases reales grandes (oferta ~7 min, titulados ~2,5)
 uv run pytest                                 # pruebas
-uv run streamlit run src/sies_portal/tablero/app.py   # tablero
+uv run streamlit run src/sies_portal/tablero/app.py   # tablero en http://localhost:8501 (solo local)
 ```
 
 ## Fuentes

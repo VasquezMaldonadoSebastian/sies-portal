@@ -84,7 +84,7 @@ st.caption(
 # 1. Enrollment by modality
 st.subheader("Evolución de la matrícula por modalidad")
 por_modalidad = fd.matricula_por_modalidad(matricula, codigo)
-st.plotly_chart(linea(por_modalidad, "anio", "total", "modalidad"), use_container_width=True)
+st.plotly_chart(linea(por_modalidad, "anio", "total", "modalidad"), width="stretch")
 st.caption("La modalidad figura como «Sin información» entre 2007 y 2010.")
 fuente("Fuente: SIES, base de matrícula.")
 
@@ -95,7 +95,7 @@ fig = estilo_figura(
     px.bar(por_region, x="total", y="region", orientation="h", color_discrete_sequence=PALETA)
 )
 fig.update_yaxes(autorange="reversed")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 fuente("Fuente: SIES, base de matrícula (región de la sede, todos los niveles y modalidades).")
 
 # 3. Gender vs expectation from the area mix
@@ -126,7 +126,7 @@ else:
     st.dataframe(
         tabla_area.style.format({"% mujeres institución": "{:.1f}", "% mujeres nacional del área": "{:.1f}"}),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 fuente("Fuente: SIES, base de matrícula (pregrado, mujeres sobre mujeres + hombres).")
 
@@ -137,7 +137,7 @@ if tit.empty:
     st.info("Sin titulados publicados para esta institución.")
 else:
     por_nivel = tit.groupby(["anio", "nivel_global"], as_index=False)["total"].sum()
-    st.plotly_chart(linea(por_nivel, "anio", "total", "nivel_global"), use_container_width=True)
+    st.plotly_chart(linea(por_nivel, "anio", "total", "nivel_global"), width="stretch")
 fuente("Fuente: SIES, base de titulados.")
 
 # 5. Retention vs tipo average
@@ -151,7 +151,7 @@ else:
         {"institucion": "Institución", "promedio_tipo": f"Promedio {fila['tipo']}"}
     )
     largo["tasa"] *= 100
-    st.plotly_chart(linea(largo, "cohorte", "tasa", "serie"), use_container_width=True)
+    st.plotly_chart(linea(largo, "cohorte", "tasa", "serie"), width="stretch")
     st.caption("El promedio del tipo de institución es simple (cada institución pesa igual).")
 fuente("Fuente: SIES, base de retención de primer año (alcance total).")
 
@@ -161,6 +161,6 @@ razon = fd.estudiantes_por_jce(matricula, personal, codigo)
 if razon.empty:
     st.info("Sin personal académico publicado para esta institución desde 2013.")
 else:
-    st.plotly_chart(linea(razon, "anio", "estudiantes_por_jce"), use_container_width=True)
+    st.plotly_chart(linea(razon, "anio", "estudiantes_por_jce"), width="stretch")
     st.caption("Desde 2013, año en que cambia la definición de JCE; antes no es comparable.")
 fuente("Fuente: SIES, bases de matrícula y de personal académico.")

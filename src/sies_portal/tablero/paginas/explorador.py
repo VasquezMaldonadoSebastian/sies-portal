@@ -56,7 +56,7 @@ st.caption(f"{len(resultado):,} filas".replace(",", "."))
 st.dataframe(
     resultado,
     hide_index=True,
-    use_container_width=True,
+    width="stretch",
     column_config={
         "pct_mujeres": st.column_config.NumberColumn("% mujeres", format="%.1f"),
         "brecha_pp": st.column_config.NumberColumn("Brecha M−H (pp)", format="%.1f"),

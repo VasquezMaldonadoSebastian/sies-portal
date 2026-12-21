@@ -39,11 +39,11 @@ kpis(
 
 por_tipo = matricula_por(con_grupos(matricula, tabla("grupos"), "tipo"), ["anio", "grupo"])
 st.plotly_chart(
-    linea(por_tipo, "anio", "total", "grupo", "Matrícula por tipo de institución"), use_container_width=True
+    linea(por_tipo, "anio", "total", "grupo", "Matrícula por tipo de institución"), width="stretch"
 )
 st.plotly_chart(
     linea(por_tipo, "anio", "pct_mujeres", "grupo", "Porcentaje de mujeres por tipo de institución"),
-    use_container_width=True,
+    width="stretch",
 )
 fuente(
     "Fuente: SIES, base de matrícula. El crecimiento desde 2016 es casi todo no presencial; "
