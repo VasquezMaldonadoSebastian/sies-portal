@@ -5,13 +5,17 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import pandas as pd
+
 from sies_portal.pipeline.descarga import descargar
 from sies_portal.pipeline.fuentes import cargar_fuentes
+from sies_portal.pipeline.instituciones import tabla_instituciones
 from sies_portal.pipeline.matricula import extraer_csv, leer_matricula
 
 RAIZ = Path(__file__).resolve().parents[3]
 CATALOGO = RAIZ / "config" / "fuentes.toml"
 DATOS = RAIZ / "data"
+SALIDAS = RAIZ / "outputs"
 
 
 def _listar_fuentes(_: argparse.Namespace) -> int:
@@ -39,6 +43,24 @@ def _procesar_matricula(args: argparse.Namespace) -> int:
     return 0
 
 
+def _procesar_instituciones(args: argparse.Namespace) -> int:
+    matricula = pd.read_parquet(Path(args.datos) / "interim" / "matricula.parquet")
+    tabla = tabla_instituciones(matricula)
+    salidas = Path(args.salidas)
+    salidas.mkdir(parents=True, exist_ok=True)
+    destino = salidas / "instituciones.parquet"
+    tabla.to_parquet(destino, index=False)
+    print(f"instituciones: {len(tabla)} instituciones, {int(tabla['vigente'].sum())} vigentes -> {destino}")
+    return 0
+
+
+PROCESOS = {"matricula": _procesar_matricula, "instituciones": _procesar_instituciones}
+
+
+def _procesar(args: argparse.Namespace) -> int:
+    return PROCESOS[args.fuente](args)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="sies-pipeline", description="Pipeline de datos SIES-Portal")
     sub = parser.add_subparsers(dest="comando", required=True)
@@ -49,10 +71,14 @@ def main(argv: list[str] | None = None) -> int:
     p_desc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
     p_desc.set_defaults(func=_descargar)
 
-    p_proc = sub.add_parser("procesar", help="extrae y lee una fuente descargada hacia data/interim")
-    p_proc.add_argument("fuente", choices=["matricula"])
+    p_proc = sub.add_parser(
+        "procesar",
+        help="matricula: extrae la base a data/interim; instituciones: tabla maestra en outputs/",
+    )
+    p_proc.add_argument("fuente", choices=list(PROCESOS))
     p_proc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
-    p_proc.set_defaults(func=_procesar_matricula)
+    p_proc.add_argument("--salidas", default=str(SALIDAS), help="carpeta de salidas (por defecto outputs/)")
+    p_proc.set_defaults(func=_procesar)
 
     args = parser.parse_args(argv)
     return args.func(args)

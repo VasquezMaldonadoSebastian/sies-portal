@@ -21,7 +21,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T0 | S1, S6 | inline | hecho | andamiaje, catálogo de fuentes, CLI `fuentes`, 3 tests |
 | T1 | S2, S4 | inline | hecho | RED (módulos inexistentes) → GREEN 14 tests; control 2026 = 1.497.548 |
 | T1b | S2 | inline | hecho | RED 5 fallas → GREEN 21 tests; reproceso real doble OK |
-| T2 | S4 | — | pendiente | tabla maestra de instituciones (clave IES) |
+| T2 | S4 | inline | hecho | RED (módulo inexistente) → GREEN 28 tests; 217 IES, 116 vigentes |
 | T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
 | T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
@@ -70,3 +70,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 - **L11** (2026-12-20) «continua». Corregido R1-001/R3-001/R4-001: el largo se compara con los bytes del cable
   (`num_bytes_downloaded`), no con los descomprimidos; Content-Length inválido → DescargaInvalida. Los tests usan
   respuestas en streaming como un servidor real. 23 tests; redescarga real OK. H2 encargado a Hermes; sigue T2.
+- **L12** (2026-12-20) T2 hecho: `procesar instituciones` → `outputs/instituciones.parquet` (codigo_ies, nombre,
+  tipo, clasificaciones, acreditación, años, vigente, matrícula del último año, nombres históricos). Nombre,
+  clasificación y acreditación salen del último año (verificado: un solo valor por código en ese año). El sufijo
+  «(* CARRERA EN CONVENIO …)» se normaliza al nombre base (3 universidades). Control: 217 códigos, 116 vigentes,
+  suma de vigentes = 1.497.548 = matrícula 2026. Próximo: T3 con la estructura que documenta Hermes (H2).

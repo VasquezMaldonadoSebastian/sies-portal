@@ -13,7 +13,7 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T1 | Descarga con sha256 y lectura de matrícula 2007–2026 | Claude | hecho | 2026-12-20 | `sies-pipeline descargar/procesar matricula`; 280.160 filas 2007–2026; control 2026 = 1.497.548; 14 tests |
 | T1b | Endurecer T1 según la revisión: CSV viejo, descarga vacía, manifiesto corrupto, test del RAR | Claude | hecho | 2026-12-20 | revisión gentle-ai aprobada; 8 tests nuevos (21 en total) |
 | H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | hecho | 2026-12-20 | `docs/fuente_retencion.md`; XLSX 2026 cohortes 2007–2025 por IES, cruce 105/105 por código (revisado por Claude) |
-| T2 | Tabla maestra de instituciones (clave IES) | Claude | por iniciar | 2026-12-20 | — |
+| T2 | Tabla maestra de instituciones (clave IES) | Claude | hecho | 2026-12-20 | `outputs/instituciones.parquet`: 217 IES, 116 vigentes; suma vigentes = matrícula 2026 (1.497.548); 28 tests |
 | H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | en curso | 2026-12-20 | — |
 | T3 | Oferta, personal académico, titulados y retención | por asignar | por asignar | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
@@ -30,3 +30,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-20 — H1 revisado por Claude (URL principal responde 206, XLSX): hecho. Retención entra a T3.
 - 2026-12-20 — T1 revisado (gentle-ai: aprobado) y T1b hecho (Claude): se corrigieron el CSV viejo, la descarga vacía o truncada y el manifiesto corrupto.
 - 2026-12-20 — T1b revisado (gentle-ai: aprobado). Queda una observación: el control de Content-Length puede rechazar una descarga comprimida (gzip) que llegó completa.
+- 2026-12-20 — T2 hecho (Claude): tabla maestra de instituciones en `outputs/instituciones.parquet`.
