@@ -19,7 +19,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | ID | S# | Ruta | Estado | Evidencia |
 |---|---|---|---|---|
 | T0 | S1, S6 | inline | hecho | andamiaje, catálogo de fuentes, CLI `fuentes`, 3 tests |
-| T1 | S2, S4 | inline | pendiente | descarga con sha256 + lectura de matrícula |
+| T1 | S2, S4 | inline | hecho | RED (módulos inexistentes) → GREEN 14 tests; control 2026 = 1.497.548 |
 | T2 | S4 | — | pendiente | tabla maestra de instituciones (clave IES) |
 | T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
@@ -48,3 +48,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   Catastro de Hermes en `docs/catastro_bases_de_datos_sies.{md,csv}` (sin commitear): 101 archivos, ~236,5 MB, 5
   secciones. Resuelve la fuente de titulados para T3 (Titulación 2007–2025). Retención no aparece como sección
   propia. Las URLs de `config/fuentes.toml` ya usan `www` y coinciden con el catastro.
+- **L7** (2026-12-20) «dale trabajen en equipo». Reparto: Claude T1, Hermes H1 (fuente de retención). T1 hecho:
+  el ZIP de SIES trae un RAR5 con un CSV latin-1 `;` de 156 MB (280.160 filas, 58 columnas, año como `MAT_<año>`,
+  decimales con coma). Se abre con bsdtar (`tar.exe` de Windows). Comandos nuevos `descargar` (manifiesto sha256,
+  no repite si está intacto, rechaza HTML) y `procesar matricula` → `data/interim/matricula.parquet`.
+  Cifra de control: matrícula total 2026 = 1.497.548 (sha256 4ac169c2…e236). Próximo: T2 tabla maestra de IES.
