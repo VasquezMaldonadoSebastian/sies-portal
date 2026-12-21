@@ -75,3 +75,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   clasificación y acreditación salen del último año (verificado: un solo valor por código en ese año). El sufijo
   «(* CARRERA EN CONVENIO …)» se normaliza al nombre base (3 universidades). Control: 217 códigos, 116 vigentes,
   suma de vigentes = 1.497.548 = matrícula 2026. Próximo: T3 con la estructura que documenta Hermes (H2).
+- **L13** (2026-12-21) «confirmo que esta revocada, revisalos». Revisión nativa de 8fbee6e+3e8d1e3 (resiliencia,
+  confiabilidad): corrección pedida, R3-001/R4-001 CRITICAL determinista: `--salidas` quedó en el subparser compartido
+  y `procesar matricula` la aceptaba e ignoraba. Corregido en 9734534 (ahora la rechaza con exit 2); chequeo
+  diferencial contra 05b23e2: `fuentes` y `procesar matricula` idénticos. Validación dirigida aprobada, receipt quemado.
+  H2 de Hermes aceptado (`docs/estructura_fuentes_t3.md`): 8 códigos cambian de nombre entre años en oferta y
+  titulados; la matrícula histórica muestra solo el nombre vigente. S1: key revocada (Sebastián); línea quitada en
+  sies-dashboard rama `fix/remove-hardcoded-api-key` commit 36b48c3, sin push. Próximo: T3.

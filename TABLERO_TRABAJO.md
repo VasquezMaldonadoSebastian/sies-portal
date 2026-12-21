@@ -14,13 +14,13 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T1b | Endurecer T1 según la revisión: CSV viejo, descarga vacía, manifiesto corrupto, test del RAR | Claude | hecho | 2026-12-20 | revisión gentle-ai aprobada; 8 tests nuevos (21 en total) |
 | H1 | Ubicar la fuente de retención de 1er año (URL y columnas, sin descargar bases pesadas) | Hermes | hecho | 2026-12-20 | `docs/fuente_retencion.md`; XLSX 2026 cohortes 2007–2025 por IES, cruce 105/105 por código (revisado por Claude) |
 | T2 | Tabla maestra de instituciones (clave IES) | Claude | hecho | 2026-12-20 | `outputs/instituciones.parquet`: 217 IES, 116 vigentes; suma vigentes = matrícula 2026 (1.497.548); 28 tests |
-| H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | en curso | 2026-12-20 | — |
+| H2 | Estructura de las bases de T3 (oferta, personal académico, titulados): hojas, encabezados, codificación, clave de institución, filas por año | Hermes | hecho | 2026-12-20 | `docs/estructura_fuentes_t3.md` (hojas, encabezados, 69/65/61/42 columnas, filas por año, cruce de códigos con matrícula) (revisado por Claude: códigos con cambio de nombre confirmados; la matrícula muestra solo el nombre vigente) |
 | T3 | Oferta, personal académico, titulados y retención | por asignar | por asignar | 2026-12-20 | titulados en catastro H0; retención en `docs/fuente_retencion.md` (H1) |
 | T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
 | T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
 | T7 | Pronóstico con backtesting | por asignar | por asignar | 2026-12-20 | — |
-| S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | por iniciar | 2026-12-20 | después Claude la saca de `sies_engine.py:82` |
+| S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | hecho | 2026-12-21 | revocada según Sebastián; línea quitada en `sies-dashboard` rama `fix/remove-hardcoded-api-key` (commit 36b48c3, sin push) |
 
 ## Bitácora de cambios
 
@@ -31,3 +31,5 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-20 — T1 revisado (gentle-ai: aprobado) y T1b hecho (Claude): se corrigieron el CSV viejo, la descarga vacía o truncada y el manifiesto corrupto.
 - 2026-12-20 — T1b revisado (gentle-ai: aprobado). Queda una observación: el control de Content-Length puede rechazar una descarga comprimida (gzip) que llegó completa.
 - 2026-12-20 — T2 hecho (Claude): tabla maestra de instituciones en `outputs/instituciones.parquet`.
+- 2026-12-20 — H2 en revisión: `docs/estructura_fuentes_t3.md` (descarga de las 3 bases a carpeta temporal; hojas, encabezados, columnas literales, filas por año, formatos numéricos, rarezas y cruce de códigos de institución con `data/interim/matricula.parquet` verificado).
+- 2026-12-21 — H2 aceptado. Revisión de gzip+T2 aprobada tras corregir `--salidas` ignorado en `procesar matricula`. S1 cerrado: clave fuera del código de sies-dashboard.
