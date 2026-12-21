@@ -12,6 +12,10 @@ from sies_portal.pipeline.fuentes import cargar_fuentes
 from sies_portal.pipeline.grupos import cargar_grupos_curados, tabla_grupos
 from sies_portal.pipeline.instituciones import tabla_instituciones
 from sies_portal.pipeline.matricula import extraer_csv, leer_matricula
+from sies_portal.pipeline.oferta import leer_oferta
+from sies_portal.pipeline.personal_academico import leer_personal_academico
+from sies_portal.pipeline.retencion import leer_retencion
+from sies_portal.pipeline.titulados import leer_titulados
 
 RAIZ = Path(__file__).resolve().parents[3]
 CATALOGO = RAIZ / "config" / "fuentes.toml"
@@ -66,8 +70,36 @@ def _procesar_grupos(args: argparse.Namespace) -> int:
     return 0
 
 
+# Lectores de XLSX de SIES; los grandes tardan minutos (medido 2026-12-21: oferta ~7 min, titulados ~2,5 min).
+LECTORES_XLSX = {
+    "oferta": leer_oferta,
+    "personal_academico": leer_personal_academico,
+    "titulados": leer_titulados,
+    "retencion": leer_retencion,
+}
+LENTOS = {"oferta": "~7 min", "titulados": "~2,5 min"}
+
+
+def _procesar_xlsx(args: argparse.Namespace) -> int:
+    datos = Path(args.datos)
+    interim = datos / "interim"
+    interim.mkdir(parents=True, exist_ok=True)
+    if args.fuente in LENTOS:
+        print(f"{args.fuente}: leyendo el XLSX, tarda {LENTOS[args.fuente]}...", flush=True)
+    resultado = LECTORES_XLSX[args.fuente](datos / "raw" / f"{args.fuente}.xlsx")
+    tablas = resultado if isinstance(resultado, dict) else {None: resultado}
+    for sufijo, df in tablas.items():
+        nombre = args.fuente if sufijo is None else f"{args.fuente}_{sufijo}"
+        destino = interim / f"{nombre}.parquet"
+        df.to_parquet(destino, index=False)
+        col = "anio" if "anio" in df.columns else "cohorte"  # retención se mide por cohorte
+        print(f"{nombre}: {len(df):,} filas, {col} {df[col].min()}-{df[col].max()} -> {destino}")
+    return 0
+
+
 PROCESOS = {
     "matricula": _procesar_matricula,
+    **dict.fromkeys(LECTORES_XLSX, _procesar_xlsx),
     "instituciones": _procesar_instituciones,
     "grupos": _procesar_grupos,
 }
@@ -102,8 +134,14 @@ def main(argv: list[str] | None = None) -> int:
     p_proc.set_defaults(func=_procesar)
 
     args = parser.parse_args(argv)
-    if args.comando == "procesar" and args.fuente == "matricula" and args.salidas is not None:
-        parser.error("--salidas solo aplica a instituciones y grupos; matricula escribe en <datos>/interim")
+    if (
+        args.comando == "procesar"
+        and args.fuente not in ("instituciones", "grupos")
+        and args.salidas is not None
+    ):
+        parser.error(
+            f"--salidas solo aplica a instituciones y grupos; {args.fuente} escribe en <datos>/interim"
+        )
     if args.comando == "procesar" and args.fuente != "grupos" and args.grupos is not None:
         parser.error("--grupos solo aplica a 'procesar grupos'")
     return args.func(args)

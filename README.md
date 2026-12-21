@@ -39,6 +39,9 @@ uv run sies-pipeline fuentes                  # lista las fuentes configuradas
 uv run sies-pipeline descargar matricula      # baja a data/raw con manifiesto sha256 (no repite si está intacto)
 uv run sies-pipeline procesar matricula       # extrae ZIP/RAR y escribe data/interim/matricula.parquet
 uv run sies-pipeline procesar instituciones   # tabla maestra de IES (una fila por código) en outputs/
+uv run sies-pipeline procesar grupos          # grupos para comparar (tipo, CRUCH, propiedad, G9, católicas)
+uv run sies-pipeline procesar oferta          # también personal_academico, titulados, retencion -> data/interim
+uv run pytest -m lento                        # pruebas sobre las bases reales grandes (oferta ~7 min, titulados ~2,5)
 uv run pytest                                 # pruebas
 uv run streamlit run src/sies_portal/tablero/app.py   # tablero
 ```

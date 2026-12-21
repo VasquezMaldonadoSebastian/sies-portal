@@ -88,6 +88,7 @@ def test_recuento_no_numerico_se_rechaza(tmp_path):
 REAL = RAIZ / "data" / "raw" / "titulados.xlsx"
 
 
+@pytest.mark.lento
 @pytest.mark.skipif(not REAL.exists(), reason="falta data/raw/titulados.xlsx")
 def test_base_real_cifras_de_control():
     # Cifras medidas el 2026-12-21 sobre TITULADO_2007-2025_web_27_05_2026_E-1.xlsx.

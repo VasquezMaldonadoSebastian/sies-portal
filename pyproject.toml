@@ -35,7 +35,8 @@ packages = ["src/sies_portal"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not lento'"
+markers = ["lento: lee bases reales grandes (minutos); correr con `uv run pytest -m lento`"]
 
 [tool.ruff]
 line-length = 110
