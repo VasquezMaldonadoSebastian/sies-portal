@@ -41,6 +41,7 @@ uv run sies-pipeline procesar matricula       # extrae ZIP/RAR y escribe data/in
 uv run sies-pipeline procesar instituciones   # tabla maestra de IES (una fila por código) en outputs/
 uv run sies-pipeline procesar grupos          # grupos para comparar (tipo, CRUCH, propiedad, G9, católicas)
 uv run sies-pipeline procesar oferta          # también personal_academico, titulados, retencion -> data/interim
+uv run sies-pipeline procesar tablero         # tablas por institución que lee el tablero -> outputs/*_ies.parquet
 uv run pytest -m lento                        # pruebas sobre las bases reales grandes (oferta ~7 min, titulados ~2,5)
 uv run pytest                                 # pruebas
 uv run streamlit run src/sies_portal/tablero/app.py   # tablero

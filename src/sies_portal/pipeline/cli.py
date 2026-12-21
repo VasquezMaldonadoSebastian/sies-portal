@@ -14,6 +14,7 @@ from sies_portal.pipeline.instituciones import tabla_instituciones
 from sies_portal.pipeline.matricula import extraer_csv, leer_matricula
 from sies_portal.pipeline.oferta import leer_oferta
 from sies_portal.pipeline.personal_academico import leer_personal_academico
+from sies_portal.pipeline.publicacion import matricula_ies, personal_ies, retencion_ies, titulados_ies
 from sies_portal.pipeline.retencion import leer_retencion
 from sies_portal.pipeline.titulados import leer_titulados
 
@@ -70,6 +71,26 @@ def _procesar_grupos(args: argparse.Namespace) -> int:
     return 0
 
 
+def _procesar_tablero(args: argparse.Namespace) -> int:
+    interim = Path(args.datos) / "interim"
+    salidas = Path(args.salidas or SALIDAS)
+    leer = {n: pd.read_parquet(interim / f"{n}.parquet") for n in BASES_TABLERO}
+    tablas = {
+        "matricula_ies": matricula_ies(leer["matricula"]),
+        "titulados_ies": titulados_ies(leer["titulados"]),
+        "personal_ies": personal_ies(leer["personal_academico_numero"], leer["personal_academico_jce"]),
+        "retencion_ies": retencion_ies(leer["retencion"]),
+    }
+    salidas.mkdir(parents=True, exist_ok=True)
+    for nombre, tabla in tablas.items():
+        destino = salidas / f"{nombre}.parquet"
+        tabla.to_parquet(destino, index=False)
+        print(f"{nombre}: {len(tabla):,} filas -> {destino}")
+    return 0
+
+
+BASES_TABLERO = ["matricula", "titulados", "personal_academico_numero", "personal_academico_jce", "retencion"]
+
 # Lectores de XLSX de SIES; los grandes tardan minutos (medido 2026-12-21: oferta ~7 min, titulados ~2,5 min).
 LECTORES_XLSX = {
     "oferta": leer_oferta,
@@ -102,6 +123,7 @@ PROCESOS = {
     **dict.fromkeys(LECTORES_XLSX, _procesar_xlsx),
     "instituciones": _procesar_instituciones,
     "grupos": _procesar_grupos,
+    "tablero": _procesar_tablero,
 }
 
 
@@ -121,12 +143,13 @@ def main(argv: list[str] | None = None) -> int:
 
     p_proc = sub.add_parser(
         "procesar",
-        help="matricula: extrae la base a data/interim; instituciones: tabla maestra en outputs/",
+        help="matricula y XLSX: a data/interim; instituciones, grupos y tablero: tablas en outputs/",
     )
     p_proc.add_argument("fuente", choices=list(PROCESOS))
     p_proc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
     p_proc.add_argument(
-        "--salidas", default=None, help="instituciones y grupos: carpeta de salidas (por defecto outputs/)"
+        "--salidas", default=None,
+        help="instituciones, grupos y tablero: carpeta de salidas (por defecto outputs/)",
     )
     p_proc.add_argument(
         "--grupos", default=None, help="solo para grupos: catálogo curado (por defecto config/grupos.toml)"
@@ -136,11 +159,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if (
         args.comando == "procesar"
-        and args.fuente not in ("instituciones", "grupos")
+        and args.fuente not in ("instituciones", "grupos", "tablero")
         and args.salidas is not None
     ):
         parser.error(
-            f"--salidas solo aplica a instituciones y grupos; {args.fuente} escribe en <datos>/interim"
+            "--salidas solo aplica a instituciones, grupos y tablero; "
+            f"{args.fuente} escribe en <datos>/interim"
         )
     if args.comando == "procesar" and args.fuente != "grupos" and args.grupos is not None:
         parser.error("--grupos solo aplica a 'procesar grupos'")
