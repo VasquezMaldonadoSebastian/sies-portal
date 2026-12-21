@@ -1,0 +1,46 @@
+Proyecto de ciencia de datos SIES por fases hasta un modelo de pronóstico. Rama `main`; entrega ask-on-risk;
+pruebas con `uv run pytest`.
+
+## Specs
+
+- **S1** Proyecto nuevo, solo SIES: «solo sera SIES, nuevo repo. sera nuestro proyecto de ciencia de datos».
+- **S2** Completo hasta ML: «lo que busco es que sea lo mas completo posible llegando a implementar un modelo de
+  machine learning que pronostique a futuro».
+- **S3** Etapas intermedias: «debe tener etapas intermedias como la comparativa entre universidades mediante un
+  dashboard interactivo antes de llear por completo al machine learning».
+- **S4** Vista tipo `anid-portal` para comparar universidades: «recolectar los datos de las universidades y darles
+  una vista mas como el dashboard de anid, y poder compararlas».
+- **S5** Chat deshabilitado; grafo sí; sin diagnóstico: «dejaremos el chat desabilitado mientras tanto pero el grafo
+  no (no debe ir el diagnostico ahi)».
+- **S6** Creación: «crea un proyecto en la carpeta de proyectos, con todo lo que conlleva».
+
+## Tasks
+
+| ID | S# | Ruta | Estado | Evidencia |
+|---|---|---|---|---|
+| T0 | S1, S6 | inline | hecho | andamiaje, catálogo de fuentes, CLI `fuentes`, 3 tests |
+| T1 | S2, S4 | inline | pendiente | descarga con sha256 + lectura de matrícula |
+| T2 | S4 | — | pendiente | tabla maestra de instituciones (clave IES) |
+| T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
+| T4 | S3 | — | pendiente | notebooks de exploración + informe |
+| T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
+| T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
+| T7 | S2 | — | pendiente | pronóstico con backtesting |
+
+## Log
+
+- **L1** (2026-12-20) «ahora busco otra cosa, lo que tiene es informacion de sies y extraccion de el, la api esta
+  desabilitada, busco ahora recolectar los datos de las universidades y darles una vista mas como el dashboard de
+  anid, y poder compararlas, dejaremos el chat desabilitado mientras tanto pero el grafo no (no debe ir el
+  diagnostico ahi), revisa y audita preguntame si no entiendes mi idea»
+- **L2** (2026-12-20) «solo sera SIES, nuevo repo. sera nuestro proyecto de ciencia de datos. lo que busco es que
+  sea lo mas completo posible llegando a implementar un modelo de machine learning que pronostique a futuro, ademas
+  debe tener etapas intermedias como la comparativa entre universidades mediante un dashboard interactivo antes de
+  llear por completo al machine learning»
+- **L3** (2026-12-20) «crea un proyecto en la carpeta de proyectos, con todo lo que conlleva»
+- **L4** (2026-12-20) Auditoría de `sies-dashboard`: el dashboard solo tenía agregados nacionales
+  (`dashboard_data.json`); la base `mifuturo_sies.db` (563 MB) no está en el repo ni en el equipo. El repo es público
+  y `sies_engine.py:82` trae una API key de OpenCode escrita en el código (commit a092560): queda pendiente
+  confirmar que fue revocada y sacarla.
+- **L5** (2026-12-20) T0 hecho: el RED se observó (no se podía importar el módulo) y luego GREEN. Fuentes verificadas
+  en mifuturo.cl el mismo día. Próximo paso: T1.

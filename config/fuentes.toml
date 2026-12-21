@@ -1,0 +1,29 @@
+# Fuentes oficiales de datos abiertos SIES / MiFuturo (Subsecretaría de Educación Superior).
+# Cada fuente apunta a la base histórica más completa publicada. Verificadas el 2026-12-20.
+# Las URL cambian en cada publicación: actualizar `url` y `publicada` cuando SIES libere un nuevo corte.
+
+[matricula]
+nombre = "Matrícula en educación superior"
+pagina = "https://www.mifuturo.cl/bases-de-datos-de-matriculados/"
+url = "https://www.mifuturo.cl/wp-content/uploads/2026/07/Matricula_2007_2026_WEB_10_07_2026.zip"
+formato = "zip"
+anios = [2007, 2026]
+publicada = "2026-07-10"
+
+[oferta]
+nombre = "Oferta académica"
+pagina = "https://www.mifuturo.cl/bases-de-datos-de-oferta-academica/"
+url = "https://www.mifuturo.cl/wp-content/uploads/2026/06/Oferta_Academica_2010_al_2026_SIES_05_06_2026_WEB_E.xlsx"
+formato = "xlsx"
+anios = [2010, 2026]
+publicada = "2026-06-05"
+
+[personal_academico]
+nombre = "Personal académico"
+pagina = "https://www.mifuturo.cl/bases-de-datos-personal-academico/"
+url = "https://www.mifuturo.cl/wp-content/uploads/2026/11/PAC_web_2008_2026_SIES_EE.xlsx"
+formato = "xlsx"
+anios = [2008, 2026]
+publicada = "2026-11"
+
+# Pendientes de ubicar (la página usa otra ruta): titulados, retención de primer año.

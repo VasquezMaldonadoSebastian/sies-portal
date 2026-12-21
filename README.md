@@ -1,0 +1,46 @@
+# SIES-Portal
+
+**¿Cómo se comparan las universidades chilenas en matrícula, oferta, cuerpo académico y resultados, y hacia dónde van?**
+
+Proyecto de ciencia de datos sobre las bases abiertas del Servicio de Información de Educación Superior
+(SIES / [MiFuturo](https://www.mifuturo.cl)). Avanza por fases, y cada una deja un producto usable antes de la
+siguiente:
+
+| Fase | Producto | Estado |
+|---|---|---|
+| 1. Datos | Pipeline reproducible: descarga, limpieza y unión por institución × año → `outputs/` | en curso |
+| 2. Exploración | Notebooks de análisis exploratorio y calidad de datos | pendiente |
+| 3. Tablero | Streamlit: Ficha por universidad, Comparador, Explorador y Grafo | pendiente |
+| 4. Indicadores | Retención, titulación oportuna, docentes por estudiante, conglomerados de pares | pendiente |
+| 5. Pronóstico | Modelo de machine learning con validación temporal e intervalos | pendiente |
+
+El detalle de cada fase está en [`docs/00_plan.md`](docs/00_plan.md).
+
+## Estructura
+
+```
+config/fuentes.toml        catálogo de fuentes oficiales (URL, formato, años, fecha de publicación)
+src/sies_portal/pipeline/  ingesta, limpieza y publicación
+src/sies_portal/tablero/   aplicación Streamlit (solo lee outputs/)
+data/raw, data/interim     datos crudos e intermedios (no se versionan; los regenera el pipeline)
+outputs/                   datos curados que consume el tablero (único contrato entre capas)
+notebooks/                 análisis exploratorio
+docs/                      plan, diccionario de datos y decisiones
+tests/                     pruebas de reglas del pipeline
+```
+
+## Uso
+
+Requiere [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync                                       # dependencias
+uv run sies-pipeline fuentes                  # lista las fuentes configuradas
+uv run pytest                                 # pruebas
+uv run streamlit run src/sies_portal/tablero/app.py   # tablero
+```
+
+## Fuentes
+
+Datos abiertos de la Subsecretaría de Educación Superior (SIES), publicados en mifuturo.cl. Este proyecto no es
+un producto oficial del Ministerio de Educación.

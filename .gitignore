@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Datos: lo crudo y lo intermedio se regeneran con el pipeline
+data/raw/*
+data/interim/*
+!data/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Secretos
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Sistema
+.DS_Store
+Thumbs.db
