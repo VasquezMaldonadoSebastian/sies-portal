@@ -18,7 +18,10 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T2c | Tabla de grupos para comparar (tipo, CRUCH, estatal/privada, G9, católicas) | Claude | hecho | 2026-12-21 | `config/grupos.toml` + `outputs/grupos.parquet` (tipo, cruch, propiedad, red); `procesar grupos` |
 | H3 | Listas curadas de G9 y de universidades católicas, con fuente y código SIES | Hermes | hecho | 2026-12-21 | `docs/grupos_g9_catolicas.md`; revisado por Claude (14 códigos y redg9.cl OK); Sebastián eligió católicas = solo las 6 de la Iglesia |
 | T3 | Oferta, personal académico, titulados y retención | Claude (3 lectores en paralelo + retención) | hecho | 2026-12-21 | `procesar oferta|personal_academico|titulados|retencion` → data/interim; oferta 396.003, titulados 234.074, personal 2×2.820, retención 4.085 filas |
-| T4 | Notebooks de exploración + informe | por asignar | por asignar | 2026-12-20 | — |
+| T4a | Agregados: matrícula por grupo, brecha de género y región de sede + notebook | Claude | hecho | 2026-12-21 | notebook 01 + `outputs/exploracion/*.csv` (71def29) |
+| T4b | Auditoría de calidad: faltantes, sumas que no cuadran, quiebres de serie | Claude (ayudante) | hecho | 2026-12-21 | `outputs/exploracion/calidad.csv` (76a00f7) |
+| H4 | Cifras oficiales publicadas por SIES (matrícula, titulados, personal, retención) para contrastar | Hermes | hecho | 2026-12-21 | `docs/contraste_cifras_oficiales.md` |
+| T4c | Informe de hallazgos que fija los indicadores de las fases 3–5 | Claude | hecho | 2026-12-21 | `docs/informe_exploracion.md` |
 | T5 | Tablero: Ficha, Comparador, Explorador, Grafo | por asignar | por asignar | 2026-12-20 | — |
 | T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
 | T7 | Pronóstico con backtesting | por asignar | por asignar | 2026-12-20 | — |
@@ -39,3 +42,6 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-21 — H3 en revisión: `docs/grupos_g9_catolicas.md` (G9 según redg9.cl, 9; católicas según Conferencia Episcopal + estatutos/sitios, 11 separadas en criterio (a) pontificias/canónicamente erigidas y (b) inspiración católica o congregación; USS marcada como dudosa; 6 de las 9 del G9 son católicas).
 - 2026-12-21 — H3 aceptado y T2c hecho: grupos G9 (9) y Católicas (6, criterio Iglesia) en `config/grupos.toml`. Retención (parte de T3) lista.
 - 2026-12-21 — T3 hecho (Claude): las 5 bases SIES se leen y quedan en `data/interim`. Fase 1 (datos) lista para explorar (T4).
+- 2026-12-21 — H4 hecho (Hermes): `docs/contraste_cifras_oficiales.md` contrasta matrícula, titulados, personal académico y retención con los informes SIES 2026; los cinco valores de control coinciden.
+
+- 2026-12-21 — T4 hecho (Claude + ayudante + Hermes): agregados, auditoría de calidad, contraste oficial e informe. Próximo: T5 tablero.

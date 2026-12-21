@@ -28,7 +28,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T2 | S4 | inline | hecho | RED (módulo inexistente) → GREEN 28 tests; 217 IES, 116 vigentes |
 | T2c | S7 | inline | hecho | tabla de grupos: tipo, CRUCH, estatal/privada (SIES) + G9 y católicas (lista curada) |
 | T3 | S4 | delegado (3 escritores) + inline | hecho | oferta y personal académico; ubicar titulados y retención |
-| T4 | S3 | — | pendiente | notebooks de exploración + informe |
+| T4a | S3, S7 | inline | hecho (71def29) | `analisis/agregados.py` (matrícula por grupo, sexo y región de sede) + notebook |
+| T4b | S3 | delegado (escritor paralelo a T4a) | hecho (76a00f7) | `analisis/calidad.py`: faltantes, sumas, quiebres de serie |
+| H4 | S3 | Hermes | hecho | cifras oficiales publicadas por SIES para contrastar totales |
+| T4c | S3, S7 | inline | hecho | informe de hallazgos que fija indicadores para T5–T7 |
 | T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
 | T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
@@ -104,3 +107,25 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   el desglose por sexo viene vacío (no cero) en muchos programas; en personal-JCE la suma por región y por edad no
   cuadra con el total en 5 y 181 filas. `procesar <fuente>` escribe en data/interim; tests de bases grandes marcados
   `lento` (`uv run pytest -m lento`); suite rápida 60 tests en ~38 s. Assess 9734534..4723d9f: medium, under_budget.
+- **L17** (2026-12-21) «arranca» (respuesta a «¿Arranco T4?»). T4 se parte en T4a (agregados + notebook, inline),
+  T4b (auditoría de calidad, escritor paralelo con superficie disjunta), H4 (Hermes: cifras oficiales para contrastar)
+  y T4c (informe). Las funciones de agregación quedan en `src/` con tests para que T5 las reutilice; los notebooks
+  solo las llaman y grafican. Control previo: en matrícula, mujeres + hombres + no binarios = total en las 280.160
+  filas; serie nacional 776.838 (2007) a 1.497.548 (2026), caída única en 2020.
+- **L18** (2026-12-21) T4a hecho (71def29): `con_grupos` y `matricula_por` con 4 tests; notebook 01 ejecutado; tablas
+  en `outputs/exploracion/`. Hallazgos para T4c: (1) todo el crecimiento 2016→2026 es no presencial (32.444 →
+  265.310); la presencial está plana (1,19 M); (2) por eso la Metropolitana crece 34,7% y lidera: casi toda la
+  matrícula no presencial se asigna a sedes de la RM, así que el comparador regional debe poder filtrar
+  modalidad presencial; (3) Ñuble aparece desde 2007 (SIES recodifica la región hacia atrás), la serie regional
+  es consistente; (4) mujeres 49,6% (2007) → 53,3% (2026); brecha más negativa en Tecnología (21,1% mujeres) y
+  más positiva en Educación (75,2%); CFT 68,4% mujeres en 2026 (51,0% en 2007).
+- **L19** (2026-12-21) T4b hecho (76a00f7): `auditar()` con 9 tests rápidos + 1 lento; suite rápida 73 tests en 26 s.
+  El escritor no observó RED (escribió el código antes que los tests); se acepta con el test real como evidencia.
+  Tolerancia JCE fijada en 0,01 (con 0,5 no se reproducen los 181/5 conocidos). Tabla en
+  `outputs/exploracion/calidad.csv`. Quiebres: titulados 2020 −17,4% y 2021 +38,3% (pandemia); JCE 2013 +28,1%;
+  saltos por institución, p. ej. código 100 en 2026 (61.410 → 114.680), cierres de 27 (2013–2015) y 126 (2018–2019).
+- **L20** (2026-12-21) H4 (Hermes) y T4c hechos. Contraste verificado por Claude contra las bases: matrícula 2007–2026,
+  matrícula 2026 por tipo, titulaciones 2025 por nivel y JCE 2026 coinciden exacto; académicos 2026 difieren
+  (109.768 por institución vs 94.650 personas únicas) y retención universitaria (83,2 % promedio simple vs 84,7 %
+  ponderado) por definición. Informe en `docs/informe_exploracion.md` con decisiones para T5–T7; el objetivo de T7
+  queda para Sebastián.
