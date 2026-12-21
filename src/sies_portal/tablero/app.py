@@ -4,11 +4,30 @@ from pathlib import Path
 
 import streamlit as st
 
-OUTPUTS = Path(__file__).resolve().parents[3] / "outputs"
+from sies_portal.tablero.datos import faltantes
+from sies_portal.tablero.ui import aplicar_estilo
+
+PAGINAS = Path(__file__).resolve().parent / "paginas"
 
 st.set_page_config(page_title="SIES-Portal", layout="wide")
-st.title("SIES-Portal")
-st.caption("Educación superior chilena en datos abiertos SIES / MiFuturo")
+aplicar_estilo()
 
-if not any(OUTPUTS.glob("*.parquet")):
-    st.info("Aún no hay datos publicados en `outputs/`. Corre el pipeline (fase 1) para generarlos.")
+if pendientes := faltantes():
+    st.title("SIES-Portal")
+    st.info(
+        "Faltan tablas publicadas en `outputs/`: "
+        + ", ".join(pendientes)
+        + ". Corre el pipeline (`uv run sies-pipeline procesar ...`) para generarlas."
+    )
+    st.stop()
+
+navegacion = st.navigation(
+    [
+        st.Page(PAGINAS / "inicio.py", title="Inicio", icon=":material/home:", default=True),
+        st.Page(PAGINAS / "ficha.py", title="Ficha", icon=":material/account_balance:"),
+        st.Page(PAGINAS / "comparador.py", title="Comparador", icon=":material/compare_arrows:"),
+        st.Page(PAGINAS / "explorador.py", title="Explorador", icon=":material/table_view:"),
+        st.Page(PAGINAS / "grafo.py", title="Grafo", icon=":material/hub:"),
+    ]
+)
+navegacion.run()

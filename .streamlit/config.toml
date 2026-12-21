@@ -3,3 +3,10 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+primaryColor = "#B8552E"
+backgroundColor = "#F5F0EB"
+secondaryBackgroundColor = "#FCFAFA"
+textColor = "#2B2520"
+font = "sans serif"
