@@ -9,6 +9,7 @@ import pandas as pd
 
 from sies_portal.pipeline.descarga import descargar
 from sies_portal.pipeline.fuentes import cargar_fuentes
+from sies_portal.pipeline.grupos import cargar_grupos_curados, tabla_grupos
 from sies_portal.pipeline.instituciones import tabla_instituciones
 from sies_portal.pipeline.matricula import extraer_csv, leer_matricula
 
@@ -16,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[3]
 CATALOGO = RAIZ / "config" / "fuentes.toml"
 DATOS = RAIZ / "data"
 SALIDAS = RAIZ / "outputs"
+GRUPOS = RAIZ / "config" / "grupos.toml"
 
 
 def _listar_fuentes(_: argparse.Namespace) -> int:
@@ -54,7 +56,21 @@ def _procesar_instituciones(args: argparse.Namespace) -> int:
     return 0
 
 
-PROCESOS = {"matricula": _procesar_matricula, "instituciones": _procesar_instituciones}
+def _procesar_grupos(args: argparse.Namespace) -> int:
+    salidas = Path(args.salidas or SALIDAS)
+    instituciones = pd.read_parquet(salidas / "instituciones.parquet")
+    tabla = tabla_grupos(instituciones, cargar_grupos_curados(Path(args.grupos or GRUPOS)))
+    destino = salidas / "grupos.parquet"
+    tabla.to_parquet(destino, index=False)
+    print(f"grupos: {tabla['codigo_ies'].nunique()} instituciones, {len(tabla)} pertenencias -> {destino}")
+    return 0
+
+
+PROCESOS = {
+    "matricula": _procesar_matricula,
+    "instituciones": _procesar_instituciones,
+    "grupos": _procesar_grupos,
+}
 
 
 def _procesar(args: argparse.Namespace) -> int:
@@ -78,13 +94,18 @@ def main(argv: list[str] | None = None) -> int:
     p_proc.add_argument("fuente", choices=list(PROCESOS))
     p_proc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
     p_proc.add_argument(
-        "--salidas", default=None, help="solo para instituciones: carpeta de salidas (por defecto outputs/)"
+        "--salidas", default=None, help="instituciones y grupos: carpeta de salidas (por defecto outputs/)"
+    )
+    p_proc.add_argument(
+        "--grupos", default=None, help="solo para grupos: catálogo curado (por defecto config/grupos.toml)"
     )
     p_proc.set_defaults(func=_procesar)
 
     args = parser.parse_args(argv)
     if args.comando == "procesar" and args.fuente == "matricula" and args.salidas is not None:
-        parser.error("--salidas solo aplica a 'procesar instituciones'; matricula escribe en <datos>/interim")
+        parser.error("--salidas solo aplica a instituciones y grupos; matricula escribe en <datos>/interim")
+    if args.comando == "procesar" and args.fuente != "grupos" and args.grupos is not None:
+        parser.error("--grupos solo aplica a 'procesar grupos'")
     return args.func(args)
 
 

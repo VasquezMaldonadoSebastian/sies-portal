@@ -26,7 +26,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T1 | S2, S4 | inline | hecho | RED (módulos inexistentes) → GREEN 14 tests; control 2026 = 1.497.548 |
 | T1b | S2 | inline | hecho | RED 5 fallas → GREEN 21 tests; reproceso real doble OK |
 | T2 | S4 | inline | hecho | RED (módulo inexistente) → GREEN 28 tests; 217 IES, 116 vigentes |
-| T2c | S7 | inline | pendiente | tabla de grupos: tipo, CRUCH, estatal/privada (SIES) + G9 y católicas (lista curada) |
+| T2c | S7 | inline | hecho | tabla de grupos: tipo, CRUCH, estatal/privada (SIES) + G9 y católicas (lista curada) |
 | T3 | S4 | — | pendiente | oferta y personal académico; ubicar titulados y retención |
 | T4 | S3 | — | pendiente | notebooks de exploración + informe |
 | T5 | S3, S4, S5 | — | pendiente | tablero: Ficha, Comparador, Explorador, Grafo |
@@ -92,3 +92,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   Medido en matrícula 2026: SIES trae tipo (U/IP/CFT), CRUCH (30) vs. privadas (23) y estatal/privada (U y CFT);
   G9 y católicas no vienen y se curan con fuente (H3, Hermes); 16 regiones, 42 IES multirregión; mujeres+hombres+nb
   = total exacto, nb solo desde 2023. Nuevo S7 y T2c.
+- **L15** (2026-12-21) Decisión de Sebastián sobre «católicas» (pregunta con opciones): «Solo las 6 de la Iglesia»
+  (PUC, PUCV, UCN, UCSC, UCM, UCT). H3 de Hermes aceptado. T2c hecho: `procesar grupos` → `outputs/grupos.parquet`,
+  formato largo codigo_ies × dimensión (tipo, cruch, propiedad, red) × grupo; los grupos curados se validan contra
+  la tabla de instituciones y deben ser universidades. Retención: `leer_retencion` (formato largo, n/a y celda
+  vacía → nulo; control 31 CFT, 23 IP, 51 U). T3: oferta, personal y titulados en paralelo con 3 escritores.

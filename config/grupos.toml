@@ -1,0 +1,15 @@
+# Grupos curados que SIES no clasifica. Los demás (tipo, CRUCH, estatal/privada) salen de la matrícula.
+# Fuente y criterio: docs/grupos_g9_catolicas.md (Hermes, H3, consultado 2026-12-21).
+# Códigos = CÓDIGO DE INSTITUCIÓN de SIES (columna codigo_ies de outputs/instituciones.parquet).
+
+[g9]
+nombre = "G9"
+descripcion = "Red de Universidades Públicas No Estatales"
+fuente = "https://redg9.cl/"
+codigos = [86, 87, 88, 89, 90, 91, 92, 93, 94]
+
+[catolicas]
+nombre = "Católicas"
+descripcion = "Pontificias o erigidas canónicamente por la Iglesia (criterio a; decisión de Sebastián, 2026-12-21)"
+fuente = "docs/grupos_g9_catolicas.md"
+codigos = [86, 89, 91, 92, 93, 94]
