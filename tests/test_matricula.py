@@ -194,3 +194,19 @@ def test_base_real_de_sies_zip_con_rar(tmp_path):
     assert df["anio"].max() == 2026
     # Cifra de control medida el 2026-12-20 sobre el corte publicado el 10-07-2026.
     assert int(df.loc[df["anio"] == 2026, "total_matricula"].sum()) == 1_497_548
+
+
+def test_procesar_matricula_rechaza_salidas_en_vez_de_ignorarla(tmp_path, capsys):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    csv = _csv_sies(tmp_path / "Matricula.csv")
+    with zipfile.ZipFile(raw / "matricula.zip", "w") as z:
+        z.write(csv, "Matricula.csv")
+
+    with pytest.raises(SystemExit) as salida:
+        main(["procesar", "matricula", "--datos", str(tmp_path), "--salidas", str(tmp_path / "otro")])
+
+    assert salida.value.code == 2
+    assert "--salidas" in capsys.readouterr().err
+    assert not (tmp_path / "interim" / "matricula.parquet").exists()
+    assert not (tmp_path / "otro").exists()

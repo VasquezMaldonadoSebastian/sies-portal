@@ -46,7 +46,7 @@ def _procesar_matricula(args: argparse.Namespace) -> int:
 def _procesar_instituciones(args: argparse.Namespace) -> int:
     matricula = pd.read_parquet(Path(args.datos) / "interim" / "matricula.parquet")
     tabla = tabla_instituciones(matricula)
-    salidas = Path(args.salidas)
+    salidas = Path(args.salidas or SALIDAS)
     salidas.mkdir(parents=True, exist_ok=True)
     destino = salidas / "instituciones.parquet"
     tabla.to_parquet(destino, index=False)
@@ -77,10 +77,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_proc.add_argument("fuente", choices=list(PROCESOS))
     p_proc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
-    p_proc.add_argument("--salidas", default=str(SALIDAS), help="carpeta de salidas (por defecto outputs/)")
+    p_proc.add_argument(
+        "--salidas", default=None, help="solo para instituciones: carpeta de salidas (por defecto outputs/)"
+    )
     p_proc.set_defaults(func=_procesar)
 
     args = parser.parse_args(argv)
+    if args.comando == "procesar" and args.fuente == "matricula" and args.salidas is not None:
+        parser.error("--salidas solo aplica a 'procesar instituciones'; matricula escribe en <datos>/interim")
     return args.func(args)
 
 
