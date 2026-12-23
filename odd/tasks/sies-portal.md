@@ -221,3 +221,5 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   decir, empate. No se ajustó nada después de ver resultados. Hallazgo: en 2026 el CFT INACAP (430) pasó al IP INACAP
   (100); por eso IP y CFT se pronostican juntos, y el salto de % de mujeres en CFT de Inicio era solo ese traspaso (sin
   INACAP: 68,1 % en 2025 y 68,4 % en 2026). Se aclara en Inicio.
+- **L38** (2026-12-23) «si, ademas deja una dedicatoria al equipo de dgob de la UCT con la siguiente imagen»: autoriza subir y
+  fusionar `feat/fase5-pronostico` en `main`. Dedicatoria al final de Inicio y del README, con el dibujo recortado (`dgob.jpg`).

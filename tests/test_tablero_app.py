@@ -33,3 +33,10 @@ def test_inicio_puts_the_institution_before_the_national_view():
     enlaces = " ".join(m.value for m in at.markdown)
     assert all(f"/{p}?ies=94" in enlaces for p in ["ficha", "pares", "comparador"])
     assert not any("docs/" in m.value for m in at.markdown)
+
+
+def test_inicio_closes_with_the_dedication_to_dgob():
+    app = AppTest.from_file(str(PAGINAS / "inicio.py"), default_timeout=60).run()
+    assert not app.exception
+    assert any("equipo DGOB" in m.value for m in app.markdown)
+    assert (PAGINAS.parent / "dgob.jpg").is_file()

@@ -1,5 +1,7 @@
 """Inicio: la institución elegida frente a sus pares y, debajo, el panorama nacional."""
 
+from pathlib import Path
+
 import streamlit as st
 
 from sies_portal.analisis.agregados import con_grupos, matricula_por
@@ -103,3 +105,11 @@ st.caption(
     "También cambia la proporción de mujeres de ambos."
 )
 fuente("Fuente: SIES, base de matrícula. El crecimiento desde 2016 es casi todo no presencial.")
+
+st.divider()
+_, centro, _ = st.columns([1, 2, 1])
+centro.image(str(Path(__file__).resolve().parents[1] / "dgob.jpg"), width="stretch")
+centro.markdown(
+    "Dedicado al equipo DGOB de la Universidad Católica de Temuco, con cariño y gratitud.",
+    text_alignment="center",
+)

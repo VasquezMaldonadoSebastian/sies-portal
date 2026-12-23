@@ -53,3 +53,9 @@ uv run streamlit run src/sies_portal/tablero/app.py   # tablero en http://localh
 
 Datos abiertos de la Subsecretaría de Educación Superior (SIES), publicados en mifuturo.cl. Este proyecto no es
 un producto oficial del Ministerio de Educación.
+
+## Dedicatoria
+
+Dedicado al equipo DGOB de la Universidad Católica de Temuco, con cariño y gratitud.
+
+![Dibujo en pizarra del equipo DGOB](src/sies_portal/tablero/dgob.jpg)
