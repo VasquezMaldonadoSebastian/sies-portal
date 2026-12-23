@@ -6,7 +6,17 @@ import pandas as pd
 import streamlit as st
 
 OUTPUTS = Path(__file__).resolve().parents[3] / "outputs"
-TABLAS = ["instituciones", "grupos", "matricula_ies", "titulados_ies", "personal_ies", "retencion_ies"]
+TABLAS = [
+    "instituciones",
+    "grupos",
+    "matricula_ies",
+    "titulados_ies",
+    "personal_ies",
+    "retencion_ies",
+    "indicadores_ies",
+    "conglomerados_ies",
+    "pares_ies",
+]
 
 
 def faltantes() -> list[str]:

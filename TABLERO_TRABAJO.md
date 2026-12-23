@@ -25,8 +25,8 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T5a | Tablas por institución en outputs/ para el tablero | Claude | hecho | 2026-12-21 | `procesar tablero` (8f3f27e) |
 | T5b | Tablero: Ficha, Comparador, Explorador | Claude | hecho | 2026-12-21 | Inicio, Ficha, Comparador, Explorador (2ff1570, fb16d88, 8ad1aae) |
 | T5c | Página Grafo rescatada de sies-dashboard | Claude | hecho | 2026-12-21 | Grafo sin chat ni diagnóstico (b546195) |
-| T6 | Indicadores derivados + conglomerados | por asignar | por asignar | 2026-12-20 | — |
-| T7 | Pronóstico con backtesting | por asignar | por asignar | 2026-12-20 | — |
+| T6 | Indicadores derivados, pares y conglomerados | Claude | hecho | 2026-12-23 | `procesar indicadores`, página Pares, `docs/indicadores_pares.md` |
+| T7 | Pronóstico con backtesting | por asignar | bloqueado: Sebastián elige el objetivo | 2026-12-23 | — |
 | S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | hecho | 2026-12-21 | revocada según Sebastián; línea quitada en `sies-dashboard` rama `fix/remove-hardcoded-api-key` (commit 36b48c3, sin push) |
 
 ## Bitácora de cambios
@@ -49,3 +49,5 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-21 — T4 hecho (Claude + ayudante + Hermes): agregados, auditoría de calidad, contraste oficial e informe. Próximo: T5 tablero.
 
 - 2026-12-21 — T5 hecho (Claude + 3 ayudantes): tablero completo, se abre con `uv run streamlit run src/sies_portal/tablero/app.py`.
+
+- 2026-12-23 — T6 hecho (Claude): indicadores por institución, 8 pares por perfil y conglomerados; página Pares en el tablero.

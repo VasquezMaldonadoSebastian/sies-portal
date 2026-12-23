@@ -39,9 +39,9 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T5a | S4, S7 | inline | hecho (8f3f27e) | `procesar tablero`: tablas curadas en outputs/ (matrícula, titulados, personal, retención por IES) |
 | T5b | S3, S4, S7 | inline (base + Explorador) y 2 escritores paralelos (Ficha, Comparador) | hecho (2ff1570, fb16d88, 8ad1aae) | app con tema de sies-dashboard |
 | T5c | S5 | escritor paralelo | hecho (b546195) | página Grafo rescatada de sies-dashboard; sin chat ni diagnóstico |
-| T6a | S8 | inline | hecho | `analisis/indicadores.py` + `procesar indicadores` -> outputs/indicadores_ies |
-| T6b | S8 | inline | en curso | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
-| T6c | S3, S8 | inline | pendiente | página Pares en el tablero |
+| T6a | S8 | inline | hecho (8fc7262) | `analisis/indicadores.py` + `procesar indicadores` -> outputs/indicadores_ies |
+| T6b | S8 | inline | hecho (e23503c) | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
+| T6c | S3, S8 | inline | hecho | página Pares en el tablero |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
 ## Log
@@ -175,3 +175,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   (institución × año); suma 2026 = 1.497.548; % mujeres y diferencia con lo esperado coinciden con la Ficha en las 116
   instituciones de 2026. **Corrección a L25:** «56,5 % vs 57,0 %» es la U. Católica de la Santísima Concepción (93), no
   la UCT (94), que tiene 60,7 % vs 58,7 % esperado. `titulados_por_100` es una razón de flujos, no titulación oportuna.
+- **L29** (2026-12-23) T6b hecho (e23503c): RED (módulo inexistente) → GREEN 8 tests. Universidades 51 en 5 grupos (silueta
+  0,24; ARI 0,77 con 2025), IP+CFT 51 en 3 (0,31; ARI 1,00); 14 vigentes fuera por tener menos de 200 estudiantes. Pares:
+  7 de 8 (mediana) se conservan entre 2025 y 2026. Dependencia nueva: scikit-learn (la usará también T7).
+  T6c hecho: página Pares, RED → GREEN 6 tests; revisada con capturas reales, que mostraron que Streamlit reemplazaba
+  la paleta terracota en todas las líneas del tablero: corregido en `ui.linea` con test. Suite 136 tests. UCT 2025–2026
+  frente a la mediana de sus pares: retención 84,6 vs 84,1 %, titulados por 100 12,2 vs 14,2, estudiantes por JCE 18,0
+  vs 23,4. Risk: item 5 (dependencia nueva). Próximo: T7, objetivo por elegir (Sebastián).

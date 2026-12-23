@@ -14,7 +14,7 @@ UNIVERSIDADES = "Universidades"
 TECNICO_PROFESIONAL = "Técnico-profesional"
 MIN_MATRICULA = 200  # below this most institutions are closing and their shares are noise
 N_PARES = 8
-# Chosen on 2026 data by silhouette, stability against 2025 and readable membership (docs/indicadores_pares.md).
+# Chosen on 2026 data by silhouette, stability against 2025 and membership (docs/indicadores_pares.md).
 N_GRUPOS = {UNIVERSIDADES: 5, TECNICO_PROFESIONAL: 3}
 RASGOS = {
     UNIVERSIDADES: ["tamaño", "no presencial", "posgrado", "doctorado"],

@@ -45,7 +45,9 @@ def estilo_figura(fig: go.Figure, titulo: str | None = None) -> go.Figure:
 
 
 def linea(df, x: str, y: str, color: str | None = None, titulo: str | None = None) -> go.Figure:
-    return estilo_figura(px.line(df, x=x, y=y, color=color, markers=True), titulo)
+    # Explicit sequence: the Streamlit theme overrides the layout colorway.
+    fig = px.line(df, x=x, y=y, color=color, markers=True, color_discrete_sequence=PALETA)
+    return estilo_figura(fig, titulo)
 
 
 def fuente(texto: str) -> None:

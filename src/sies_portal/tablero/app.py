@@ -26,6 +26,7 @@ navegacion = st.navigation(
         st.Page(PAGINAS / "inicio.py", title="Inicio", icon=":material/home:", default=True),
         st.Page(PAGINAS / "ficha.py", title="Ficha", icon=":material/account_balance:"),
         st.Page(PAGINAS / "comparador.py", title="Comparador", icon=":material/compare_arrows:"),
+        st.Page(PAGINAS / "pares.py", title="Pares", icon=":material/group_work:"),
         st.Page(PAGINAS / "explorador.py", title="Explorador", icon=":material/table_view:"),
         st.Page(PAGINAS / "grafo.py", title="Grafo", icon=":material/hub:"),
     ]
