@@ -188,3 +188,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   Menor sin tocar: `procesar indicadores` sin tablas previas muestra un FileNotFoundError crudo, igual que `tablero`.
 - **L31** (2026-12-23) «envia un sub agente a auditar, lo que buscamos en navegabilidad ux y ui, con el informe en mano
   corregiremos». Auditoría de solo lectura en curso; entrega `docs/auditoria_ux_ui.md`.
+- **L32** (2026-12-23) Revisión nativa de 54deca3..42d069a (legibilidad y confiabilidad, con consentimiento de Sebastián):
+  aprobada y acusada, 8 observaciones no bloqueantes. Por corregir junto con la auditoría UX: R3-002 (si la matrícula de
+  un año nuevo se publica antes que el personal académico, `procesar indicadores` falla: el perfil debe usar el último año
+  con ambas bases), R3-001 (el tablero entero se bloquea si faltan solo las tablas de Pares), R2-001 (argumentos por
+  posición en el CLI), R2-002 (constantes repetidas en la página). Límite revisado: 42d069a.
