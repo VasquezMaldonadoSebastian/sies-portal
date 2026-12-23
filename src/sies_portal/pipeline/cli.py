@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from sies_portal.analisis.indicadores import indicadores_ies
+from sies_portal.analisis.pares import conglomerados, matriz_perfil, pares_cercanos
 from sies_portal.pipeline.descarga import descargar
 from sies_portal.pipeline.fuentes import cargar_fuentes
 from sies_portal.pipeline.grupos import cargar_grupos_curados, tabla_grupos
@@ -93,7 +94,14 @@ def _procesar_tablero(args: argparse.Namespace) -> int:
 def _procesar_indicadores(args: argparse.Namespace) -> int:
     salidas = Path(args.salidas or SALIDAS)
     leer = {n: pd.read_parquet(salidas / f"{n}.parquet") for n in TABLAS_INDICADORES}
-    tablas = {"indicadores_ies": indicadores_ies(*leer.values())}
+    indicadores = indicadores_ies(*leer.values())
+    instituciones = pd.read_parquet(salidas / "instituciones.parquet")
+    perfil = matriz_perfil(indicadores, leer["matricula_ies"], instituciones)
+    tablas = {
+        "indicadores_ies": indicadores,
+        "conglomerados_ies": conglomerados(perfil),
+        "pares_ies": pares_cercanos(perfil),
+    }
     for nombre, tabla in tablas.items():
         destino = salidas / f"{nombre}.parquet"
         tabla.to_parquet(destino, index=False)
