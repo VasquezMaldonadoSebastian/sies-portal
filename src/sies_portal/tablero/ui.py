@@ -53,12 +53,10 @@ TEXTO = "#2B2520"
 
 _CSS = """
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
-  body, .stMarkdown, p, li, h1, h2, h3, h4, .stButton, .stSelectbox, .stMultiSelect, .stRadio {
-    font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
-  }
-  code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  [data-testid="stMetricValue"] { font-weight: 700; }
+  [data-testid="stMetric"] { background: #FCFAFA; }
+  [data-testid="stMetricChart"] svg { background: transparent !important; }
+  [data-testid="stPlotlyChart"] { background: #FCFAFA; border: 1px solid #E3DAD1; border-radius: 0.75rem;
+    overflow: hidden; }
   .fuente { color: #6E6459; font-size: 0.8rem; }
   :focus-visible { outline: 2px solid #B8552E !important; outline-offset: 2px; }
 </style>
@@ -69,9 +67,9 @@ def aplicar_estilo() -> None:
     st.markdown(_CSS, unsafe_allow_html=True)
 
 
-def kpis(items: list[tuple[str, str, str | None]]) -> None:
-    """Row of metric cards: (label, value, signed change, plain note or None)."""
-    for columna, (etiqueta, valor, delta) in zip(st.columns(len(items)), items, strict=True):
+def kpis(items: list[tuple]) -> None:
+    """Row of cards: (label, value, signed change or note or None[, yearly series to sketch])."""
+    for columna, (etiqueta, valor, delta, *serie) in zip(st.columns(len(items)), items, strict=True):
         # Points of gender share are neither good nor bad: keep them out of green and red.
         neutro = delta is not None and " pp" in delta
         nota = delta is not None and delta[0] not in "+-"  # context, not a change: no arrow
@@ -81,6 +79,10 @@ def kpis(items: list[tuple[str, str, str | None]]) -> None:
             delta,
             delta_color="off" if neutro or nota else "normal",
             delta_arrow="off" if nota else "auto",
+            border=True,
+            height="stretch",
+            chart_data=serie[0] if serie else None,
+            chart_type="area",
         )
 
 
@@ -96,10 +98,12 @@ def estilo_figura(fig: go.Figure, titulo: str | None = None) -> go.Figure:
         separators=",.",
         paper_bgcolor=FONDO,
         plot_bgcolor=FONDO,
-        font={"family": "DM Sans, sans-serif", "color": TEXTO},
+        font={"family": "DM Sans, sans-serif", "color": TEXTO, "size": 13},
+        title_font={"family": "Bricolage Grotesque, DM Sans, sans-serif", "size": 17},
+        title_pad={"l": 14},
         colorway=PALETA,
-        legend={"orientation": "h", "y": -0.2},
-        margin={"l": 10, "r": 10, "t": 50 if titulo else 10, "b": 10},
+        legend={"orientation": "h", "y": -0.12, "yanchor": "top", "x": 0},
+        margin={"l": 20, "r": 24, "t": 60 if titulo else 24, "b": 20},
     )
     return fig
 
@@ -115,11 +119,13 @@ def linea(
     decimales: int = 0,
     resaltar: str | None = None,
 ) -> go.Figure:
-    """Line chart whose series differ by colour, marker and dash; `resaltar` thickens one of them."""
+    """Line chart whose series differ by colour and marker (dash if crowded); `resaltar` thickens one."""
     orden = {}
     if color is not None and resaltar is not None:
         otras = [s for s in df[color].unique() if s != resaltar]
         orden = {color: [resaltar, *otras]}  # first slot: theme colour, solid line
+    # Marker shape is enough to tell a few lines apart; dashes only help when there are many.
+    apretado = color is not None and df[color].nunique() > 4
     # Explicit colours: the Streamlit theme overrides the layout colorway.
     fig = px.line(
         df,
@@ -127,19 +133,20 @@ def linea(
         y=y,
         color=color,
         symbol=color,
-        line_dash=color,
+        line_dash=color if apretado else None,
         markers=True,
         color_discrete_sequence=PALETA,
         category_orders=orden,
     )
-    fig.update_traces(line_width=2, marker_size=7, hovertemplate="%{y}")
+    fig.update_traces(line_width=2.5, marker_size=6, hovertemplate="%{y}")
     if resaltar is not None:
         fig.update_traces(line_width=4, marker_size=9, selector={"name": resaltar})
     estilo_figura(fig, titulo)
     fig.update_layout(hovermode="x unified", legend_title_text=None)
-    fig.update_xaxes(title_text=None, tickformat="d")
+    fig.update_xaxes(title_text=None, tickformat="d", showgrid=False)
     fig.update_yaxes(
         title_text=eje_y,
+        gridcolor="#EAE3DC",
         tickformat=f",.{decimales}~f" if decimales else ",.0f",
         hoverformat=f",.{decimales}f",
     )

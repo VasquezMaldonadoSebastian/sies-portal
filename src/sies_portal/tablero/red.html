@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=DM+Sans:wght@400;500&display=swap');
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #F3EAE2; }
+  .panel { background: #1F1A17; border-radius: 16px; overflow: hidden; }
+  .cabecera { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 22px 8px; }
+  .cabecera h2 { margin: 0; font: 600 20px 'Bricolage Grotesque', 'DM Sans', sans-serif; }
+  .cabecera p { margin: 2px 0 0; font-size: 14px; color: #C9BBAF; }
+  .cabecera a { margin-left: auto; white-space: nowrap; color: #F3EAE2; font-size: 14px;
+    text-decoration: none; border: 1px solid #6B5D53; border-radius: 999px; padding: 6px 14px; }
+  .cabecera a:hover { background: #352C27; }
+  svg { display: block; width: 100%; height: auto; }
+  .vinculo { fill: none; stroke: #BFAEA1; stroke-opacity: .22; stroke-width: 1; }
+  .vinculo.tenue { stroke-opacity: .13; }
+  .vinculo.activo { stroke: #F6D9C4; stroke-opacity: .85; stroke-width: 2; }
+  .nodo { cursor: pointer; transition: opacity .18s; }
+  .nodo circle { stroke: #1F1A17; stroke-width: 1.5; }
+  .nodo.tenue { opacity: .52; }
+  .nodo.foco circle:first-child { stroke: #FFF6EE; stroke-width: 4; }
+  .guia { stroke: #C9BBAF; stroke-opacity: .5; stroke-width: 1; }
+  .etiqueta { font-size: 16px; fill: #F3EAE2; paint-order: stroke; stroke: #1F1A17; stroke-width: 5px;
+    stroke-linejoin: round; pointer-events: none; }
+  .etiqueta.foco { font-size: 20px; font-weight: 500; fill: #FFFFFF; }
+  .etiqueta.tenue { opacity: .62; }
+  .rotulo { font: 600 19px 'Bricolage Grotesque', 'DM Sans', sans-serif; }
+  @media (prefers-reduced-motion: reduce) { .nodo { transition: none; } }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="cabecera">
+    <div><h2 id="nombre"></h2><p id="detalle"></p></div>
+    <a id="enlace" target="_blank" rel="noopener" hidden>Abrir ficha</a>
+  </div>
+  <svg id="red" viewBox="0 0 __ANCHO__ __ALTO__" role="img" aria-label="__DESCRIPCION__"></svg>
+</div>
+<script>
+const D = __DATOS__;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('red');
+const porId = Object.fromEntries(D.nodos.map(n => [n.id, n]));
+const crear = (tag, attrs, padre) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  padre.appendChild(e);
+  return e;
+};
+const capas = ['vinculos', 'nodos', 'textos'].map(() => crear('g', {}, svg));
+
+for (const r of D.rotulos) {
+  crear('circle', {cx: r.x + 7, cy: 24, r: 7, fill: r.color}, svg);
+  crear('text', {x: r.x + 22, y: 30, class: 'rotulo', fill: '#F3EAE2'}, svg).textContent = r.texto;
+}
+const lineas = D.vinculos.map(([a, b]) => {
+  const p = porId[a], q = porId[b], dx = q.x - p.x, dy = q.y - p.y;
+  const cx = (p.x + q.x) / 2 - dy * .12, cy = (p.y + q.y) / 2 + dx * .12;
+  return {a, b, e: crear('path', {class: 'vinculo', d: `M${p.x} ${p.y}Q${cx} ${cy} ${q.x} ${q.y}`}, capas[0])};
+});
+let fijado = D.foco;
+// Large circles first, so a small one is never hidden under them.
+const grupos = {};
+for (const n of [...D.nodos].sort((a, b) => b.r - a.r)) {
+  const g = crear('g', {class: 'nodo'}, capas[1]);
+  crear('circle', {cx: n.x, cy: n.y, r: n.r, fill: n.color}, g);
+  crear('circle', {cx: n.x, cy: n.y, r: Math.max(n.r, 13), fill: 'transparent', style: 'stroke:none'}, g);
+  grupos[n.id] = g;
+  g.addEventListener('pointerenter', () => pintar(n.id));
+  g.addEventListener('pointerleave', () => pintar(fijado));
+  g.addEventListener('click', () => { fijado = n.id; pintar(n.id); });
+}
+
+const choca = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const limitar = (v, min, max) => Math.min(Math.max(v, min), max);
+
+function rotular(ids, foco, vecinos) {
+  capas[2].replaceChildren();
+  const ocupadas = ids.map(id => porId[id]).map(n => ({x: n.x - n.r, y: n.y - n.r, w: 2 * n.r, h: 2 * n.r}));
+  // Labels also keep clear of the highlighted links.
+  for (const l of lineas.filter(l => l.e.classList.contains('activo'))) {
+    const largo = l.e.getTotalLength();
+    for (let d = 0; d < largo; d += 14) {
+      const p = l.e.getPointAtLength(d);
+      ocupadas.push({x: p.x - 2, y: p.y - 2, w: 4, h: 4});
+    }
+  }
+  for (const id of ids) {
+    const n = porId[id];
+    const apagada = foco && id !== foco && !vecinos.has(id);
+    const clase = 'etiqueta' + (id === foco ? ' foco' : '') + (apagada ? ' tenue' : '');
+    const t = crear('text', {class: clase}, capas[2]);
+    t.textContent = n.nombre;
+    const {width: w, height: h} = t.getBBox();
+    let mejor = null;
+    // Nearest free spot around the circle; the least crowded one if there is none.
+    for (const extra of [6, 22, 42, 66, 94]) {
+      for (const g of [90, -90, 0, 180, 50, 130, -50, -130]) {
+        const c = Math.cos(g * Math.PI / 180), s = Math.sin(g * Math.PI / 180), d = n.r + extra;
+        const caja = {
+          x: limitar(n.x + c * d + (c > .3 ? 0 : c < -.3 ? -w : -w / 2), 6, __ANCHO__ - w - 6),
+          y: limitar(n.y + s * d + (s > .3 ? 0 : s < -.3 ? -h : -h / 2), 4, __ALTO__ - h - 4),
+          w, h};
+        const golpes = ocupadas.filter(o => choca(caja, o)).length;
+        if (!mejor || golpes < mejor.golpes) mejor = {caja, golpes, extra};
+        if (!golpes) break;
+      }
+      if (!mejor.golpes) break;
+    }
+    // A background label with no room next to its circle would mislead; hovering still shows it.
+    if (apagada && (mejor.golpes || mejor.extra > 22)) { t.remove(); continue; }
+    const m = mejor.caja;
+    ocupadas.push(m);
+    t.setAttribute('x', m.x);
+    t.setAttribute('y', m.y + h * .78);
+    if (mejor.extra > 30) {
+      const x2 = limitar(n.x, m.x, m.x + w), y2 = limitar(n.y, m.y, m.y + h);
+      capas[2].prepend(crear('line', {class: 'guia', x1: n.x, y1: n.y, x2, y2}, capas[2]));
+    }
+  }
+}
+
+function pintar(foco) {
+  const lista = foco ? D.vecinos[foco] || [] : [];
+  const vecinos = new Set(lista);
+  for (const id in grupos) {
+    grupos[id].classList.toggle('foco', id === foco);
+    grupos[id].classList.toggle('tenue', !!foco && id !== foco && !vecinos.has(id));
+  }
+  for (const l of lineas) {
+    const activo = (l.a === foco && vecinos.has(l.b)) || (l.b === foco && vecinos.has(l.a));
+    l.e.classList.toggle('activo', activo);
+    l.e.classList.toggle('tenue', !!foco && !activo);
+  }
+  const fijos = D.nodos.filter(n => n.fijo && n.id !== foco && !vecinos.has(n.id)).map(n => n.id);
+  rotular([...(foco ? [foco] : []), ...lista, ...fijos], foco, vecinos);
+  const n = porId[foco];
+  document.getElementById('nombre').textContent = n ? n.nombre : 'Elige un punto';
+  document.getElementById('detalle').textContent = n
+    ? n.detalle + (D.unidad_vecinos ? ` · ${lista.length} ${D.unidad_vecinos}` : '')
+    : 'Pasa el cursor o toca un círculo para ver sus vínculos.';
+  const enlace = document.getElementById('enlace');
+  enlace.hidden = !(n && n.enlace);
+  if (n && n.enlace) enlace.href = n.enlace;
+}
+pintar(fijado);
+document.fonts.ready.then(() => pintar(fijado));  // label sizes change once the font arrives
+</script>
+</body>
+</html>

@@ -25,10 +25,19 @@ else:
     fila = propia.loc[anio]
     antes = propia.loc[anio - 1] if anio - 1 in propia.index else None
     crecimiento = None if antes is None else (fila.total / antes.total - 1) * 100
-    tarjetas = [(f"Matrícula {anio}", numero(fila.total), variacion(crecimiento, "%", anio - 1))]
+    tarjetas = [
+        (
+            f"Matrícula {anio}",
+            numero(fila.total),
+            variacion(crecimiento, "%", anio - 1),
+            propia["total"].tolist(),
+        )
+    ]
     pares = None if faltantes(TABLAS_PARES) else tabla("pares_ies")
     if pares is not None:
-        filas = comparar(tabla("indicadores_ies"), pares, codigo).set_index("indicador")
+        indicadores = tabla("indicadores_ies")
+        historia = indicadores[indicadores["codigo_ies"] == codigo].sort_values("anio")
+        filas = comparar(indicadores, pares, codigo).set_index("indicador")
         con_pares = codigo in set(pares["codigo_ies"])
         for indicador, rotulo, unidad in [
             ("retencion", "Retención 1er año", " %"),
@@ -38,16 +47,20 @@ else:
             dato = filas.loc[indicador]
             valor = porcentaje(dato.institucion).removesuffix(" %")
             nota = f"sus pares: {numero(dato.mediana_pares, 1)}{unidad}" if con_pares else None
-            tarjetas.append((f"{rotulo} {int(dato.anio)}", valor if valor == "s/d" else valor + unidad, nota))
+            valor = valor if valor == "s/d" else valor + unidad
+            serie = historia[indicador].dropna().tolist()
+            tarjetas.append((f"{rotulo} {int(dato.anio)}", valor, nota, serie if len(serie) > 1 else None))
     kpis(tarjetas)
     if pares is not None and con_pares:
-        st.caption("«Sus pares» es la mediana de las 8 instituciones de perfil más parecido.")
+        st.caption(
+            "«Sus pares» es la mediana de las 8 instituciones de perfil más parecido. "
+            "La curva muestra los años anteriores."
+        )
 with st.container(horizontal=True):
     enlace(FICHA, codigo)
     enlace(PARES, codigo)
     enlace(COMPARADOR, codigo, "Comparar con otras")
 
-st.divider()
 st.subheader("Panorama nacional")
 nacional = matricula_por(matricula, ["anio"]).set_index("anio")
 actual, previo = nacional.loc[ultimo], nacional.loc[ultimo - 1]
@@ -74,19 +87,14 @@ kpis(
 )
 
 por_tipo = matricula_por(con_grupos(matricula, tabla("grupos"), "tipo"), ["anio", "grupo"])
-st.plotly_chart(
+izquierda, derecha = st.columns(2)
+izquierda.plotly_chart(
     linea(por_tipo, "anio", "total", "grupo", "Matrícula por tipo de institución", eje_y="Estudiantes"),
     width="stretch",
 )
-st.plotly_chart(
+derecha.plotly_chart(
     linea(
-        por_tipo,
-        "anio",
-        "pct_mujeres",
-        "grupo",
-        "Porcentaje de mujeres por tipo de institución",
-        eje_y="% de mujeres",
-        decimales=1,
+        por_tipo, "anio", "pct_mujeres", "grupo", "Mujeres por tipo de institución", eje_y="%", decimales=1
     ),
     width="stretch",
 )

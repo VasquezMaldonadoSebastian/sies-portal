@@ -11,9 +11,12 @@ def test_line_series_carry_the_theme_palette_explicitly():
     assert [t.line.color for t in linea(DF, "x", "y", "s").data] == PALETA[:2]
 
 
-def test_line_series_differ_by_marker_and_dash_not_only_colour():
+def test_line_series_differ_by_marker_and_use_dashes_only_when_crowded():
     a, b = linea(DF, "x", "y", "s").data
-    assert a.marker.symbol != b.marker.symbol and a.line.dash != b.line.dash
+    assert a.marker.symbol != b.marker.symbol
+    assert a.line.dash == b.line.dash == "solid"
+    muchas = pd.DataFrame({"x": 1, "y": range(6), "s": list("abcdef")})
+    assert len({t.line.dash for t in linea(muchas, "x", "y", "s").data}) > 1
 
 
 def test_line_uses_chilean_separators_and_readable_axes():

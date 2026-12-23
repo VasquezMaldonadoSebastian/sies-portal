@@ -153,6 +153,7 @@ for etiqueta, datos, color, tamano in [
         + ": %{y:,.1f}<extra></extra>",
     )
 estilo_figura(fig)
+fig.update_layout(legend_y=-0.2)  # leaves room for the axis title
 fig.update_xaxes(
     type="log",
     title="Matrícula total (escala logarítmica)",
@@ -180,5 +181,5 @@ with st.expander("Ver instituciones del conglomerado"):
 
 fuente(
     "Fuente: SIES, bases de matrícula, titulados, personal académico y retención. Los conglomerados tienen "
-    "bordes difusos; método y límites en docs/indicadores_pares.md."
+    "bordes difusos."
 )

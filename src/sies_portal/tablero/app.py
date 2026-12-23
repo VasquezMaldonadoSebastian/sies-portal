@@ -11,6 +11,7 @@ PAGINAS = Path(__file__).resolve().parent / "paginas"
 
 st.set_page_config(page_title="SIES-Portal", layout="wide")
 aplicar_estilo()
+st.logo(str(PAGINAS.parent / "marca.svg"), size="large")
 
 if pendientes := faltantes():
     st.title("SIES-Portal")

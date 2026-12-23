@@ -207,3 +207,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   No se hizo: móvil (U18, no priorizado), fila de filtros dentro del CSV (rompería su lectura), idioma declarado de la
   página y textos propios de Streamlit en inglés. U22 era incorrecto en un punto: el Comparador sí permite elegir
   instituciones históricas. Próximo: T7, a la espera del objetivo.
+- **L35** (2026-12-23) «creo que no se ve del todo atractivo, con enfasis en el grafo». Causa en Grafo: unir temas por
+  coincidir en cinco informes conecta casi todo con todo (238 líneas). Ahora la vista principal es la red de 102
+  instituciones unidas a sus 8 pares (datos propios), y la segunda une informes con sus temas. Dibujo propio en SVG
+  (`red.py`, `red.html`), posiciones fijas, sin librería externa. En todas las páginas: tarjetas, tipografía (Bricolage
+  Grotesque y DM Sans), logo, curvas de historia en Inicio y líneas continuas (trazos solo con más de 4 series).
