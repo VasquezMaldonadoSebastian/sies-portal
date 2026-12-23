@@ -35,5 +35,5 @@ La titulación oportuna que menciona el plan necesita seguir cohortes individual
 
 La silueta es baja: las instituciones forman un continuo más que grupos separados. **Para comparar conviene usar los
 8 pares**; el conglomerado sirve como mapa general. `k` se eligió mirando silueta, estabilidad y si los grupos se
-entienden; con k = 4 las universidades son algo más estables (ARI 0,94), pero mezcla U. de Chile y PUC con las privadas
+entienden; con k = 4 las universidades son algo más estables (ARI 0,84), pero mezcla U. de Chile y PUC con las privadas
 masivas. El conglomerado 3 de universidades tiene solo dos casos atípicos (U. de los Andes y U. Miguel de Cervantes).

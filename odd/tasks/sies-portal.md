@@ -182,3 +182,9 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   la paleta terracota en todas las líneas del tablero: corregido en `ui.linea` con test. Suite 136 tests. UCT 2025–2026
   frente a la mediana de sus pares: retención 84,6 vs 84,1 %, titulados por 100 12,2 vs 14,2, estudiantes por JCE 18,0
   vs 23,4. Risk: item 5 (dependencia nueva). Próximo: T7, objetivo por elegir (Sebastián).
+- **L30** (2026-12-23) Verificación independiente de T6 (54deca3..ea65147): S8 cumplido, sin bloqueos; 3.011 filas de
+  indicadores y 816 pares recalculados con código propio coinciden; página Pares sin errores en las 102 instituciones;
+  solo se agregan scikit-learn y sus transitivas. Corregido: el ARI con k = 4 es 0,84, no 0,94 (venía del prototipo).
+  Menor sin tocar: `procesar indicadores` sin tablas previas muestra un FileNotFoundError crudo, igual que `tablero`.
+- **L31** (2026-12-23) «envia un sub agente a auditar, lo que buscamos en navegabilidad ux y ui, con el informe en mano
+  corregiremos». Auditoría de solo lectura en curso; entrega `docs/auditoria_ux_ui.md`.
