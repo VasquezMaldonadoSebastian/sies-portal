@@ -15,6 +15,7 @@ TABLAS = [
     "retencion_ies",
 ]
 TABLAS_PARES = ["indicadores_ies", "conglomerados_ies", "pares_ies"]  # only peers need them
+TABLAS_PRONOSTICO = ["pronostico", "pronostico_backtest"]
 
 
 def faltantes(tablas: list[str] | None = None) -> list[str]:
@@ -24,6 +25,7 @@ def faltantes(tablas: list[str] | None = None) -> list[str]:
 
 @st.cache_data(show_spinner=False)
 def tabla(nombre: str) -> pd.DataFrame:
-    if nombre not in TABLAS + TABLAS_PARES:
-        raise ValueError(f"unknown table {nombre!r}; available: {TABLAS + TABLAS_PARES}")
+    disponibles = TABLAS + TABLAS_PARES + TABLAS_PRONOSTICO
+    if nombre not in disponibles:
+        raise ValueError(f"unknown table {nombre!r}; available: {disponibles}")
     return pd.read_parquet(OUTPUTS / f"{nombre}.parquet")

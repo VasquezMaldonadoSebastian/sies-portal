@@ -26,7 +26,7 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 | T5b | Tablero: Ficha, Comparador, Explorador | Claude | hecho | 2026-12-21 | Inicio, Ficha, Comparador, Explorador (2ff1570, fb16d88, 8ad1aae) |
 | T5c | Página Grafo rescatada de sies-dashboard | Claude | hecho | 2026-12-21 | Grafo sin chat ni diagnóstico (b546195) |
 | T6 | Indicadores derivados, pares y conglomerados | Claude | hecho | 2026-12-23 | `procesar indicadores`, página Pares, `docs/indicadores_pares.md` |
-| T7 | Pronóstico con backtesting | por asignar | bloqueado: Sebastián elige el objetivo | 2026-12-23 | — |
+| T7 | Pronóstico con backtesting | Claude | hecho | 2026-12-23 | `procesar pronostico`, página Pronóstico, `docs/pronostico.md` |
 | S1 | Confirmar que la API key de OpenCode de `sies-dashboard` está revocada | Sebastián | hecho | 2026-12-21 | revocada según Sebastián; línea quitada en `sies-dashboard` rama `fix/remove-hardcoded-api-key` (commit 36b48c3, sin push) |
 
 ## Bitácora de cambios
@@ -52,3 +52,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 
 - 2026-12-23 — T6 hecho (Claude): indicadores por institución, 8 pares por perfil y conglomerados; página Pares en el tablero.
 - 2026-12-23 — Auditoría UX/UI corregida (Claude): institución elegida en todas las páginas, Inicio y Grafo rehechos.
+- 2026-12-23 — T7 hecho (Claude): matrícula de primer año 2027–2029 por grupo y modalidad, con backtesting e intervalos.

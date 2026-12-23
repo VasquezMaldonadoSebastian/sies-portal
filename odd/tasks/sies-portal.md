@@ -21,6 +21,8 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   por JCE (desde 2013) por institución; (2) agrupar instituciones parecidas para comparar contra pares reales.
   Supuestos: los pares salen del perfil y no de los resultados (evita circularidad); universidades aparte de IP+CFT;
   mínimo 200 estudiantes.
+- **S9** Fase 5, propuesta aceptada con «dale» (L36): matrícula de primer año por grupo y modalidad, a 3 años y probada
+  primero contra años ya conocidos. Supuestos: pregrado; IP y CFT juntos (traspaso de INACAP en 2026); historia desde 2011.
 
 ## Tasks
 
@@ -43,7 +45,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T6b | S8 | inline | hecho (e23503c) | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
 | T6c | S3, S8 | inline | hecho | página Pares en el tablero |
 | T6d | S3 | inline | hecho (514c4eb, 47ac7e6) | correcciones de la auditoría UX/UI en 4 tandas (L31, L33) y observaciones de L32 |
-| T7 | S2 | — | pendiente | pronóstico con backtesting |
+| T7 | S2, S9 | inline | hecho | `analisis/pronostico.py`, `procesar pronostico`, página Pronóstico, `docs/pronostico.md` |
 
 ## Log
 
@@ -212,3 +214,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   instituciones unidas a sus 8 pares (datos propios), y la segunda une informes con sus temas. Dibujo propio en SVG
   (`red.py`, `red.html`), posiciones fijas, sin librería externa. En todas las páginas: tarjetas, tipografía (Bricolage
   Grotesque y DM Sans), logo, curvas de historia en Inicio y líneas continuas (trazos solo con más de 4 series).
+- **L36** (2026-12-23) «buen trabajo ahoa commit push y merge»: fases 1 a 4 en `main` (c138fe7), avance directo. Después,
+  «dale» al objetivo de T7. Rama `feat/fase5-pronostico`.
+- **L37** (2026-12-23) T7 hecho. RED (módulo inexistente) → GREEN. Backtest 2016–2025, 135 casos por método: promedio de tres
+  métodos WAPE 7,1 %, ingenuo 7,5 %, gradient boosting solo 8,3 %. Elegido en vivo desde 2019: 7,96 % contra 7,98 %, es
+  decir, empate. No se ajustó nada después de ver resultados. Hallazgo: en 2026 el CFT INACAP (430) pasó al IP INACAP
+  (100); por eso IP y CFT se pronostican juntos, y el salto de % de mujeres en CFT de Inicio era solo ese traspaso (sin
+  INACAP: 68,1 % en 2025 y 68,4 % en 2026). Se aclara en Inicio.

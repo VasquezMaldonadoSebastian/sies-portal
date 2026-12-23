@@ -98,4 +98,8 @@ derecha.plotly_chart(
     ),
     width="stretch",
 )
+st.caption(
+    "En 2026 el CFT INACAP pasó al IP INACAP: por eso bajan los CFT y suben los IP ese año. "
+    "También cambia la proporción de mujeres de ambos."
+)
 fuente("Fuente: SIES, base de matrícula. El crecimiento desde 2016 es casi todo no presencial.")

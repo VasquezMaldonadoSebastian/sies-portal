@@ -28,6 +28,7 @@ navegacion = st.navigation(
         st.Page(PAGINAS / "ficha.py", title="Ficha", icon=":material/account_balance:"),
         st.Page(PAGINAS / "comparador.py", title="Comparador", icon=":material/compare_arrows:"),
         st.Page(PAGINAS / "pares.py", title="Pares", icon=":material/group_work:"),
+        st.Page(PAGINAS / "pronostico.py", title="Pronóstico", icon=":material/trending_up:"),
         st.Page(PAGINAS / "explorador.py", title="Explorador", icon=":material/table_view:"),
         st.Page(PAGINAS / "grafo.py", title="Grafo", icon=":material/hub:"),
     ]
