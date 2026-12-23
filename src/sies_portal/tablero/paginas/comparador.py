@@ -7,10 +7,11 @@ from sies_portal.tablero.consultas import PREGRADO, PRESENCIAL, etiquetas_ies, f
 from sies_portal.tablero.datos import TABLAS_PARES, faltantes, tabla
 from sies_portal.tablero.institucion import activa, aviso_desconocida
 from sies_portal.tablero.pares_datos import codigos_pares
-from sies_portal.tablero.ui import fuente, kpis, linea, numero
+from sies_portal.tablero.ui import csv_local, fuente, glosario, kpis, linea, nombre_corto, numero, tabla_local
 
 DIMENSIONES = {"Tipo de institución": "tipo", "Propiedad": "propiedad", "CRUCH": "cruch", "Red": "red"}
-FORMATOS = {"pct_mujeres": 1, "brecha_pp": 1, "indice": 1, "retencion": 1}
+DECIMALES = {c: 0 if c in ("matricula", "primer_anio", "titulados") else 1 for c in cd.INDICADORES}
+ABSOLUTOS = ["matricula", "primer_anio", "titulados"]  # the ones where size hides the small units
 
 matricula = tabla("matricula_ies")
 instituciones = tabla("instituciones")
@@ -37,12 +38,7 @@ def cargar_pares() -> None:
 
 
 st.title("Comparador")
-modo = st.segmented_control(
-    "Comparar", ["Instituciones", "Grupos", "Regiones"], default="Instituciones", key="modo"
-)
-if modo is None:
-    st.info("Elige qué comparar.")
-    st.stop()
+modo = st.radio("Comparar", ["Instituciones", "Grupos", "Regiones"], horizontal=True, key="modo")
 
 with st.sidebar:
     st.header("Filtros")
@@ -53,10 +49,14 @@ with st.sidebar:
         sorted(matricula.modalidad.unique()),
         default=[PRESENCIAL] if modo == "Regiones" else [],
         key=f"modalidad_{modo}",
+        placeholder="Todas",
     )
-    niveles = st.multiselect("Nivel", sorted(matricula.nivel_global.unique()), default=[PREGRADO])
+    niveles = st.multiselect(
+        "Nivel", sorted(matricula.nivel_global.unique()), default=[PREGRADO], placeholder="Todos"
+    )
 
 pertenencia = None
+resaltada = None
 if modo == "Instituciones":
     propia, rechazada = activa()
     if rechazada is not None:
@@ -87,13 +87,21 @@ if modo == "Instituciones":
     if len(elegidas) < 2:
         st.warning("Elige al menos 2 instituciones.")
         st.stop()
-    pertenencia = cd.pertenencia_instituciones(elegidas, etiquetas)
+    nombres = instituciones.set_index("codigo_ies")["nombre"].map(nombre_corto)
+    repetidos = nombres.loc[elegidas].duplicated(keep=False)
+    cortas = {c: f"{nombres[c]} ({c})" if repetidos[c] else nombres[c] for c in elegidas}
+    pertenencia = cd.pertenencia_instituciones(elegidas, cortas)
+    resaltada = cortas.get(propia)
 elif modo == "Grupos":
     nombre = st.selectbox("Agrupar por", list(DIMENSIONES))
     pertenencia = cd.pertenencia_grupos(tabla("grupos"), DIMENSIONES[nombre])
+    if nombre == "Red":
+        st.caption("Compara el G9 con las universidades católicas; algunas pertenecen a ambos.")
 else:
     regiones = sorted(matricula.region.unique())
-    elegidas_reg = st.multiselect("Regiones de la sede", regiones, default=regiones)
+    elegidas_reg = st.multiselect(
+        "Regiones de la sede", regiones, default=regiones, placeholder="Elige una o más"
+    )
     if not elegidas_reg:
         st.warning("Elige al menos una región.")
         st.stop()
@@ -131,43 +139,54 @@ if serie.empty:
 ultimo, anios_ind = cd.tabla_ultimo(todo)
 anio_final = anios_ind["matricula"]
 mayor = ultimo.sort_values("matricula", ascending=False).iloc[0]
+if pertenencia is None:
+    total = int(ultimo["matricula"].sum())
+else:
+    total = cd.matricula_sin_repetir(datos, pertenencia, anio_final)
 kpis(
     [
-        ("Unidades comparadas", str(len(ultimo)), None),
-        (f"Matrícula {anio_final}", numero(ultimo["matricula"].sum()), None),
-        (f"Mayor matrícula {anio_final}", str(mayor["unidad"]), numero(mayor["matricula"])),
+        (f"{modo} en la comparación", str(len(ultimo)), None),
+        (f"Matrícula conjunta {anio_final}", numero(total), None),
     ]
 )
+st.caption(f"Mayor matrícula {anio_final}: {mayor['unidad']} ({numero(mayor['matricula'])}).")
 
 serie_ind = todo.dropna(subset=[indicador])
-st.plotly_chart(
-    linea(serie_ind, "anio", indicador, "unidad", indicadores[indicador]).update_layout(
-        xaxis_title=None, yaxis_title=None
-    ),
-    width="stretch",
+if serie_ind.empty:
+    st.info("No hay datos de este indicador con los años y filtros elegidos.")
+    st.stop()
+figura = linea(
+    serie_ind,
+    "anio",
+    indicador,
+    "unidad",
+    indicadores[indicador],
+    decimales=DECIMALES[indicador],
+    resaltar=resaltada,
 )
+if indicador in ABSOLUTOS and st.toggle("Escala logarítmica (separa mejor tamaños muy distintos)"):
+    figura.update_yaxes(type="log", dtick="D2")
+st.plotly_chart(figura, width="stretch")
 
 st.subheader("Último año disponible")
-columnas = {"unidad": "Unidad"} | {
-    c: f"{indicadores[c].split(' (')[0]} ({anios_ind[c]})" for c in indicadores if c in anios_ind
-}
-resultado = ultimo.rename(columns=columnas)[list(columnas.values())]
+orden = [indicador, *[c for c in indicadores if c in anios_ind and c != indicador]]
+columnas = {"unidad": modo} | {c: f"{indicadores[c].split(' (')[0]} ({anios_ind[c]})" for c in orden}
+resultado = ultimo.sort_values(indicador, ascending=False).rename(columns=columnas)[list(columnas.values())]
+decimales = {columnas[c]: DECIMALES[c] for c in orden}
 st.dataframe(
-    resultado,
+    tabla_local(resultado, decimales),
     hide_index=True,
     width="stretch",
-    column_config={
-        columnas[c]: st.column_config.NumberColumn(format=f"%.{d}f")
-        for c, d in FORMATOS.items()
-        if c in columnas
-    },
+    column_config={modo: st.column_config.TextColumn(width="medium", pinned=True)},
 )
 st.download_button(
     "Descargar CSV",
-    resultado.to_csv(index=False).encode("utf-8-sig"),
+    csv_local(resultado, decimales),
     file_name=f"sies_comparador_{modo.lower()}.csv",
     mime="text/csv",
+    icon=":material/download:",
 )
+glosario("retencion", "brecha", "pp", "CRUCH", "red")
 notas = [
     "La brecha es (mujeres − hombres) / (mujeres + hombres), en puntos porcentuales; "
     "el índice toma como 100 el primer año del rango con matrícula."

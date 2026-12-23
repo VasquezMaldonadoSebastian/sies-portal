@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from sies_portal.tablero.datos import faltantes
+from sies_portal.tablero.datos import TABLAS_PARES, faltantes
 
 PAGINAS = Path(__file__).resolve().parents[1] / "src" / "sies_portal" / "tablero" / "paginas"
 pytestmark = pytest.mark.skipif(bool(faltantes()), reason="outputs/ not published")
@@ -22,3 +22,14 @@ def test_explorador_sin_dimensiones_avisa():
     agrupar = next(m for m in at.multiselect if m.label == "Agrupar por")
     agrupar.set_value([]).run()
     assert any("al menos una dimensión" in w.value for w in at.warning)
+
+
+@pytest.mark.skipif(bool(faltantes(TABLAS_PARES)), reason="peer tables not published")
+def test_inicio_puts_the_institution_before_the_national_view():
+    at = AppTest.from_file(str(PAGINAS / "inicio.py"), default_timeout=60).run()
+    assert at.selectbox[0].value == 94
+    assert [s.value for s in at.subheader][:2] == ["Tu institución", "Panorama nacional"]
+    assert at.metric[0].label.startswith("Matrícula") and at.metric[0].value == "12.592"
+    enlaces = " ".join(m.value for m in at.markdown)
+    assert all(f"/{p}?ies=94" in enlaces for p in ["ficha", "pares", "comparador"])
+    assert not any("docs/" in m.value for m in at.markdown)

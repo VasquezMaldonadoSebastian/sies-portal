@@ -89,6 +89,12 @@ def unir_indicadores(
     return serie
 
 
+def matricula_sin_repetir(matricula: pd.DataFrame, pertenencia: pd.DataFrame, anio: int) -> int:
+    """Enrollment of all the units together, counting once an institution that is in several."""
+    miembros = matricula["codigo_de_institucion"].isin(pertenencia["codigo_ies"])
+    return int(matricula.loc[miembros & (matricula["anio"] == anio), "total_matricula"].sum())
+
+
 def ultimo_anio(todo: pd.DataFrame) -> pd.DataFrame:
     """Rows of the latest year in the (already range-filtered) frame."""
     return todo[todo["anio"] == todo["anio"].max()].reset_index(drop=True)

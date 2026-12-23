@@ -80,9 +80,44 @@ def test_cargar_missing_file_returns_none(tmp_path):
     assert g.cargar(tmp_path / "no.json") is None
 
 
+def test_isolated_nodes_can_be_left_out():
+    nodos, aristas = g.construir(DATOS)
+    visibles, vinculos = g.filtrar(nodos, aristas, tipos={"institucion", "concepto", "region"}, peso_min=99)
+    conectados = {x for a in vinculos for x in (a["origen"], a["destino"])}
+    assert {n["id"] for n in g.sin_aislados(visibles, vinculos)} == conectados < {n["id"] for n in visibles}
+
+
 @pytest.mark.skipif(not JSON_REAL.exists(), reason="graph JSON missing")
 def test_page_smoke():
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(RAIZ / "src/sies_portal/tablero/paginas/grafo.py"), default_timeout=60).run()
     assert not at.exception
+    assert any("Para qué sirve" in m.value for m in at.markdown)
+    nombre = next(s for s in at.selectbox if s.label == "Tema").value
+    nodos, _ = g.construir(g.cargar(JSON_REAL))
+    informes = {n["id"]: n["n_documentos"] for n in nodos}
+    assert informes[nombre] == max(informes.values())
+
+
+@pytest.mark.skipif(not JSON_REAL.exists(), reason="graph JSON missing")
+def test_page_never_shows_the_figures_the_model_extracted():
+    """Most extracted facts are empty or false (e.g. 184.563 students at UCT, which has about 12.000)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(RAIZ / "src/sies_portal/tablero/paginas/grafo.py"), default_timeout=60).run()
+    next(s for s in at.selectbox if s.label == "Tema").set_value("Universidad Católica de Temuco").run()
+    assert not at.exception
+    assert all("Afirmación" not in d.value.columns for d in at.dataframe)
+    assert not any("184.563" in str(d.value.to_dict()) for d in at.dataframe)
+    assert any("cifras" in w.value for w in at.warning)
+
+
+def test_template_leftovers_are_not_topics():
+    nodos, _ = g.construir({"entidades": {"(ENTIDAD)": {}, "A": {}}})
+    assert [n["id"] for n in nodos] == ["A"]
+
+
+def test_nodes_count_distinct_reports():
+    nodos, _ = g.construir(DATOS)
+    assert next(n for n in nodos if n["id"] == "A")["n_documentos"] == 2

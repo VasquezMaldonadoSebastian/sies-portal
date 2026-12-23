@@ -7,6 +7,8 @@ from pathlib import Path
 
 RUTA = Path(__file__).resolve().parents[3] / "outputs" / "grafo" / "grafo_sies.json"
 
+RESTOS_DE_PLANTILLA = {"(ENTIDAD)", "ENTIDAD"}  # prompt placeholders the extraction kept as topics
+
 
 def cargar(ruta: Path = RUTA) -> dict | None:
     """Load the graph JSON; None when the file is missing or unreadable."""
@@ -20,7 +22,7 @@ def construir(datos: dict) -> tuple[list[dict], list[dict]]:
     """Nodes and edges. Co-mention rule (as in sies-dashboard): two entities mentioned in the same
     document add 1 to the pair's weight. Direct relations are kept and flagged; a pair that already
     has a direct relation gets no extra co-mention edge."""
-    entidades = datos.get("entidades", {})
+    entidades = {k: v for k, v in datos.get("entidades", {}).items() if k not in RESTOS_DE_PLANTILLA}
     hechos = datos.get("hechos", {})
     menciones = datos.get("menciones", {})
 
@@ -41,6 +43,7 @@ def construir(datos: dict) -> tuple[list[dict], list[dict]]:
             "tipo": info.get("tipo", "concepto"),
             "n_hechos": len(hechos.get(nombre, [])),
             "n_menciones": len(menciones.get(nombre, [])),
+            "n_documentos": len({m["_documento"] for m in menciones.get(nombre, []) if m.get("_documento")}),
         }
         for nombre, info in entidades.items()
     ]
@@ -77,6 +80,12 @@ def filtrar(nodos: list[dict], aristas: list[dict], tipos: set[str], peso_min: i
         for a in aristas
         if a["origen"] in ids and a["destino"] in ids and (a["directa"] or a["peso"] >= peso_min)
     ]
+
+
+def sin_aislados(nodos: list[dict], aristas: list[dict]) -> list[dict]:
+    """Nodes with at least one visible edge."""
+    conectados = {x for a in aristas for x in (a["origen"], a["destino"])}
+    return [n for n in nodos if n["id"] in conectados]
 
 
 def ficha_entidad(datos: dict, nombre: str) -> tuple[list[dict], list[dict]]:

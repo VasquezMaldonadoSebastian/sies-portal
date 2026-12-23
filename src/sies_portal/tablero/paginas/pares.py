@@ -7,9 +7,17 @@ from sies_portal.analisis.pares import MIN_MATRICULA, N_PARES, UNIVERSIDADES
 from sies_portal.tablero import pares_datos as pdt
 from sies_portal.tablero.datos import TABLAS_PARES, faltantes, tabla
 from sies_portal.tablero.institucion import COMPARADOR, FICHA, enlace, selector
-from sies_portal.tablero.ui import PALETA, estilo_figura, fuente, linea, numero
-
-GRIS = "#8A7F72"
+from sies_portal.tablero.ui import (
+    GRIS,
+    PALETA,
+    estilo_figura,
+    fuente,
+    glosario,
+    linea,
+    nombre_corto,
+    numero,
+    tabla_local,
+)
 
 st.title("Pares")
 st.write(
@@ -51,37 +59,37 @@ mismo = conglomerados[
 st.subheader("Resultados frente a sus pares")
 comparacion = pdt.comparar(indicadores, pares, codigo)
 comparacion["indicador"] = comparacion["indicador"].map(pdt.RESULTADOS)
-decimales = {
-    c: st.column_config.NumberColumn(format="%.1f")
-    for c in ["Institución", "Mediana pares", "Diferencia", "Mín. pares", "Máx. pares"]
-}
+comparacion = comparacion.rename(
+    columns={
+        "indicador": "Indicador",
+        "anio": "Año",
+        "institucion": "Institución",
+        "mediana_pares": "Mediana pares",
+        "diferencia": "Diferencia",
+        "minimo": "Mín. pares",
+        "maximo": "Máx. pares",
+        "n_pares": "Pares con dato",
+    }
+)
 st.dataframe(
-    comparacion.rename(
-        columns={
-            "indicador": "Indicador",
-            "anio": "Año",
-            "institucion": "Institución",
-            "mediana_pares": "Mediana pares",
-            "diferencia": "Diferencia",
-            "minimo": "Mín. pares",
-            "maximo": "Máx. pares",
-            "n_pares": "Con dato",
-        }
+    tabla_local(
+        comparacion,
+        dict.fromkeys(["Institución", "Mediana pares", "Diferencia", "Mín. pares", "Máx. pares"], 1),
     ),
     hide_index=True,
     width="stretch",
-    column_config=decimales | {"Año": st.column_config.NumberColumn(format="%d")},
 )
 st.caption(
-    "Una diferencia no es buena ni mala por sí sola. Los titulados por cada 100 estudiantes (pregrado) no "
-    "son titulación oportuna: bajan cuando la matrícula crece rápido."
+    "Retención: más alta, más estudiantes siguen al segundo año. Estudiantes por JCE: más bajo, "
+    "menos estudiantes por académico. Una diferencia no es buena ni mala por sí sola."
 )
+glosario("retencion", "titulados", "JCE", "esperado", "pp", "mediana", "conglomerado")
 
 indicador = st.selectbox("Evolución de", list(pdt.RESULTADOS), format_func=pdt.RESULTADOS.get)
 serie = pdt.serie_vs_pares(indicadores, pares, codigo, indicador)
 st.plotly_chart(
-    linea(serie, "anio", "valor", "serie").update_layout(
-        xaxis_title=None, yaxis_title=None, legend_title=None, hovermode="x unified"
+    linea(
+        serie, "anio", "valor", "serie", eje_y=pdt.RESULTADOS[indicador], decimales=1, resaltar="Institución"
     ),
     width="stretch",
 )
@@ -98,18 +106,18 @@ columnas = {
 }
 filas = perfil.loc[[codigo, *propios], list(columnas)].rename(columns=columnas)
 filas.insert(0, "Institución", nombres.reindex(filas.index))
+filas.insert(0, "N.º", ["—", *(str(n) for n in range(1, len(propios) + 1))])
 st.dataframe(
-    filas,
+    tabla_local(filas, {c: 0 if c == "Matrícula" else 1 for c in columnas.values()}),
     hide_index=True,
     width="stretch",
-    column_config={c: st.column_config.NumberColumn(format="%.1f") for c in list(columnas.values())[1:]},
 )
 st.caption("La primera fila es la institución elegida; las demás van de la más a la menos parecida.")
 st.markdown("**Abrir la ficha de un par**")
 columnas_enlace = st.columns(2)
 for i, par in enumerate(propios):
     with columnas_enlace[i % 2]:
-        enlace(FICHA, par, nombres[par])
+        enlace(FICHA, par, f"{i + 1}. {nombres[par]}")
 
 # 3. Map of the family
 eje_y = "pct_jce_doctores" if grupo["familia"] == UNIVERSIDADES else "pct_no_presencial"
@@ -119,13 +127,14 @@ resto = familia.drop(index=[codigo, *propios])
 fig = go.Figure()
 for etiqueta, datos, color, tamano in [
     ("Otras", resto, GRIS, 8),
-    ("Pares", familia.loc[propios], PALETA[1], 11),
+    ("Pares", familia.loc[propios], PALETA[1], 20),
     ("Institución elegida", familia.loc[[codigo]], PALETA[0], 15),
 ]:
     fig.add_scatter(
         x=datos["matricula"],
         y=datos[eje_y],
-        mode="markers",
+        mode="markers+text" if etiqueta == "Pares" else "markers",
+        textfont={"size": 11, "color": "white"},
         name=etiqueta,
         marker={
             "color": color,
@@ -133,11 +142,15 @@ for etiqueta, datos, color, tamano in [
             "opacity": 0.45 if etiqueta == "Otras" else 1,
             "line": {"width": 2, "color": "#FCFAFA"},
         },
-        text=nombres.reindex(datos.index),
-        customdata=[numero(v) for v in datos["matricula"]],
-        hovertemplate="%{text}<br>Matrícula: %{customdata}<br>"
+        text=[str(n) for n in range(1, len(datos) + 1)] if etiqueta == "Pares" else None,
+        customdata=[
+            (nombre_corto(nombres[c]), numero(v))
+            for c, v in zip(datos.index, datos["matricula"], strict=True)
+        ],
+        cliponaxis=False,
+        hovertemplate="%{customdata[0]}<br>Matrícula: %{customdata[1]}<br>"
         + columnas[eje_y]
-        + ": %{y:.1f}<extra></extra>",
+        + ": %{y:,.1f}<extra></extra>",
     )
 estilo_figura(fig)
 fig.update_xaxes(
@@ -149,7 +162,9 @@ fig.update_xaxes(
 fig.update_yaxes(title=columnas[eje_y])
 st.plotly_chart(fig, width="stretch")
 st.caption(
-    "El mapa muestra dos rasgos; los pares se calculan con todos. Por eso no siempre son los más próximos."
+    "Los números son los de la tabla de pares. "
+    "El mapa muestra dos rasgos; los pares se calculan con todos. "
+    "Por eso no siempre son los más próximos."
 )
 
 # 4. Cluster

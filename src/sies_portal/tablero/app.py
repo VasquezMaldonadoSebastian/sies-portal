@@ -31,4 +31,5 @@ navegacion = st.navigation(
         st.Page(PAGINAS / "grafo.py", title="Grafo", icon=":material/hub:"),
     ]
 )
+st.set_page_config(page_title=f"{navegacion.title} · SIES-Portal")
 navegacion.run()

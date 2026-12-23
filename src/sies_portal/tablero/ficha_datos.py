@@ -79,7 +79,10 @@ def resumen(
     retencion: pd.DataFrame,
     codigo: int,
 ) -> dict:
-    """Headline figures for the latest year with enrollment; absent bases yield None."""
+    """Headline figures for the latest year with enrollment; absent bases yield None.
+
+    Degrees and retention are published later, so each one carries its own latest year.
+    """
     anuales = matricula_por(filtrar(matricula, codigos=[codigo]), ["anio"]).set_index("anio")
     if anuales.empty:
         return {"anio": None}
@@ -95,12 +98,15 @@ def resumen(
         "pct_mujeres": actual["pct_mujeres"],
         "pct_mujeres_delta_pp": None if previo is None else actual["pct_mujeres"] - previo["pct_mujeres"],
         "titulados": None,
+        "titulados_anio": None,
         "personal": None,
         "retencion": None,
+        "retencion_cohorte": None,
     }
-    tit = titulados[(titulados["codigo_de_institucion"] == codigo) & (titulados["anio"] == anio)]
+    tit = titulados[(titulados["codigo_de_institucion"] == codigo) & (titulados["anio"] <= anio)]
     if not tit.empty:
-        out["titulados"] = int(tit["total"].sum())
+        out["titulados_anio"] = int(tit["anio"].max())
+        out["titulados"] = int(tit.loc[tit["anio"] == tit["anio"].max(), "total"].sum())
     staff = personal[personal["codigo_de_institucion"] == codigo].dropna(subset=["jce"])
     if not staff.empty:
         ultimo = staff.sort_values("anio").iloc[-1]
@@ -114,4 +120,5 @@ def resumen(
     ret = retencion_vs_tipo(retencion, codigo)
     if not ret.empty:
         out["retencion"] = float(ret["institucion"].iloc[-1])
+        out["retencion_cohorte"] = int(ret["cohorte"].iloc[-1])
     return out

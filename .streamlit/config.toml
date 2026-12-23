@@ -2,6 +2,9 @@
 headless = true
 address = "localhost"  # do not expose the dashboard on the network by default
 
+[client]
+toolbarMode = "minimal"  # hides Deploy and the developer menu
+
 [browser]
 gatherUsageStats = false
 
