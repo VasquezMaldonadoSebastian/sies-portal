@@ -3,43 +3,44 @@
 import plotly.graph_objects as go
 import streamlit as st
 
+from sies_portal.analisis.pares import MIN_MATRICULA, N_PARES, UNIVERSIDADES
 from sies_portal.tablero import pares_datos as pdt
-from sies_portal.tablero.consultas import etiquetas_ies
-from sies_portal.tablero.datos import tabla
+from sies_portal.tablero.datos import TABLAS_PARES, faltantes, tabla
+from sies_portal.tablero.institucion import COMPARADOR, FICHA, enlace, selector
 from sies_portal.tablero.ui import PALETA, estilo_figura, fuente, linea, numero
 
-UNIVERSIDADES = "Universidades"
 GRIS = "#8A7F72"
-
-instituciones = tabla("instituciones")
-indicadores = tabla("indicadores_ies")
-conglomerados = tabla("conglomerados_ies").set_index("codigo_ies")
-pares = tabla("pares_ies")
-etiquetas = etiquetas_ies(instituciones)
-nombres = instituciones.set_index("codigo_ies")["nombre"]
 
 st.title("Pares")
 st.write(
-    "Compara una institución con las 8 más parecidas en **perfil**: tamaño, modalidad, posgrado, académicos "
-    "con doctorado y áreas. Los resultados no intervienen en la elección de los pares."
+    f"Compara una institución con las {N_PARES} más parecidas en **perfil**: tamaño, modalidad, posgrado, "
+    "académicos con doctorado y áreas. Los resultados no intervienen en la elección de los pares."
 )
 
-# A link may open a given institution: ?ies=<codigo>
-try:
-    pedido = int(st.query_params.get("ies", ""))
-except ValueError:
-    pedido = None
-codigos = [c for c in etiquetas if c in conglomerados.index]
-if pedido in etiquetas and pedido not in codigos:
-    st.warning(
-        f"{etiquetas[pedido]} no tiene pares: tiene menos de 200 estudiantes o ya no registra matrícula."
+if pendientes := faltantes(TABLAS_PARES):
+    st.info(
+        "Faltan las tablas de pares: "
+        + ", ".join(pendientes)
+        + ". Corre `uv run sies-pipeline procesar indicadores` para generarlas."
     )
-codigo = st.selectbox(
-    "Institución",
-    codigos,
-    index=codigos.index(pedido) if pedido in codigos else 0,
-    format_func=etiquetas.get,
-)
+    st.stop()
+
+indicadores = tabla("indicadores_ies")
+conglomerados = tabla("conglomerados_ies").set_index("codigo_ies")
+pares = tabla("pares_ies")
+nombres = tabla("instituciones").set_index("codigo_ies")["nombre"]
+anio_perfil = int(conglomerados["anio"].max())
+
+codigo = selector("sel_pares")
+with st.container(horizontal=True):
+    enlace(FICHA, codigo)
+    enlace(COMPARADOR, codigo, "Comparar con sus pares")
+if codigo not in conglomerados.index:
+    st.warning(
+        f"{nombres[codigo]} no tiene pares: en {anio_perfil} tenía menos de {MIN_MATRICULA} estudiantes "
+        "o no registraba matrícula."
+    )
+    st.stop()
 propios = pdt.codigos_pares(pares, codigo)
 grupo = conglomerados.loc[codigo]
 mismo = conglomerados[
@@ -84,11 +85,11 @@ st.plotly_chart(
     ),
     width="stretch",
 )
-st.caption("Los pares son los del último año, aplicados a toda la serie.")
+st.caption(f"Los pares son los de {anio_perfil}, aplicados a toda la serie.")
 
 # 2. Who the peers are
-st.subheader("Sus 8 pares")
-perfil = indicadores[indicadores["anio"] == indicadores["anio"].max()].set_index("codigo_ies")
+st.subheader(f"Sus {N_PARES} pares")
+perfil = indicadores[indicadores["anio"] == anio_perfil].set_index("codigo_ies")
 columnas = {
     "matricula": "Matrícula",
     "pct_no_presencial": "% no presencial",
@@ -104,6 +105,11 @@ st.dataframe(
     column_config={c: st.column_config.NumberColumn(format="%.1f") for c in list(columnas.values())[1:]},
 )
 st.caption("La primera fila es la institución elegida; las demás van de la más a la menos parecida.")
+st.markdown("**Abrir la ficha de un par**")
+columnas_enlace = st.columns(2)
+for i, par in enumerate(propios):
+    with columnas_enlace[i % 2]:
+        enlace(FICHA, par, nombres[par])
 
 # 3. Map of the family
 eje_y = "pct_jce_doctores" if grupo["familia"] == UNIVERSIDADES else "pct_no_presencial"

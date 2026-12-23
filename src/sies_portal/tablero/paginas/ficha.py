@@ -4,8 +4,8 @@ import plotly.express as px
 import streamlit as st
 
 from sies_portal.tablero import ficha_datos as fd
-from sies_portal.tablero.consultas import etiquetas_ies
 from sies_portal.tablero.datos import tabla
+from sies_portal.tablero.institucion import COMPARADOR, PARES, enlace, selector
 from sies_portal.tablero.ui import PALETA, estilo_figura, fuente, kpis, linea, numero
 
 instituciones = tabla("instituciones")
@@ -17,18 +17,7 @@ grupos = tabla("grupos")
 
 st.title("Ficha de institución")
 incluir_historicas = st.toggle("Incluir instituciones históricas (ya sin matrícula)", value=False)
-etiquetas = etiquetas_ies(instituciones, solo_vigentes=not incluir_historicas)
-
-# A link may open a given institution: ?ies=<codigo>
-try:
-    pedido = int(st.query_params.get("ies", ""))
-except ValueError:
-    pedido = None
-if pedido in set(instituciones["codigo_ies"]) and pedido not in etiquetas:
-    etiquetas = etiquetas_ies(instituciones)
-codigos = list(etiquetas)
-indice = codigos.index(pedido) if pedido in etiquetas else 0
-codigo = st.selectbox("Institución", codigos, index=indice, format_func=etiquetas.get)
+codigo = selector("sel_ficha", historicas=incluir_historicas)
 
 fila = instituciones[instituciones["codigo_ies"] == codigo].iloc[0]
 st.header(fila["nombre"])
@@ -39,6 +28,10 @@ st.caption(
 pertenece = fd.pertenencias(grupos, codigo)
 if pertenece:
     st.write(" · ".join(f"**{dim}**: {', '.join(vals)}" for dim, vals in pertenece.items()))
+
+with st.container(horizontal=True):
+    enlace(PARES, codigo)
+    enlace(COMPARADOR, codigo, "Comparar con otras")
 
 res = fd.resumen(matricula, titulados, personal, retencion, codigo)
 if res["anio"] is None:

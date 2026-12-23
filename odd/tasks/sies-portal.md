@@ -42,6 +42,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T6a | S8 | inline | hecho (8fc7262) | `analisis/indicadores.py` + `procesar indicadores` -> outputs/indicadores_ies |
 | T6b | S8 | inline | hecho (e23503c) | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
 | T6c | S3, S8 | inline | hecho | página Pares en el tablero |
+| T6d | S3 | inline | en curso | correcciones de la auditoría UX/UI en 4 tandas (L31, L33) y observaciones de L32 |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
 ## Log
@@ -193,3 +194,9 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   un año nuevo se publica antes que el personal académico, `procesar indicadores` falla: el perfil debe usar el último año
   con ambas bases), R3-001 (el tablero entero se bloquea si faltan solo las tablas de Pares), R2-001 (argumentos por
   posición en el CLI), R2-002 (constantes repetidas en la página). Límite revisado: 42d069a.
+- **L33** (2026-12-23) «dale corrige»: 4 tandas y estas decisiones: institución inicial UCT y después la última elegida;
+  Inicio con «Tu institución» arriba y panorama debajo; Grafo se mantiene, explicado y sin nodos sueltos; móvil no se
+  prioriza; nombres en mayúsculas como los publica SIES. El informe (`docs/auditoria_ux_ui.md`) no se versiona (regla 4
+  del hub). Tanda 1 hecha: `institucion.py` (`?ies=` manda, sesión, UCT), enlaces Ficha/Pares/Comparador, sin cifras de
+  otra institución; perfil de pares en el último año con personal académico; Pares ausente no bloquea el resto.
+  RED → GREEN 17 tests; recorrido real en Edge correcto; pares publicados sin cambios.

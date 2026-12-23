@@ -13,19 +13,17 @@ TABLAS = [
     "titulados_ies",
     "personal_ies",
     "retencion_ies",
-    "indicadores_ies",
-    "conglomerados_ies",
-    "pares_ies",
 ]
+TABLAS_PARES = ["indicadores_ies", "conglomerados_ies", "pares_ies"]  # only peers need them
 
 
-def faltantes() -> list[str]:
-    """Published tables the dashboard needs that are not on disk."""
-    return [t for t in TABLAS if not (OUTPUTS / f"{t}.parquet").exists()]
+def faltantes(tablas: list[str] | None = None) -> list[str]:
+    """Published tables that are not on disk; by default the ones every page needs."""
+    return [t for t in (TABLAS if tablas is None else tablas) if not (OUTPUTS / f"{t}.parquet").exists()]
 
 
 @st.cache_data(show_spinner=False)
 def tabla(nombre: str) -> pd.DataFrame:
-    if nombre not in TABLAS:
-        raise ValueError(f"unknown table {nombre!r}; available: {TABLAS}")
+    if nombre not in TABLAS + TABLAS_PARES:
+        raise ValueError(f"unknown table {nombre!r}; available: {TABLAS + TABLAS_PARES}")
     return pd.read_parquet(OUTPUTS / f"{nombre}.parquet")

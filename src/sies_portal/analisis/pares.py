@@ -7,8 +7,6 @@ purpose: peers chosen by an outcome would make comparing that outcome against th
 
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_samples
 
 UNIVERSIDADES = "Universidades"
 TECNICO_PROFESIONAL = "Técnico-profesional"
@@ -21,6 +19,11 @@ RASGOS = {
     TECNICO_PROFESIONAL: ["tamaño", "no presencial"],  # the other two are almost constant at zero
 }
 AREA = "area: "
+FAMILIA_DE_TIPO = {
+    "Universidades": UNIVERSIDADES,
+    "Institutos Profesionales": TECNICO_PROFESIONAL,
+    "Centros de Formación Técnica": TECNICO_PROFESIONAL,
+}
 
 
 def _estandarizar(x: pd.DataFrame) -> pd.DataFrame:
@@ -28,15 +31,22 @@ def _estandarizar(x: pd.DataFrame) -> pd.DataFrame:
     return (x - x.mean()) / desviacion.where(desviacion > 0, 1)
 
 
+def anio_perfil(indicadores: pd.DataFrame) -> int:
+    """Latest year with academic staff, which SIES may publish after that year's enrollment."""
+    return int(indicadores.dropna(subset=["pct_jce_doctores"])["anio"].max())
+
+
 def matriz_perfil(
     indicadores: pd.DataFrame, matricula: pd.DataFrame, instituciones: pd.DataFrame
 ) -> dict[str, pd.DataFrame]:
-    """Standardized profile of the latest year per family, indexed by `codigo_ies`.
+    """Standardized profile per family at `anio_perfil`, indexed by `codigo_ies`.
+
+    Institutions of unknown type are left out.
 
     Size enters as a logarithm. Knowledge areas enter as square-root shares (Hellinger), scaled so
     that all of them together weigh as much as one single feature.
     """
-    anio = indicadores["anio"].max()
+    anio = anio_perfil(indicadores)
     actual = indicadores[(indicadores["anio"] == anio) & (indicadores["matricula"] >= MIN_MATRICULA)]
     actual = actual.set_index("codigo_ies").sort_index()
     rasgos = pd.DataFrame(
@@ -55,10 +65,10 @@ def matriz_perfil(
         fill_value=0,
     )
     areas = np.sqrt(areas.div(areas.sum(axis=1), axis=0)).add_prefix(AREA)
-    tipo = instituciones.set_index("codigo_ies")["tipo"].reindex(rasgos.index)
+    familias = instituciones.set_index("codigo_ies")["tipo"].map(FAMILIA_DE_TIPO).reindex(rasgos.index)
     salida = {}
     for familia, columnas in RASGOS.items():
-        miembros = rasgos.index[(tipo == UNIVERSIDADES) == (familia == UNIVERSIDADES)]
+        miembros = rasgos.index[familias == familia]
         x = rasgos.loc[miembros, columnas]
         a = areas.loc[miembros]
         varianza = a.var(ddof=0).sum()
@@ -87,6 +97,10 @@ def conglomerados(matrices: dict[str, pd.DataFrame], n_grupos: dict[str, int] | 
     `silueta` says how well each institution fits its cluster: near 0 it sits on a border, negative
     means another cluster is closer.
     """
+    # Imported here so the dashboard, which only needs the constants, does not load scikit-learn.
+    from sklearn.cluster import KMeans
+    from sklearn.metrics import silhouette_samples
+
     partes = []
     for familia, x in matrices.items():
         k = (n_grupos or N_GRUPOS)[familia]

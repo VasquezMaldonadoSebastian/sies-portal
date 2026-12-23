@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from sies_portal.tablero.datos import faltantes, tabla
+from sies_portal.tablero.datos import TABLAS_PARES, faltantes, tabla
 from sies_portal.tablero.pares_datos import comparar, serie_vs_pares
 
 PAGINA = Path(__file__).resolve().parents[1] / "src" / "sies_portal" / "tablero" / "paginas" / "pares.py"
@@ -54,7 +54,7 @@ def test_series_puts_institution_next_to_peer_median():
     assert ultimo.to_dict() == {"Institución": 20, "Mediana de sus pares": 12}
 
 
-@pytest.mark.skipif(bool(faltantes()), reason="outputs/ not published")
+@pytest.mark.skipif(bool(faltantes(TABLAS_PARES)), reason="outputs/ not published")
 @pytest.mark.parametrize("familia", ["Universidades", "Técnico-profesional"])
 def test_page_renders_for_both_families(familia):
     c = tabla("conglomerados_ies")
@@ -66,7 +66,7 @@ def test_page_renders_for_both_families(familia):
     assert at.selectbox[0].value == codigo
 
 
-@pytest.mark.skipif(bool(faltantes()), reason="outputs/ not published")
+@pytest.mark.skipif(bool(faltantes(TABLAS_PARES)), reason="outputs/ not published")
 def test_page_warns_when_the_linked_institution_has_no_peers():
     vigentes = tabla("instituciones").query("vigente").codigo_ies
     fuera = int(vigentes[~vigentes.isin(tabla("conglomerados_ies").codigo_ies)].iloc[0])

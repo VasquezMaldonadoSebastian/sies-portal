@@ -4,7 +4,9 @@ import streamlit as st
 
 from sies_portal.tablero import comparador_datos as cd
 from sies_portal.tablero.consultas import PREGRADO, PRESENCIAL, etiquetas_ies, filtrar
-from sies_portal.tablero.datos import tabla
+from sies_portal.tablero.datos import TABLAS_PARES, faltantes, tabla
+from sies_portal.tablero.institucion import activa, aviso_desconocida
+from sies_portal.tablero.pares_datos import codigos_pares
 from sies_portal.tablero.ui import fuente, kpis, linea, numero
 
 DIMENSIONES = {"Tipo de institución": "tipo", "Propiedad": "propiedad", "CRUCH": "cruch", "Red": "red"}
@@ -13,6 +15,26 @@ FORMATOS = {"pct_mujeres": 1, "brecha_pp": 1, "indice": 1, "retencion": 1}
 matricula = tabla("matricula_ies")
 instituciones = tabla("instituciones")
 etiquetas = etiquetas_ies(instituciones)
+
+MAX_INSTITUCIONES = 8
+
+
+def con_sus_pares(codigo: int, cuantos: int) -> list[int]:
+    """The institution plus its nearest peers, or the largest ones when it has no peers."""
+    cercanas = [] if faltantes(TABLAS_PARES) else codigos_pares(tabla("pares_ies"), codigo)
+    if not cercanas:
+        vigentes = instituciones[instituciones["vigente"] & (instituciones["codigo_ies"] != codigo)]
+        cercanas = [int(c) for c in vigentes.nlargest(cuantos, "matricula_ultimo_anio")["codigo_ies"]]
+    return [codigo, *cercanas[:cuantos]]
+
+
+def guardar_seleccion() -> None:
+    st.session_state["comparadas"] = {"base": propia, "codigos": st.session_state["sel_comparador"]}
+
+
+def cargar_pares() -> None:
+    st.session_state["comparadas"] = {"base": propia, "codigos": con_sus_pares(propia, MAX_INSTITUCIONES - 1)}
+
 
 st.title("Comparador")
 modo = st.segmented_control(
@@ -36,14 +58,32 @@ with st.sidebar:
 
 pertenencia = None
 if modo == "Instituciones":
-    vigentes = instituciones[instituciones["vigente"]].sort_values("matricula_ultimo_anio", ascending=False)
+    propia, rechazada = activa()
+    if rechazada is not None:
+        aviso_desconocida(rechazada)
+    # The widget forgets its value when the page changes; the session keeps it per base institution.
+    guardadas = st.session_state.get("comparadas")
+    if guardadas is None or guardadas["base"] != propia:
+        inicial = [] if propia is None else con_sus_pares(propia, 2)
+        guardadas = {"base": propia, "codigos": inicial}
+        st.session_state["comparadas"] = guardadas
+    st.session_state["sel_comparador"] = guardadas["codigos"]
     elegidas = st.multiselect(
-        "Instituciones (2 a 8)",
+        f"Instituciones (2 a {MAX_INSTITUCIONES})",
         list(etiquetas),
-        default=[int(c) for c in vigentes["codigo_ies"].head(3)],
         format_func=etiquetas.get,
-        max_selections=8,
+        max_selections=MAX_INSTITUCIONES,
+        key="sel_comparador",
+        placeholder="Escribe un nombre o código",
+        on_change=guardar_seleccion,
     )
+    if propia is not None:
+        st.button(
+            f"Cargar los pares de {etiquetas[propia]}",
+            key="cargar_pares",
+            icon=":material/group_work:",
+            on_click=cargar_pares,
+        )
     if len(elegidas) < 2:
         st.warning("Elige al menos 2 instituciones.")
         st.stop()

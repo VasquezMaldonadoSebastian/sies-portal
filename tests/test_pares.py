@@ -5,6 +5,7 @@ import pytest
 from sies_portal.analisis.pares import (
     MIN_MATRICULA,
     N_PARES,
+    anio_perfil,
     conglomerados,
     describir,
     matriz_perfil,
@@ -106,13 +107,31 @@ def test_description_names_the_most_distinctive_features():
 
 def test_procesar_indicadores_publishes_three_tables(datos, tmp_path, monkeypatch, capsys):
     ind, mat, inst = datos
-    monkeypatch.setattr(cli, "indicadores_ies", lambda *a: ind)
+    monkeypatch.setattr(cli, "indicadores_ies", lambda **k: ind)
     mat.to_parquet(tmp_path / "matricula_ies.parquet")
     inst.to_parquet(tmp_path / "instituciones.parquet")
     for n in ["titulados_ies", "personal_ies", "retencion_ies"]:
         pd.DataFrame({"x": [0]}).to_parquet(tmp_path / f"{n}.parquet")
     assert cli.main(["procesar", "indicadores", "--salidas", str(tmp_path)]) == 0
     assert len(pd.read_parquet(tmp_path / "indicadores_ies.parquet")) == 25
-    assert len(pd.read_parquet(tmp_path / "conglomerados_ies.parquet")) == 24
+    grupos = pd.read_parquet(tmp_path / "conglomerados_ies.parquet")
+    assert len(grupos) == 24 and set(grupos.anio) == {ANIO}
     assert len(pd.read_parquet(tmp_path / "pares_ies.parquet")) == 24 * N_PARES
     assert "pares_ies: 192 filas" in capsys.readouterr().out
+
+
+def test_profile_uses_the_latest_year_with_academic_staff(datos, matrices):
+    """Enrollment may be published before academic staff; the profile must not break or go NaN."""
+    ind, mat, inst = datos
+    nuevo = ind.assign(anio=ANIO + 1, pct_jce_doctores=float("nan"), matricula=ind.matricula * 9)
+    ampliado = pd.concat([ind, nuevo], ignore_index=True)
+    mat2 = pd.concat([mat, mat.assign(anio=ANIO + 1)], ignore_index=True)
+    assert anio_perfil(ampliado) == ANIO
+    for familia, x in matriz_perfil(ampliado, mat2, inst).items():
+        pd.testing.assert_frame_equal(x, matrices[familia])
+
+
+def test_institution_without_known_type_is_left_out(datos):
+    ind, mat, inst = datos
+    r = matriz_perfil(ind, mat, inst[inst.codigo_ies != 21])
+    assert all(21 not in x.index for x in r.values())
