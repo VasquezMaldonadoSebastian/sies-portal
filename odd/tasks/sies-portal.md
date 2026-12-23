@@ -42,7 +42,7 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T6a | S8 | inline | hecho (8fc7262) | `analisis/indicadores.py` + `procesar indicadores` -> outputs/indicadores_ies |
 | T6b | S8 | inline | hecho (e23503c) | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
 | T6c | S3, S8 | inline | hecho | página Pares en el tablero |
-| T6d | S3 | inline | en curso | correcciones de la auditoría UX/UI en 4 tandas (L31, L33) y observaciones de L32 |
+| T6d | S3 | inline | hecho (514c4eb, 47ac7e6) | correcciones de la auditoría UX/UI en 4 tandas (L31, L33) y observaciones de L32 |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
 ## Log
@@ -200,3 +200,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   del hub). Tanda 1 hecha: `institucion.py` (`?ies=` manda, sesión, UCT), enlaces Ficha/Pares/Comparador, sin cifras de
   otra institución; perfil de pares en el último año con personal académico; Pares ausente no bloquea el resto.
   RED → GREEN 17 tests; recorrido real en Edge correcto; pares publicados sin cambios.
+- **L34** (2026-12-23) Tandas 2, 3 y 4 hechas (47ac7e6). Páginas revisadas en Edge; 178 tests en verde y ruff limpio. Hallazgo en
+  Grafo: de 506 «hechos» extraídos por el modelo local, 259 vienen vacíos y hay cifras falsas (atribuye 184.563
+  estudiantes a la UCT, que tiene 12.592). La página ya no muestra esas cifras: solo temas, vínculos e informes donde
+  aparecen; el tamaño del punto pasa a ser el número de informes. Se descarta el tema «ENTIDAD» (resto de plantilla).
+  No se hizo: móvil (U18, no priorizado), fila de filtros dentro del CSV (rompería su lectura), idioma declarado de la
+  página y textos propios de Streamlit en inglés. U22 era incorrecto en un punto: el Comparador sí permite elegir
+  instituciones históricas. Próximo: T7, a la espera del objetivo.
