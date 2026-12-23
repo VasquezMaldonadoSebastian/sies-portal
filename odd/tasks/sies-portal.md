@@ -17,6 +17,10 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   pertenecen, universidad, cft, etc. privados, publicos, g9, cruch, etc. catolicas de chile. compararemos
   matricula, brecha de genero, podriamos comparar entre regiones». Supuesto: la región es la de la sede, no la de
   la casa central (42 IES tienen sedes en varias regiones).
+- **S8** Fase 4, propuesta aceptada con «dale arranca» (L27): (1) retención, titulados sobre matrícula y estudiantes
+  por JCE (desde 2013) por institución; (2) agrupar instituciones parecidas para comparar contra pares reales.
+  Supuestos: los pares salen del perfil y no de los resultados (evita circularidad); universidades aparte de IP+CFT;
+  mínimo 200 estudiantes.
 
 ## Tasks
 
@@ -35,7 +39,9 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
 | T5a | S4, S7 | inline | hecho (8f3f27e) | `procesar tablero`: tablas curadas en outputs/ (matrícula, titulados, personal, retención por IES) |
 | T5b | S3, S4, S7 | inline (base + Explorador) y 2 escritores paralelos (Ficha, Comparador) | hecho (2ff1570, fb16d88, 8ad1aae) | app con tema de sies-dashboard |
 | T5c | S5 | escritor paralelo | hecho (b546195) | página Grafo rescatada de sies-dashboard; sin chat ni diagnóstico |
-| T6 | S2 | — | pendiente | indicadores derivados + conglomerados |
+| T6a | S8 | inline | hecho | `analisis/indicadores.py` + `procesar indicadores` -> outputs/indicadores_ies |
+| T6b | S8 | inline | en curso | `analisis/pares.py`: conglomerados y pares; dependencia nueva scikit-learn |
+| T6c | S3, S8 | inline | pendiente | página Pares en el tablero |
 | T7 | S2 | — | pendiente | pronóstico con backtesting |
 
 ## Log
@@ -161,3 +167,11 @@ pruebas con `uv run pytest`. Fase 1 en rama `feat/fase1-datos`. Tablero comparti
   `feat/fase1-datos` (sin push). Al retomar: T6 indicadores (retención, titulados/matrícula, estudiantes por JCE desde
   2013, conglomerados de pares); después T7, cuyo objetivo elige Sebastián (candidato: matrícula de 1er año por grupo
   y modalidad). Revisión RDD pendiente desde 9734534 (tramo medium, under_budget).
+- **L27** (2026-12-23) «retomemos el proyecto de sies» y «dale arranca» (respuesta a arrancar T6 y actualizar la fila
+  del registro). La rama ya estaba en origin (L26 decía sin push). Prototipo con matrícula 2026: silueta 0,24
+  (universidades, k=5) y 0,31 (IP+CFT, k=3), es decir, bordes difusos; por eso se publican además los 8 pares más
+  cercanos de cada institución. T6 va en tres unidades dependientes, inline.
+- **L28** (2026-12-23) T6a hecho: RED (módulo inexistente) → GREEN 7 tests; `procesar indicadores` publica 3.011 filas
+  (institución × año); suma 2026 = 1.497.548; % mujeres y diferencia con lo esperado coinciden con la Ficha en las 116
+  instituciones de 2026. **Corrección a L25:** «56,5 % vs 57,0 %» es la U. Católica de la Santísima Concepción (93), no
+  la UCT (94), que tiene 60,7 % vs 58,7 % esperado. `titulados_por_100` es una razón de flujos, no titulación oportuna.

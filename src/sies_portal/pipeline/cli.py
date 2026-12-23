@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from sies_portal.analisis.indicadores import indicadores_ies
 from sies_portal.pipeline.descarga import descargar
 from sies_portal.pipeline.fuentes import cargar_fuentes
 from sies_portal.pipeline.grupos import cargar_grupos_curados, tabla_grupos
@@ -89,6 +90,18 @@ def _procesar_tablero(args: argparse.Namespace) -> int:
     return 0
 
 
+def _procesar_indicadores(args: argparse.Namespace) -> int:
+    salidas = Path(args.salidas or SALIDAS)
+    leer = {n: pd.read_parquet(salidas / f"{n}.parquet") for n in TABLAS_INDICADORES}
+    tablas = {"indicadores_ies": indicadores_ies(*leer.values())}
+    for nombre, tabla in tablas.items():
+        destino = salidas / f"{nombre}.parquet"
+        tabla.to_parquet(destino, index=False)
+        print(f"{nombre}: {len(tabla):,} filas -> {destino}")
+    return 0
+
+
+TABLAS_INDICADORES = ["matricula_ies", "titulados_ies", "personal_ies", "retencion_ies"]
 BASES_TABLERO = ["matricula", "titulados", "personal_academico_numero", "personal_academico_jce", "retencion"]
 
 # Lectores de XLSX de SIES; los grandes tardan minutos (medido 2026-12-21: oferta ~7 min, titulados ~2,5 min).
@@ -124,6 +137,7 @@ PROCESOS = {
     "instituciones": _procesar_instituciones,
     "grupos": _procesar_grupos,
     "tablero": _procesar_tablero,
+    "indicadores": _procesar_indicadores,
 }
 
 
@@ -143,13 +157,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p_proc = sub.add_parser(
         "procesar",
-        help="matricula y XLSX: a data/interim; instituciones, grupos y tablero: tablas en outputs/",
+        help="matricula y XLSX: a data/interim; el resto: tablas en outputs/ "
+        "(indicadores parte de las tablas que publica tablero)",
     )
     p_proc.add_argument("fuente", choices=list(PROCESOS))
     p_proc.add_argument("--datos", default=str(DATOS), help="carpeta de datos (por defecto data/)")
     p_proc.add_argument(
         "--salidas", default=None,
-        help="instituciones, grupos y tablero: carpeta de salidas (por defecto outputs/)",
+        help="instituciones, grupos, tablero e indicadores: carpeta de salidas (por defecto outputs/)",
     )
     p_proc.add_argument(
         "--grupos", default=None, help="solo para grupos: catálogo curado (por defecto config/grupos.toml)"
@@ -159,13 +174,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if (
         args.comando == "procesar"
-        and args.fuente not in ("instituciones", "grupos", "tablero")
+        and args.fuente not in ("instituciones", "grupos", "tablero", "indicadores")
         and args.salidas is not None
     ):
         parser.error(
-            "--salidas solo aplica a instituciones, grupos y tablero; "
+            "--salidas solo aplica a instituciones, grupos, tablero e indicadores; "
             f"{args.fuente} escribe en <datos>/interim"
         )
+    if args.comando == "procesar" and args.fuente == "indicadores" and args.datos != str(DATOS):
+        parser.error("--datos no aplica a indicadores: lee y escribe en --salidas")
     if args.comando == "procesar" and args.fuente != "grupos" and args.grupos is not None:
         parser.error("--grupos solo aplica a 'procesar grupos'")
     return args.func(args)

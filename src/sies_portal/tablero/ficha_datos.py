@@ -3,9 +3,8 @@
 import pandas as pd
 
 from sies_portal.analisis.agregados import matricula_por
+from sies_portal.analisis.indicadores import ANIO_INICIO_JCE
 from sies_portal.tablero.consultas import PREGRADO, filtrar
-
-ANIO_INICIO_JCE = 2013  # JCE definition breaks in 2013; earlier values are not comparable
 
 
 def pertenencias(grupos: pd.DataFrame, codigo: int) -> dict[str, list[str]]:
