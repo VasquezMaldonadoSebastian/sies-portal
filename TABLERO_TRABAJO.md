@@ -51,3 +51,4 @@ Especificación y bitácora detallada: `odd/tasks/sies-portal.md`.
 - 2026-12-21 — T5 hecho (Claude + 3 ayudantes): tablero completo, se abre con `uv run streamlit run src/sies_portal/tablero/app.py`.
 
 - 2026-12-23 — T6 hecho (Claude): indicadores por institución, 8 pares por perfil y conglomerados; página Pares en el tablero.
+- 2026-12-23 — Auditoría UX/UI corregida (Claude): institución elegida en todas las páginas, Inicio y Grafo rehechos.
